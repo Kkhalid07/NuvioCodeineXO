@@ -2229,8 +2229,8 @@ const normalizeTracks = tracks =>
 
 // A trimmed HLS master hands mpv one audio rendition; the app then sends every rendition of
 // the group as hlsAudioTracks, which stand in for mpv's list (picking one re-trims the master).
-const effectiveAudioTracks = nativeTracks => {
-  const hlsAudioTracks = normalizeTracks(state.hlsAudioTracks);
+const effectiveAudioTracks = (nativeTracks, hlsTracks = state.hlsAudioTracks) => {
+  const hlsAudioTracks = normalizeTracks(hlsTracks);
   return hlsAudioTracks.length > 0 ? hlsAudioTracks : normalizeTracks(nativeTracks);
 };
 
@@ -4645,6 +4645,8 @@ const renderChaptersModal = (modalOpened = false) => {
 };
 
 let chapterMarksSignature = "";
+let chapterMarksInput;
+let chapterMarksDuration;
 let chapterSegmentRanges = [];
 let chapterSegmentHoverIndex = -1;
 
@@ -4672,7 +4674,13 @@ const updateChapterSegmentHover = positionMs => {
 const renderChapterMarks = () => {
   const chapters = Array.isArray(state.chapters) ? state.chapters : [];
   const durationMs = Math.max(0, Number(state.durationMs) || 0);
-  const signature = `${durationMs}|${JSON.stringify(chapters.map(chapter => chapter.startMs))}`;
+  // Host snapshots replace the chapters array; position-only updates keep its identity.
+  let signature = chapterMarksSignature;
+  if (chapterMarksInput !== state.chapters || chapterMarksDuration !== durationMs) {
+    chapterMarksInput = state.chapters;
+    chapterMarksDuration = durationMs;
+    signature = `${durationMs}|${JSON.stringify(chapters.map(chapter => chapter.startMs))}`;
+  }
   if (signature !== chapterMarksSignature) {
     chapterMarksSignature = signature;
     chapterMarks.textContent = "";
@@ -4723,7 +4731,7 @@ const renderChapterControls = () => {
   const showChapters = hasChapters && !state.isInPip;
   setVisible(chaptersButton, showChapters);
   setVisible(codeineChaptersButton, showChapters);
-  codeineChaptersButton.querySelector("span").textContent = state.chaptersLabel || uiCopy["Chapters"];
+  setTextContent(codeineChaptersButton.querySelector("span"), state.chaptersLabel || uiCopy["Chapters"]);
   setAttr(codeineChaptersButton, "aria-label", state.chaptersLabel || uiCopy["Chapters"]);
   setTextContent(chaptersLabel, state.chaptersLabel || uiCopy["Chapters"]);
   setActionButtonLabel("chapters", state.chaptersLabel || uiCopy["Chapters"]);
@@ -8073,8 +8081,26 @@ if (codeinePosition) {
   codeinePosition.setAttribute("data-tooltip", uiCopy["Toggle remaining time"]);
 }
 
+const tracksChanged = (next, previous) =>
+  next !== previous && trackListSignature(next) !== trackListSignature(previous);
+
 let lastNativeAudioTracks = [];
 let lastNativeSubtitleTracks = [];
+
+// JSON updates replace track snapshots as a whole and omit unchanged native lists.
+const cacheTrackSnapshot = resolve => {
+  let lastNative, lastHls, tracks;
+  return (nativeTracks, hlsTracks) => {
+    if (!tracks || nativeTracks !== lastNative || hlsTracks !== lastHls) {
+      tracks = resolve(nativeTracks, hlsTracks);
+      lastNative = nativeTracks;
+      lastHls = hlsTracks;
+    }
+    return tracks;
+  };
+};
+const nativeAudioSnapshot = cacheTrackSnapshot(effectiveAudioTracks);
+const nativeSubtitleSnapshot = cacheTrackSnapshot(normalizeTracks);
 
 // Windows posts playback ticks as web messages instead of running a new script for each one.
 if (window.chrome && window.chrome.webview) {
@@ -8118,10 +8144,10 @@ window.playerUpdate = update => {
   // The Windows host leaves out track lists that have not changed since its last update.
   if (update.audioTracks !== undefined) lastNativeAudioTracks = update.audioTracks;
   if (update.subtitleTracks !== undefined) lastNativeSubtitleTracks = update.subtitleTracks;
-  const audioTracks = effectiveAudioTracks(lastNativeAudioTracks);
-  const subtitleTracks = normalizeTracks(lastNativeSubtitleTracks);
-  const audioTracksChanged = trackListSignature(audioTracks) !== trackListSignature(state.audioTracks);
-  const subtitleTracksChanged = trackListSignature(subtitleTracks) !== trackListSignature(state.subtitleTracks);
+  const audioTracks = nativeAudioSnapshot(lastNativeAudioTracks, state.hlsAudioTracks);
+  const subtitleTracks = nativeSubtitleSnapshot(lastNativeSubtitleTracks);
+  const audioTracksChanged = tracksChanged(audioTracks, state.audioTracks);
+  const subtitleTracksChanged = tracksChanged(subtitleTracks, state.subtitleTracks);
   const nativeIsPlaying = !Boolean(update.paused);
   lastNativeIsPlaying = nativeIsPlaying;
   if (pendingIsPlaying !== null && nativeIsPlaying === pendingIsPlaying) {

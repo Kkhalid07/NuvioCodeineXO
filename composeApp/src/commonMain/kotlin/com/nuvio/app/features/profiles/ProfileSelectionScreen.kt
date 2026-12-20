@@ -3,6 +3,7 @@ package com.nuvio.app.features.profiles
 import com.nuvio.app.core.ui.remoteNavigationTarget
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -54,6 +55,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -88,6 +91,7 @@ fun ProfileSelectionScreen(
     onBack: (() -> Unit)? = null,
     interactionEnabled: Boolean = true,
     activeProfileIndex: Int? = null,
+    selectedProfileIndex: Int? = null,
     onHoverColorChange: (Color?) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -228,6 +232,7 @@ fun ProfileSelectionScreen(
                                     val profile = profiles[currentIndex]
                                     ProfileAvatarCard(
                                         profile = profile,
+                                        isSelected = profile.profileIndex == selectedProfileIndex,
                                         isEditMode = isEditMode,
                                         animDelay = currentIndex * 80,
                                         enabled = interactionEnabled,
@@ -265,6 +270,7 @@ fun ProfileSelectionScreen(
                                             val profile = profiles[currentIndex]
                                             ProfileAvatarCard(
                                                 profile = profile,
+                                                isSelected = profile.profileIndex == selectedProfileIndex,
                                                 isEditMode = isEditMode,
                                                 animDelay = currentIndex * 80,
                                                 enabled = interactionEnabled,
@@ -361,6 +367,7 @@ fun ProfileSelectionScreen(
 @Composable
 private fun ProfileAvatarCard(
     profile: NuvioProfile,
+    isSelected: Boolean,
     isEditMode: Boolean,
     animDelay: Int,
     enabled: Boolean,
@@ -393,7 +400,11 @@ private fun ProfileAvatarCard(
     val isPressed by interactionSource.collectIsPressedAsState()
     val isHovered by interactionSource.collectIsRemoteHoveredAsState()
     val currentOnHoverChange = rememberUpdatedState(onHoverChange)
-    val pressScale = if (isPressed) 0.95f else 1f
+    val pressScale by animateFloatAsState(
+        targetValue = if (isPressed || isSelected) 0.96f else 1f,
+        animationSpec = tween(com.nuvio.app.core.ui.navigationMotionDuration(100)),
+        label = "profileSelectionScale",
+    )
 
     LaunchedEffect(isHovered, profile.profileIndex) {
         if (isDesktop) {
@@ -409,6 +420,27 @@ private fun ProfileAvatarCard(
         }
     }
 
+    val handoff = LocalProfileAvatarHandoff.current
+    var avatarCoordinates by remember { mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null) }
+    var avatarPainter by remember(avatarImageUrl) { mutableStateOf<androidx.compose.ui.graphics.painter.Painter?>(null) }
+    var avatarFailed by remember(avatarImageUrl) { mutableStateOf(false) }
+    val avatarBackground = if (avatarItem != null) {
+        avatarItem.bgColor?.let { parseHexColor(it) } ?: avatarColor
+    } else {
+        avatarColor.copy(alpha = 0.15f)
+    }
+    if (handoff != null) {
+        androidx.compose.runtime.SideEffect {
+            handoff.updateSource(profile.profileIndex) {
+                val coordinates = avatarCoordinates?.takeIf { it.isAttached } ?: return@updateSource null
+                ProfileAvatarVisual(coordinates.boundsInRoot(), avatarBackground, avatarColor,
+                    profileAvatarInitial(profile.name), avatarPainter)
+            }
+        }
+        DisposableEffect(handoff, profile.profileIndex) {
+            onDispose { handoff.removeSource(profile.profileIndex) }
+        }
+    }
     val profileShape = RoundedCornerShape(20.dp)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -453,27 +485,26 @@ private fun ProfileAvatarCard(
             Box(
                 modifier = Modifier
                     .size(100.dp)
+                    .then(if (handoff == null) Modifier else Modifier
+                        .onGloballyPositioned { avatarCoordinates = it }
+                        .graphicsLayer { alpha = if (handoff.flight?.profileIndex == profile.profileIndex) 0f else 1f })
                     .clip(CircleShape)
-                    .background(
-                        if (avatarItem != null) {
-                            avatarItem.bgColor?.let { parseHexColor(it) } ?: avatarColor
-                        } else {
-                            avatarColor.copy(alpha = 0.15f)
-                        },
-                    )
+                    .background(avatarBackground)
                     .then(
                         if (avatarImageUrl == null) Modifier.border(2.dp, avatarColor.copy(alpha = 0.4f), CircleShape)
                         else Modifier,
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                if (avatarImageUrl != null) {
+                if (avatarImageUrl != null && !avatarFailed) {
                     AsyncImage(
                         model = avatarImageUrl,
                         contentDescription = avatarItem?.displayName ?: profile.name,
                         modifier = Modifier.size(100.dp).clip(CircleShape),
                         contentScale = ContentScale.Crop,
                         desktopAnimation = NuvioDesktopAnimation.Always,
+                        onSuccess = if (handoff != null) { result -> avatarPainter = result.painter } else null,
+                        onError = { avatarFailed = true },
                     )
                 } else if (profile.name.isNotBlank()) {
                     Text(

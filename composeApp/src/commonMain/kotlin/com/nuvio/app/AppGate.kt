@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,6 +61,9 @@ import com.nuvio.app.features.profiles.NuvioProfile
 import com.nuvio.app.features.profiles.ProfileEditScreen
 import com.nuvio.app.features.profiles.ProfileRepository
 import com.nuvio.app.features.profiles.ProfileSelectionScreen
+import com.nuvio.app.features.profiles.LocalProfileAvatarHandoff
+import com.nuvio.app.features.profiles.ProfileAvatarHandoff
+import com.nuvio.app.features.profiles.ProfileAvatarFlightOverlay
 import com.nuvio.app.features.profiles.profileAvatarImageUrl
 import com.nuvio.app.features.trakt.TraktAuthRepository
 import com.nuvio.app.features.trakt.TraktSettingsRepository
@@ -160,7 +164,7 @@ internal fun AppGate(
 
     // Load cached profiles before the first frame so the launch screen shows the profile's background right away.
     remember {
-        if (ownsAppRuntime) ProfileRepository.loadCachedProfiles()
+        if (ownsAppRuntime && !ProfileRepository.state.value.isLoaded) ProfileRepository.loadCachedProfiles()
     }
 
     LaunchedEffect(Unit) {
@@ -202,6 +206,10 @@ internal fun AppGate(
         )
     }
 
+    var startupIntroFinished by rememberSaveable { mutableStateOf(false) }
+    var startupBackdropRevealed by remember { mutableStateOf(false) }
+    val showStartupIntro = startupIntroShouldShow(isDesktop, ownsAppRuntime && renderMainContent, startupIntroFinished)
+    val avatarHandoff = remember { if (isDesktop && renderMainContent) ProfileAvatarHandoff() else null }
     var gateScreen by rememberSaveable { mutableStateOf(AppGateScreen.Loading.name) }
     var editingProfile by remember { mutableStateOf<NuvioProfile?>(null) }
     var autoSkipProfileSelection by rememberSaveable { mutableStateOf(false) }
@@ -222,6 +230,9 @@ internal fun AppGate(
     }
 
     fun startProfileSelection(profileIndex: Int) {
+        if (profileSelectionLoading || pendingProfileIndex != null) return
+        profileSelectionLoading = true
+        avatarHandoff?.start(profileIndex)
         pendingProfileIndex = profileIndex
         ThemeSettingsRepository.applyProfileTheme(profileIndex)
         profilePreload = scope.launch { ProfileRepository.preload(profileIndex) }
@@ -300,7 +311,7 @@ internal fun AppGate(
                 .firstOrNull { it.profileIndex == profileIndex }
                 ?: return@collect
             autoSkipProfileSelection = false
-            profileSelectionLoading = true
+            if (profileSelectionLoading) return@collect
             skipProfileSelectionEnterAnimation = true
             startProfileSelection(profile.profileIndex)
         }
@@ -346,26 +357,30 @@ internal fun AppGate(
             AppGateScreen.Main
         }
 
-    fun completeProfileSelection() {
-        val profileIndex = pendingProfileIndex ?: return
-        scope.launch {
+    LaunchedEffect(pendingProfileIndex) {
+        val profileIndex = pendingProfileIndex ?: return@LaunchedEffect
+        var waitForHome = false
+        try {
             profilePreload?.join()
-            if (pendingProfileIndex != profileIndex) return@launch
-            pendingProfileIndex = null
-            profilePreload = null
             val profile = ProfileRepository.state.value.profiles
                 .firstOrNull { it.profileIndex == profileIndex }
             if (profile == null) {
                 ThemeSettingsRepository.onProfileChanged()
-                profileSelectionLoading = false
-                return@launch
+                return@LaunchedEffect
             }
             selectProfile(profile, sync = authState is AuthState.Authenticated)
             val nextGate = nextGateScreenAfterProfileInit()
-            if (nextGate == AppGateScreen.Onboarding) profileSelectionLoading = false
+            waitForHome = nextGate == AppGateScreen.Main
             gateScreen = nextGate.name
             if (!renderMainContent && nextGate == AppGateScreen.Main) {
                 onActivate?.invoke(AppScreenTab.Home)
+            }
+        } finally {
+            profilePreload = null
+            pendingProfileIndex = null
+            if (!waitForHome) {
+                profileSelectionLoading = false
+                avatarHandoff?.reset()
             }
         }
     }
@@ -438,6 +453,9 @@ internal fun AppGate(
                     enterWithCachedProfiles(cachedProfiles)
                 } else {
                     cachedProfileEntry?.cancel()
+                    profilePreload?.cancel()
+                    avatarHandoff?.reset()
+                    pendingProfileIndex = null
                     ProfileRepository.clearInMemory()
                     profileSelectionLoading = false
                     gateScreen = AppGateScreen.Auth.name
@@ -495,6 +513,13 @@ internal fun AppGate(
     }
 
     val mainContentReady = if (renderMainContent) renderedContentReady else externalMainContentReady
+    LaunchedEffect(gateScreen, mainContentReady, profileState.activeProfile?.profileIndex) {
+        if (gateScreen == AppGateScreen.Main.name && mainContentReady && avatarHandoff != null) {
+            val flight = avatarHandoff.flight
+            if (flight != null && flight.profileIndex != profileState.activeProfile?.profileIndex) avatarHandoff.reset()
+            else avatarHandoff.homeIsReady()
+        }
+    }
     val launchScreenVisible = when (gateScreen) {
         AppGateScreen.Loading.name, AppGateScreen.ProfileSelection.name -> true
         AppGateScreen.Main.name -> profileSelectionLoading || !mainContentReady
@@ -529,9 +554,10 @@ internal fun AppGate(
         )
     }
 
+    CompositionLocalProvider(LocalProfileAvatarHandoff provides avatarHandoff) {
     com.nuvio.app.core.ui.RemoteNavigationHost(
         backspaceEnabled = gateScreen != AppGateScreen.Main.name,
-        enabled = isDesktop && gateScreen != AppGateScreen.Auth.name && gateScreen != AppGateScreen.Main.name,
+        enabled = isDesktop && !showStartupIntro && gateScreen != AppGateScreen.Auth.name && gateScreen != AppGateScreen.Main.name,
         restorationKey = gateScreen,
     ) {
         AnimatedContent(
@@ -634,7 +660,7 @@ internal fun AppGate(
             } else {
                 fadeIn(tween(400))
             },
-            exit = fadeOut(tween(400)),
+            exit = fadeOut(tween(com.nuvio.app.core.ui.navigationMotionDuration(180))),
             modifier = Modifier
                 .fillMaxSize()
                 .zIndex(NuvioTokens.Z.dialog),
@@ -646,10 +672,11 @@ internal fun AppGate(
                     ?: profileState.activeProfile
                     ?: profileState.profiles.firstOrNull(),
                 // CodeineXO: the profile backdrop (and Aurora) shows from the first frame, loading included.
-                backdropVisible = true,
+                backdropVisible = !showStartupIntro || startupBackdropRevealed,
                 backdropColor = hoveredProfileColor,
                 showProfiles = launchScreenShowsProfiles,
-                onLoadingShown = ::completeProfileSelection,
+                enteringProfile = pendingProfileIndex != null || profileSelectionLoading,
+                showAvatarLoading = avatarHandoff?.flight != null,
                 modifier = Modifier.fillMaxSize(),
             ) {
                 val onBack: (() -> Unit)? = if (!autoSkipProfileSelection) {
@@ -661,14 +688,13 @@ internal fun AppGate(
                     null
                 }
                 PlatformBackHandler(
-                    enabled = gateScreen == AppGateScreen.ProfileSelection.name && !profileSelectionLoading,
+                    enabled = gateScreen == AppGateScreen.ProfileSelection.name && !profileSelectionLoading && !showStartupIntro,
                 ) {
                     onBack?.invoke()
                 }
                 ProfileSelectionScreen(
                     onProfileSelected = { profile ->
                         if (!profileSelectionLoading) {
-                            profileSelectionLoading = true
                             skipProfileSelectionEnterAnimation = false
                             startProfileSelection(profile.profileIndex)
                         }
@@ -683,7 +709,8 @@ internal fun AppGate(
                         skipProfileSelectionEnterAnimation = false
                         gateScreen = AppGateScreen.ProfileEdit.name
                     },
-                    interactionEnabled = !profileSelectionLoading,
+                    interactionEnabled = !profileSelectionLoading && !showStartupIntro,
+                    selectedProfileIndex = pendingProfileIndex,
                     onBack = onBack,
                     activeProfileIndex = if (autoSkipProfileSelection) null else profileState.activeProfile?.profileIndex,
                     onHoverColorChange = { hoveredProfileColor = it },
@@ -691,5 +718,17 @@ internal fun AppGate(
                 )
             }
         }
+        if (avatarHandoff != null) {
+            ProfileAvatarFlightOverlay(avatarHandoff, Modifier.zIndex(NuvioTokens.Z.dialog + 1f))
+        }
+        if (showStartupIntro) {
+            StartupBrandIntro(
+                ready = gateScreen != AppGateScreen.Loading.name,
+                onFinished = { startupIntroFinished = true },
+                onReveal = { startupBackdropRevealed = true },
+                modifier = Modifier.zIndex(NuvioTokens.Z.dialog + 2f),
+            )
+        }
+    }
     }
 }

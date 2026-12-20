@@ -10,6 +10,10 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.*
 import com.nuvio.app.core.ui.LocalRemoteNavigation
+import com.nuvio.app.core.ui.horizontalFocusStep
+import com.nuvio.app.core.ui.remoteDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 
 internal data class StreamResultsFocusKey(val isTab: Boolean, val id: String?)
 internal data class StreamResultsFocusRequest(val filter: String?)
@@ -64,9 +68,7 @@ internal fun Modifier.streamResultsNavigation(
     onFilterSelected: (String?) -> Unit,
 ): Modifier = composed {
     val session = LocalRemoteNavigation.current
-    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
-    val previousKey = if (rtl) Key.DirectionRight else Key.DirectionLeft
-    val nextKey = if (rtl) Key.DirectionLeft else Key.DirectionRight
+    val layoutDirection = LocalLayoutDirection.current
     this.onFocusChanged { if (!it.hasFocus) navigation.pending = null }
         .pointerInput(navigation) {
             awaitPointerEventScope {
@@ -81,13 +83,14 @@ internal fun Modifier.streamResultsNavigation(
         .onPreviewKeyEvent { event ->
             val focused = navigation.focused
             val resultFocused = focused != null && !focused.isTab
-            val horizontal = event.key == previousKey || event.key == nextKey
+            val step = streamProviderStep(event.key, layoutDirection)
+            val horizontal = step != null
             val toTab = resultFocused && focused?.id == navigation.firstResult && event.key == Key.DirectionUp
             val toResults = focused == StreamResultsFocusKey(true, selectedFilter) && event.key == Key.DirectionDown
             // Tab-row edges: stop here instead of letting focus search jump to another row.
             val tabRowEdge = focused != null && focused.isTab && (
-                event.key == nextKey && focused.id == tabs.lastOrNull() && focused.id != REFRESH_TAB_ID ||
-                    event.key == previousKey && focused.id == REFRESH_TAB_ID
+                step == 1 && focused.id == tabs.lastOrNull() && focused.id != REFRESH_TAB_ID ||
+                    step == -1 && focused.id == REFRESH_TAB_ID
                 )
             if (session != null && tabRowEdge) {
                 session.keyboard = true
@@ -107,12 +110,12 @@ internal fun Modifier.streamResultsNavigation(
                         toResults -> navigation.enterResults(selectedFilter)
                         else -> {
                             val index = tabs.indexOf(selectedFilter)
-                            val next = index + if (event.key == previousKey) -1 else 1
-                            if (index >= 0 && next in tabs.indices) {
+                            val next = adjacentStreamProviderIndex(index, tabs.size, checkNotNull(step))
+                            if (next != null) {
                                 val filter = tabs[next]
                                 navigation.enterResults(filter)
                                 onFilterSelected(filter)
-                            } else if (event.key == previousKey && next < 0) {
+                            } else if (step == -1 && index <= 0) {
                                 return@onPreviewKeyEvent false
                             }
                         }
@@ -122,3 +125,9 @@ internal fun Modifier.streamResultsNavigation(
             }
         }.focusGroup()
 }
+
+internal fun streamProviderStep(key: Key, layoutDirection: LayoutDirection): Int? =
+    remoteDirection(key)?.let { horizontalFocusStep(it, layoutDirection) }
+
+internal fun adjacentStreamProviderIndex(index: Int, count: Int, step: Int): Int? =
+    (index + step).takeIf { index in 0 until count && it in 0 until count }

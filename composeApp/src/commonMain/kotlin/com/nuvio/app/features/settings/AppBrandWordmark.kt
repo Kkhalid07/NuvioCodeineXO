@@ -43,31 +43,18 @@ internal fun AppBrandWordmark(
     contentDescription: String? = null,
     icon: AppIconOption? = null,
 ) {
-    val resource = rememberWordmarkIcon(icon)
-    val environment = rememberResourceEnvironment()
-
+    val painter = rememberAppBrandIconPainter(icon)
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        key(resource, environment) {
-            val image by produceState<Result<ImageBitmap>?>(null) {
-                value = loadWordmarkIcon(resource, environment)
-            }
-            val bitmap = image?.getOrNull()
-            val painter = when {
-                bitmap != null -> remember(bitmap) { BitmapPainter(bitmap) }
-                image?.isFailure == true -> painterResource(resource)
-                else -> remember { ColorPainter(Color.Transparent) }
-            }
-            Image(
-                painter = painter,
-                contentDescription = contentDescription,
-                modifier = Modifier.fillMaxHeight().aspectRatio(1f),
-                contentScale = ContentScale.Fit,
-            )
-        }
+        Image(
+            painter = painter,
+            contentDescription = contentDescription,
+            modifier = Modifier.fillMaxHeight().aspectRatio(1f),
+            contentScale = ContentScale.Fit,
+        )
         Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = "NuvioCodeineXO",
@@ -80,6 +67,23 @@ internal fun AppBrandWordmark(
             maxLines = 1,
             softWrap = false,
         )
+    }
+}
+
+@Composable
+internal fun rememberAppBrandIconPainter(icon: AppIconOption? = null): androidx.compose.ui.graphics.painter.Painter {
+    val resource = rememberWordmarkIcon(icon)
+    val environment = rememberResourceEnvironment()
+    return key(resource, environment) {
+        val image by produceState<Result<ImageBitmap>?>(null) {
+            value = loadWordmarkIcon(resource, environment)
+        }
+        val bitmap = image?.getOrNull()
+        when {
+            bitmap != null -> remember(bitmap) { BitmapPainter(bitmap) }
+            image?.isFailure == true -> painterResource(resource)
+            else -> remember { ColorPainter(Color.Transparent) }
+        }
     }
 }
 

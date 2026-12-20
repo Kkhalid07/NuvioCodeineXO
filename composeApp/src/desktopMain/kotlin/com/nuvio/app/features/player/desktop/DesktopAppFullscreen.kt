@@ -247,6 +247,7 @@ internal class DesktopAppFullscreenController {
             width = 0,
             height = 0,
         )
+        applyNativeDesktopWindowChrome(window)
         val wasMaximized = fullscreenState.wasMaximized
         windowsFullscreenState = null
 

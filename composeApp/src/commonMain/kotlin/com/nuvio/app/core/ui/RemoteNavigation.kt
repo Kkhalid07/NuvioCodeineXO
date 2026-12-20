@@ -16,6 +16,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.focus.*
@@ -58,8 +60,9 @@ internal class RemoteNavigationSession {
     var keyboard by mutableStateOf(false)
     var pointerHoverReady by mutableStateOf(true)
     var enterHeld = false
-    var leftHeld = false
-    var leftMovedDuringHold = false
+    val towardSidebar: FocusDirection get() = (focusedTarget?.layoutDirection ?: LayoutDirection.Ltr).startFocusDirection()
+    var sidebarArrowHeld = false
+    var movedTowardSidebarDuringHold = false
     var arrowHeldKey: Key? = null
     var streamSourceMovedDuringHold = false
     val rememberedFocus = mutableMapOf<Any, Int>()
@@ -162,7 +165,7 @@ internal class RemoteNavigationSession {
         return targets.firstOrNull { it.route == root && it.manager === manager && it.role == role && it.sidebarEntry }
     }
 
-    fun canEnterSidebar(): Boolean = !leftMovedDuringHold
+    fun canEnterSidebar(): Boolean = !movedTowardSidebarDuringHold
 
     fun sidebarFocusBlocked(route: Any): Boolean =
         (preferContentEntry && contentEntryPending) ||
@@ -185,8 +188,8 @@ internal class RemoteNavigationSession {
         activeShelf?.stop()
         activeShelf = null
         cancelPosterNavigation()
-        leftHeld = false
-        leftMovedDuringHold = false
+        sidebarArrowHeld = false
+        movedTowardSidebarDuringHold = false
         arrowHeldKey = null
         streamSourceMovedDuringHold = false
     }
@@ -221,19 +224,20 @@ internal class RemoteNavigationSession {
             arrowHeldKey = null
             streamSourceMovedDuringHold = false
         }
-        if (event.key == Key.DirectionLeft && !RemoteTextEditing.isTextInputFocused) {
+        val towardSidebarKey = remoteDirection(event.key) == towardSidebar
+        if (towardSidebarKey && !RemoteTextEditing.isTextInputFocused) {
             if (event.type == KeyEventType.KeyDown) {
-                if (!leftHeld) {
-                    leftHeld = true
-                    leftMovedDuringHold = false
+                if (!sidebarArrowHeld) {
+                    sidebarArrowHeld = true
+                    movedTowardSidebarDuringHold = false
                 }
             } else if (event.type == KeyEventType.KeyUp) {
-                leftHeld = false
-                leftMovedDuringHold = false
+                sidebarArrowHeld = false
+                movedTowardSidebarDuringHold = false
             }
-        } else if (event.type == KeyEventType.KeyDown && event.key != Key.DirectionLeft && !RemoteTextEditing.isTextInputFocused) {
-            leftHeld = false
-            leftMovedDuringHold = false
+        } else if (event.type == KeyEventType.KeyDown && !RemoteTextEditing.isTextInputFocused) {
+            sidebarArrowHeld = false
+            movedTowardSidebarDuringHold = false
         }
         return false
     }
@@ -306,10 +310,13 @@ internal class RemoteNavigationSession {
             }) {
             if (navigationTarget(route, manager, RemoteNavigationRole.TopBar)?.requester?.requestFocus() == true) return true
         }
+        val layout = source?.layoutDirection ?: LayoutDirection.Ltr
+        val towardStart = layout.startFocusDirection()
+        val towardEnd = layout.endFocusDirection()
         if (source?.role == RemoteNavigationRole.SectionNavigation) {
             when (direction) {
-                FocusDirection.Right -> return focusContent(route)
-                FocusDirection.Left -> return navigationTarget(route, manager)?.requester?.requestFocus() == true
+                towardEnd -> return focusContent(route)
+                towardStart -> return navigationTarget(route, manager)?.requester?.requestFocus() == true
                 FocusDirection.Up, FocusDirection.Down -> {
                     val siblings = targets.filter { it.route == route && it.manager === manager && it.role == source.role && it.bounds != null }
                         .sortedBy { it.bounds!!.top }
@@ -326,9 +333,10 @@ internal class RemoteNavigationSession {
         val sectionEntry = navigationTarget(route, manager, RemoteNavigationRole.SectionNavigation)
         if (sectionEntry != null && source?.role?.isNavigation == false) {
             val before = source.bounds
-            if (direction == FocusDirection.Left && before != null && targets.none {
+            if (direction == towardStart && before != null && targets.none {
                     it !== source && it.route == route && !it.role.isNavigation && it.bounds?.let { b ->
-                        b.center.x < before.center.x && b.bottom > before.top && b.top < before.bottom
+                        (if (towardStart == FocusDirection.Left) b.center.x < before.center.x else b.center.x > before.center.x) &&
+                            b.bottom > before.top && b.top < before.bottom
                     } == true
                 }) return sectionEntry.requester.requestFocus()
             // Keep vertical traversal in the content pane, including lazy-list edges.
@@ -378,7 +386,7 @@ internal class RemoteNavigationSession {
         val isSourceTopBar = source?.role == RemoteNavigationRole.TopBar
         val isSourceStreamSource = source?.role == RemoteNavigationRole.StreamSource
         val sidebarEntry = navigationTarget(route, manager)
-        if (isSourceSidebar && direction == FocusDirection.Right) {
+        if (isSourceSidebar && direction == towardEnd) {
             if (focusContent(route, fromSidebar = true)) return true
         }
         val restoreDestinationRow = !horizontal && route in rowMemoryRoutes
@@ -392,7 +400,7 @@ internal class RemoteNavigationSession {
             val isDestinationSidebar = destination?.role == RemoteNavigationRole.Sidebar
             val isDestinationStreamSource = destination?.role == RemoteNavigationRole.StreamSource
             if (!isSourceSidebar && isDestinationSidebar) {
-                if (direction != FocusDirection.Left || !canEnterSidebar()) {
+                if (direction != towardStart || !canEnterSidebar()) {
                     source?.requester?.requestFocus()
                     return false
                 }
@@ -406,8 +414,8 @@ internal class RemoteNavigationSession {
                     return false
                 }
             }
-            if (!isSourceSidebar && !isDestinationSidebar && direction == FocusDirection.Left) {
-                leftMovedDuringHold = true
+            if (!isSourceSidebar && !isDestinationSidebar && direction == towardStart) {
+                movedTowardSidebarDuringHold = true
             }
             if (isSourceStreamSource && isDestinationStreamSource) {
                 streamSourceMovedDuringHold = true
@@ -426,7 +434,8 @@ internal class RemoteNavigationSession {
             isSourceSidebar -> when (direction) {
                 FocusDirection.Up -> candidates.filter { it.role == RemoteNavigationRole.Sidebar && it.bounds!!.center.y < origin.center.y }
                 FocusDirection.Down -> candidates.filter { it.role == RemoteNavigationRole.Sidebar && it.bounds!!.center.y > origin.bottom }
-                FocusDirection.Right -> candidates.filter { it.role != RemoteNavigationRole.Sidebar }
+                towardEnd -> candidates.filter { it.role != RemoteNavigationRole.Sidebar &&
+                    (if (towardEnd == FocusDirection.Left) it.bounds!!.center.x < origin.center.x else it.bounds!!.center.x > origin.center.x) }
                 else -> emptyList()
             }
             direction == FocusDirection.Up -> candidates.filter {
@@ -436,15 +445,11 @@ internal class RemoteNavigationSession {
                     (it.bounds!!.right > origin.left - origin.width && it.bounds!!.left < origin.right + origin.width)
                 )
             }
-            direction == FocusDirection.Left -> candidates.filter {
-                it.bounds!!.center.x < origin.center.x && (
-                    (it.role == RemoteNavigationRole.Sidebar && !isSourceSidebar && canEnterSidebar()) ||
-                    (it.role != RemoteNavigationRole.Sidebar && kotlin.math.abs(it.bounds!!.center.y - origin.center.y) < maxOf(origin.height, it.bounds!!.height) * 2.5f)
-                )
-            }
-            direction == FocusDirection.Right -> candidates.filter {
-                it.role != RemoteNavigationRole.Sidebar && it.bounds!!.center.x > origin.center.x &&
-                    kotlin.math.abs(it.bounds!!.center.y - origin.center.y) < maxOf(origin.height, it.bounds!!.height) * 2.5f
+            horizontal -> candidates.filter {
+                val bounds = it.bounds!!
+                val inDirection = if (direction == FocusDirection.Left) bounds.center.x < origin.center.x else bounds.center.x > origin.center.x
+                inDirection && if (it.role == RemoteNavigationRole.Sidebar) direction == towardStart && canEnterSidebar()
+                else kotlin.math.abs(bounds.center.y - origin.center.y) < maxOf(origin.height, bounds.height) * 2.5f
             }
             source?.role == RemoteNavigationRole.Back && (direction == FocusDirection.Down || direction == FocusDirection.Right) ->
                 candidates.filter { it.role != RemoteNavigationRole.Back && it.role != RemoteNavigationRole.Sidebar }
@@ -494,8 +499,8 @@ internal class RemoteNavigationSession {
             val requested = if (restoreDestinationRow && candidate.rowKey != source?.rowKey) requestRowFocus(candidate)
                 else candidate.requester.requestFocus()
             if (requested) {
-                if (!isSourceSidebar && candidate.role != RemoteNavigationRole.Sidebar && direction == FocusDirection.Left) {
-                    leftMovedDuringHold = true
+                if (!isSourceSidebar && candidate.role != RemoteNavigationRole.Sidebar && direction == towardStart) {
+                    movedTowardSidebarDuringHold = true
                 }
                 if (isSourceStreamSource && candidate.role == RemoteNavigationRole.StreamSource) {
                     streamSourceMovedDuringHold = true
@@ -511,6 +516,7 @@ internal enum class RemoteNavigationRole { Default, Back, Sidebar, TopBar, Secti
 }
 
 internal class RemoteFocusTarget(val route: Any, val identity: Int, val requester: FocusRequester, val initialFocus: Boolean, val role: RemoteNavigationRole, val manager: FocusManager, val sidebarEntry: Boolean = false) {
+    var layoutDirection = LayoutDirection.Ltr
     var rowKey: Int? = null
     var verticalOnly: Boolean = false
     var verticalGroup: Any? = null
@@ -928,6 +934,8 @@ internal fun Modifier.remoteNavigationTarget(
     val requester = remember { FocusRequester() }
     val effectiveRole = role ?: LocalRemoteNavigationRole.current
     val target = remember(route, identity, initialFocus, effectiveRole, focusManager, sidebarEntry) { RemoteFocusTarget(route, identity, requester, initialFocus, effectiveRole, focusManager, sidebarEntry) }
+    val layoutDirection = LocalLayoutDirection.current
+    SideEffect { target.layoutDirection = layoutDirection }
     val shelfItem = LocalPosterShelfItem.current
     val poster = LocalPosterNavigationItem.current
     val pageBoundary = LocalRemoteNavigationPageBoundary.current

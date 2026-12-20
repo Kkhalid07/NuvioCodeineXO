@@ -17,6 +17,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
+import com.nuvio.app.features.player.InAppPlayerManager
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -118,7 +122,7 @@ fun main(args: Array<String>) {
     configureLinuxSwingGlobalsBeforeAwt()
     installDesktopOpenUriHandler()
     handleDesktopLaunchArgs(args)
-    preloadNativePlayerBridgeAsync()
+    if (DesktopHostOs.current != DesktopHostOs.WINDOWS) preloadNativePlayerBridgeAsync()
     // Load cached profile data synchronously so the profile color is available
     // on the very first Compose frame (matching Android's SharedPreferences behavior).
     com.nuvio.app.features.downloads.DesktopDownloadLocation.install()
@@ -135,6 +139,19 @@ fun main(args: Array<String>) {
                 ?: System.getenv("NUVIO_DESKTOP_SMOKE_PLAYER_URL")
             )
             ?.takeIf { it.isNotBlank() }
+        var homeReady by remember { mutableStateOf(false) }
+        var playerWarmupHandled by remember { mutableStateOf(false) }
+        val reportHomeReady: (Boolean) -> Unit = remember { { ready -> homeReady = ready } }
+        LaunchedEffect(homeReady, smokePlayerUrl) {
+            if (DesktopHostOs.current == DesktopHostOs.WINDOWS &&
+                smokePlayerUrl == null && homeReady && !playerWarmupHandled
+            ) {
+                // Let the first Home frames and the profile avatar finish before an optional WebView2 warm-up.
+                delay(2500)
+                playerWarmupHandled = true
+                if (InAppPlayerManager.activeLaunch.value == null) preloadNativePlayerBridgeAsync()
+            }
+        }
         val wasFullscreenOnLastExit = remember { DesktopWindowModeStorage.loadWasFullscreen() }
         val wasMaximizedOnLastExit = remember { DesktopWindowModeStorage.loadWasMaximized() }
         val savedGeometry = remember { DesktopWindowModeStorage.loadWindowedGeometry() }
@@ -308,7 +325,7 @@ fun main(args: Array<String>) {
                             .macosTitleBarDoubleClick(window = window, windowState = windowState),
                     ) {
                         ProvideDesktopWindowInsets(isFullscreen = windowState.placement == WindowPlacement.Fullscreen) {
-                            MiddleClickAutoscroll { App() }
+                            MiddleClickAutoscroll { App(onAppReady = reportHomeReady) }
                         }
                     }
                 }

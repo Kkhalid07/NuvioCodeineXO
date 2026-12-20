@@ -50,6 +50,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -59,6 +60,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInRoot
 import com.nuvio.app.core.ui.navigationGlassFeedback
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -121,6 +123,7 @@ fun ProfileSwitcherTab(
     popupAlignment: Alignment = Alignment.BottomCenter,
     modifier: Modifier = Modifier,
     popupBelowAnchor: Boolean = false,
+    avatarHandoffTarget: Boolean = false,
 ) {
     val profileState by ProfileRepository.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -277,6 +280,7 @@ fun ProfileSwitcherTab(
                 avatars = avatars,
                 selected = selected,
                 size = avatarSize,
+                handoffTarget = avatarHandoffTarget,
             )
         }
 
@@ -1182,6 +1186,7 @@ fun ActiveProfileMiniAvatar(
     avatars: List<AvatarCatalogItem>,
     selected: Boolean,
     size: Int = 24,
+    handoffTarget: Boolean = false,
 ) {
     val tokens = MaterialTheme.nuvio
     if (profile == null) {
@@ -1201,6 +1206,14 @@ fun ActiveProfileMiniAvatar(
         profileAvatarImageUrl(profile, avatarItem)
     }
 
+    val handoff = if (handoffTarget) LocalProfileAvatarHandoff.current else null
+    val flight = handoff?.flight?.takeIf { it.profileIndex == profile.profileIndex }
+    var imageFailed by remember(avatarImageUrl) { mutableStateOf(false) }
+    if (flight != null) {
+        DisposableEffect(handoff, profile.profileIndex) {
+            onDispose { handoff?.clearDestination(profile.profileIndex) }
+        }
+    }
     val borderColor = if (selected) {
         tokens.colors.borderSelected
     } else {
@@ -1210,6 +1223,9 @@ fun ActiveProfileMiniAvatar(
     Box(
         modifier = Modifier
             .size(size.dp)
+            .then(if (flight == null) Modifier else Modifier
+                .onGloballyPositioned { handoff?.updateDestination(profile.profileIndex, it.boundsInRoot()) }
+                .graphicsLayer { alpha = 0f })
             .clip(tokens.shapes.avatar)
             .background(
                 if (avatarImageUrl != null) {
@@ -1221,7 +1237,7 @@ fun ActiveProfileMiniAvatar(
             .border(tokens.borders.thin + NuvioTokens.Space.hairline, borderColor, tokens.shapes.avatar),
         contentAlignment = Alignment.Center,
     ) {
-        if (avatarImageUrl != null) {
+        if (avatarImageUrl != null && !imageFailed) {
             AsyncImage(
                 model = avatarImageUrl,
                 contentDescription = profile.name,
@@ -1229,6 +1245,8 @@ fun ActiveProfileMiniAvatar(
                 contentScale = ContentScale.Crop,
                 // Always-on GIF avatars repainted the whole window ~10x/s while idle.
                 desktopAnimation = NuvioDesktopAnimation.OnHover,
+                placeholder = flight?.visual?.painter,
+                onError = { imageFailed = true },
             )
         } else if (profile.name.isNotBlank()) {
             Text(

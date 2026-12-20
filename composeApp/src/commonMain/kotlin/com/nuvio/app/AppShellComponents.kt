@@ -682,6 +682,7 @@ internal fun TabletFloatingTopBar(
                                 onAddProfileRequested = onAddProfileRequested,
                                 onPopupStateChanged = { isProfileSwitcherOpen = it },
                                 avatarSize = avatarSize,
+                                avatarHandoffTarget = true,
                                 hazeState = hazeState,
                                 popupAlignment = Alignment.TopCenter,
                             )
@@ -842,7 +843,7 @@ internal fun DesktopHoverSidebar(
                     onEnter = {
                         if (requestedFocusDirection == FocusDirection.Down || requestedFocusDirection == FocusDirection.Up) {
                             cancelFocusChange()
-                        } else if (requestedFocusDirection == FocusDirection.Left && session?.canEnterSidebar() == false) {
+                        } else if (requestedFocusDirection == session?.towardSidebar && session?.canEnterSidebar() == false) {
                             cancelFocusChange()
                         }
                     }
@@ -1073,6 +1074,7 @@ private fun DesktopSidebarProfileTrigger(
                     avatars = avatars,
                     selected = false,
                     size = 32,
+                    handoffTarget = true,
                 )
             }
             AnimatedVisibility(

@@ -51,12 +51,12 @@ internal fun RemoteNavigationSession.moveControlFocus(source: RemoteFocusTarget,
             else -> return null
         }
         if (destination != null) {
-            if (destination.requester.requestFocus() && direction == FocusDirection.Left) leftMovedDuringHold = true
+            if (destination.requester.requestFocus() && direction == source.layoutDirection.startFocusDirection()) movedTowardSidebarDuringHold = true
         } else if (direction == FocusDirection.Up) {
             val topBar = navigationTarget(source.route, source.manager, RemoteNavigationRole.TopBar)
             if (topBar?.requester?.requestFocus() == true) return true
             return null
-        } else if (horizontal && direction == FocusDirection.Left && canEnterSidebar()) {
+        } else if (horizontal && direction == source.layoutDirection.startFocusDirection() && canEnterSidebar()) {
             val sidebar = navigationTarget(source.route, source.manager)
             if (sidebar?.requester?.requestFocus() == true) return true
             return null
@@ -64,8 +64,8 @@ internal fun RemoteNavigationSession.moveControlFocus(source: RemoteFocusTarget,
         return true
     }
     fun focus(target: RemoteFocusTarget?): Boolean {
-        if (target?.requester?.requestFocus() == true && direction == FocusDirection.Left && leftHeld) {
-            leftMovedDuringHold = true
+        if (target?.requester?.requestFocus() == true && direction == source.layoutDirection.startFocusDirection() && sidebarArrowHeld) {
+            movedTowardSidebarDuringHold = true
         }
         return true
     }
@@ -83,7 +83,7 @@ internal fun RemoteNavigationSession.moveControlFocus(source: RemoteFocusTarget,
         val index = row.indexOf(source)
         val next = row.getOrNull(index + if (direction == FocusDirection.Right) 1 else -1)
         if (next != null) return focus(next)
-        if (direction == FocusDirection.Left && canEnterSidebar()) {
+        if (direction == source.layoutDirection.startFocusDirection() && canEnterSidebar()) {
             val sidebar = navigationTarget(source.route, source.manager)
             if (sidebar?.requester?.requestFocus() == true) return true
             return null

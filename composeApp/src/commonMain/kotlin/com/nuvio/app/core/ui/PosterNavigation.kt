@@ -274,9 +274,11 @@ internal fun RemoteNavigationSession.movePosterHorizontally(source: RemoteFocusT
     val page = posterPages[item.page] ?: return
     val row = page.rows.firstOrNull { it.key == item.row } ?: return
     if (posterMoveJob?.isActive == true) cancelPosterNavigation()
-    val next = item.index + if (direction == FocusDirection.Right) 1 else -1
+    val step = horizontalFocusStep(direction, source.layoutDirection, page.shelves[row.key]?.layoutInfo?.reverseLayout == true) ?: return
+    val next = item.index + step
     if (item.role != PosterTargetRole.Poster || next !in row.items.indices) {
-        if (direction == FocusDirection.Left && canEnterSidebar()) {
+        if (item.role == PosterTargetRole.Poster && step < 0 &&
+            direction == source.layoutDirection.startFocusDirection() && canEnterSidebar()) {
             val sidebar = navigationTarget(source.route, source.manager)
             if (sidebar?.requester?.requestFocus() == true) return
         }
@@ -294,7 +296,7 @@ internal fun RemoteNavigationSession.movePosterHorizontally(source: RemoteFocusT
     if (!moved || destination == null || destination.page != item.page || destination.row != item.row || destination.index != next) {
         source.requester.requestFocus()
         enqueuePosterMove(source, direction)
-    } else if (direction == FocusDirection.Left && leftHeld) leftMovedDuringHold = true
+    } else if (direction == source.layoutDirection.startFocusDirection() && sidebarArrowHeld) movedTowardSidebarDuringHold = true
 }
 
 internal suspend fun RemoteNavigationSession.revealHorizontallyFocusedPoster(item: PosterNavigationItem) {
@@ -390,19 +392,20 @@ private suspend fun RemoteNavigationSession.movePosterInPage(source: RemoteFocus
     val row = rows.firstOrNull { it.key == item.row } ?: return
     if (direction == FocusDirection.Left || direction == FocusDirection.Right) {
         page.lane = null
-        if (item.role == PosterTargetRole.EndAction && direction == FocusDirection.Right) return
+        val step = horizontalFocusStep(direction, source.layoutDirection, page.shelves[row.key]?.layoutInfo?.reverseLayout == true) ?: return
+        if (item.role == PosterTargetRole.EndAction && step > 0) return
         val next = if (item.role == PosterTargetRole.EndAction) row.items.lastIndex
-            else item.index + if (direction == FocusDirection.Right) 1 else -1
+            else item.index + step
         if (next in row.items.indices) {
             val nativeHorizontal = item.page == "home" || item.page == "collection"
             if (focusPoster(item.page, row, next, animated = !nativeHorizontal,
-                    rightLookAhead = !nativeHorizontal && direction == FocusDirection.Right,
+                    rightLookAhead = !nativeHorizontal && step > 0,
                     anchorPrecedingPoster = !row.grid) &&
-                direction == FocusDirection.Left && leftHeld) leftMovedDuringHold = true
-        } else if (direction == FocusDirection.Right && item.role == PosterTargetRole.Poster) {
+                direction == source.layoutDirection.startFocusDirection() && sidebarArrowHeld) movedTowardSidebarDuringHold = true
+        } else if (step > 0 && item.role == PosterTargetRole.Poster) {
             targets.firstOrNull { it.poster?.let { p -> p.page == item.page && p.row == item.row && p.role == PosterTargetRole.EndAction } == true }
                 ?.requester?.requestFocus()
-        } else if (direction == FocusDirection.Left && canEnterSidebar()) {
+        } else if (direction == source.layoutDirection.startFocusDirection() && canEnterSidebar()) {
             val sidebar = navigationTarget(source.route, source.manager)
             sidebar?.requester?.requestFocus()
         }

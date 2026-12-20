@@ -480,8 +480,17 @@ private const val ShaderCacheMaxAgeMs = 60L * 24 * 60 * 60 * 1000
 private const val ShaderCacheMaxBytes = 50L * 1024 * 1024
 
 internal fun preloadNativePlayerBridgeAsync() {
+    if (DesktopHostOs.current == DesktopHostOs.WINDOWS) {
+        // Accessing the object invokes its DLL load and runtime setup before preloadAsync runs.
+        Thread({
+            runCatching { NativePlayerBridge.preloadAsync() }
+        }, "nuvio-windows-player-bootstrap").apply {
+            isDaemon = true
+            start()
+        }
+        return
+    }
     if (DesktopHostOs.current == DesktopHostOs.MACOS ||
-        DesktopHostOs.current == DesktopHostOs.WINDOWS ||
         DesktopHostOs.current == DesktopHostOs.LINUX
     ) {
         runCatching {

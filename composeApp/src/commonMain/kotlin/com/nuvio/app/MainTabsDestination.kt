@@ -245,6 +245,7 @@ internal fun MainTabsDestination(
                         onPopupStateChanged = { isTopProfileSwitcherOpen = it },
                         avatarSize = if (isDesktop && screenWidth < 800.dp) 26 else if (isDesktop && screenWidth > 1600.dp) 30 else 28,
                         popupBelowAnchor = isDesktop || isTabletLayout,
+                        avatarHandoffTarget = isDesktop,
                     )
                 },
             ),

@@ -93,13 +93,14 @@ internal class PosterShelfController(
         // so rapid taps and hold ticks are retained while scrolling reveals it.
         val current = keys.indexOf(anchor).takeIf { selectionJob?.isActive == true && it >= 0 }
             ?: keys.indexOf(item.key).takeIf { it >= 0 } ?: item.index
-        val next = current + if (direction == FocusDirection.Right) 1 else -1
+        val step = horizontalFocusStep(direction, source.layoutDirection, state.layoutInfo.reverseLayout) ?: return
+        val next = current + step
         if (next !in keys.indices) {
             // Finish revealing the requested boundary item before leaving the shelf.
             if (selectionJob?.isActive == true) return
             // Preserve the existing explicit end action and sidebar rules.
             if (source.poster != null) session.enqueuePosterMove(source, direction)
-            else if (direction == FocusDirection.Left) {
+            else if (direction == source.layoutDirection.startFocusDirection()) {
                 // Unregistered shelves (including Library rows) need the same
                 // explicit sidebar destination as registered Home poster rows.
                 // Spatial search can choose another row, which this shelf rejects.
@@ -151,8 +152,8 @@ internal class PosterShelfController(
                 }.first { it != null }
             }
             if (target != null && session.keyboard && session.activeShelf === this@PosterShelfController) {
-                if (target.requester.requestFocus() && direction == FocusDirection.Left && session.leftHeld) {
-                    session.leftMovedDuringHold = true
+                if (target.requester.requestFocus() && direction == source?.layoutDirection?.startFocusDirection() && session.sidebarArrowHeld) {
+                    session.movedTowardSidebarDuringHold = true
                 }
                 source?.poster?.let { session.posterPages[it.page]?.lane = null }
             }

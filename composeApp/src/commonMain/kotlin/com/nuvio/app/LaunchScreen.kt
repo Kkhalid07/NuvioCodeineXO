@@ -13,13 +13,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,19 +36,14 @@ internal fun LaunchScreen(
     profile: NuvioProfile?,
     backdropVisible: Boolean,
     showProfiles: Boolean,
-    onLoadingShown: () -> Unit,
+    enteringProfile: Boolean,
     modifier: Modifier = Modifier,
     backdropColor: Color? = null,
+    showAvatarLoading: Boolean = false,
     profiles: @Composable () -> Unit,
 ) {
     val contentTransition = updateTransition(showProfiles, label = "launch_screen")
-    val currentOnLoadingShown by rememberUpdatedState(onLoadingShown)
-    LaunchedEffect(contentTransition.currentState, contentTransition.isRunning) {
-        if (!contentTransition.currentState && !contentTransition.isRunning) {
-            withFrameNanos { }
-            currentOnLoadingShown()
-        }
-    }
+    val selectionDuration = com.nuvio.app.core.ui.navigationMotionDuration(150)
     Box(modifier = modifier) {
         AnimatedVisibility(
             visible = backdropVisible,
@@ -68,21 +60,31 @@ internal fun LaunchScreen(
         contentTransition.AnimatedContent(
             modifier = Modifier.fillMaxSize(),
             transitionSpec = {
-                fadeIn(tween(NuvioTokens.Motion.slowMillis))
-                    .togetherWith(fadeOut(tween(NuvioTokens.Motion.fastMillis)))
+                if (initialState && !targetState && enteringProfile) {
+                    fadeIn(tween(selectionDuration)).togetherWith(fadeOut(tween(selectionDuration)))
+                } else {
+                    fadeIn(tween(NuvioTokens.Motion.slowMillis))
+                        .togetherWith(fadeOut(tween(NuvioTokens.Motion.fastMillis)))
+                }
             },
         ) { profilesVisible ->
             if (profilesVisible) {
                 profiles()
             } else {
-                LoadingContent()
+                LoadingContent(showAvatarLoading)
             }
         }
     }
 }
 
 @Composable
-private fun LoadingContent() {
+private fun LoadingContent(showAvatarLoading: Boolean) {
+    if (showAvatarLoading) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            NuvioLoadingIndicator(modifier = Modifier.offset(y = 81.dp))
+        }
+        return
+    }
     val indicatorState = remember { MutableTransitionState(false).apply { targetState = true } }
     Box(
         modifier = Modifier.fillMaxSize(),

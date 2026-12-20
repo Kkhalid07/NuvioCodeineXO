@@ -69,13 +69,13 @@ internal fun RemoteNavigationSession.movePageFocus(source: RemoteFocusTarget, di
     }.any { candidate ->
         val requested = if ((direction == FocusDirection.Up || direction == FocusDirection.Down) && candidate.rowKey != source.rowKey) requestRowFocus(candidate)
             else candidate.requester.requestFocus()
-        if (requested && direction == FocusDirection.Left) {
-            leftMovedDuringHold = true
+        if (requested && direction == source.layoutDirection.startFocusDirection()) {
+            movedTowardSidebarDuringHold = true
         }
         requested
     }
     if (handled) return true
-    if (direction == FocusDirection.Left && canEnterSidebar()) {
+    if (direction == source.layoutDirection.startFocusDirection() && canEnterSidebar()) {
         val sidebarEntry = navigationTarget(source.route, source.manager)
         return sidebarEntry?.requester?.requestFocus() ?: false
     }
