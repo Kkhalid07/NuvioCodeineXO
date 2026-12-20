@@ -334,7 +334,8 @@ internal fun StreamCard(
             // Overlays the card's top-right corner on hover; the text keeps its full width underneath.
             AnimatedVisibility(
                 visible = quickActionsHover.posterRemoveHover(),
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 6.dp),
+                modifier = Modifier.align(if (naturalContent) Alignment.TopStart else Alignment.TopEnd)
+                    .padding(top = 6.dp, start = if (naturalContent) 6.dp else 0.dp, end = if (naturalContent) 0.dp else 6.dp),
                 enter = PosterRemoveFadeIn,
                 exit = PosterRemoveFadeOut,
             ) {

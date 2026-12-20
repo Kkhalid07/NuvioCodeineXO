@@ -43,6 +43,7 @@ data class HomeCatalogSettingsItem(
 }
 
 data class HomeCatalogSettingsUiState(
+    val homeLogoOnly: Boolean = false,
     val heroEnabled: Boolean = true,
     val showCatalogType: Boolean = true,
     val hideUnreleasedContent: Boolean = false,
@@ -104,6 +105,7 @@ private data class StoredHomeCatalogPreference(
 
 @Serializable
 private data class StoredHomeCatalogSettingsPayload(
+    val homeLogoOnly: Boolean = false,
     val heroEnabled: Boolean = true,
     val showCatalogType: Boolean = true,
     val hideUnreleasedContent: Boolean = false,
@@ -149,6 +151,7 @@ object HomeCatalogSettingsRepository {
         set(value) {
             preferencesRef.value = value
         }
+    private var homeLogoOnly = false
     private var heroEnabled = true
     private var showCatalogType = true
     private var hideUnreleasedContent = false
@@ -161,6 +164,7 @@ object HomeCatalogSettingsRepository {
         hasLoaded = false
         preferences = emptyMap()
         heroEnabled = true
+        homeLogoOnly = false
         showCatalogType = true
         hideUnreleasedContent = false
         appInterface = AppInterface.Default
@@ -184,6 +188,7 @@ object HomeCatalogSettingsRepository {
         lastCollectionSync = null
         preferences = emptyMap()
         heroEnabled = true
+        homeLogoOnly = false
         showCatalogType = true
         hideUnreleasedContent = false
         appInterface = AppInterface.Default
@@ -271,6 +276,14 @@ object HomeCatalogSettingsRepository {
         HomeRepository.applyCurrentSettings()
     }
 
+    fun setHomeLogoOnly(enabled: Boolean) {
+        ensureLoaded()
+        if (homeLogoOnly == enabled) return
+        homeLogoOnly = enabled
+        publish()
+        persist()
+    }
+
     fun setShowCatalogType(enabled: Boolean) {
         ensureLoaded()
         if (showCatalogType == enabled) return
@@ -353,6 +366,7 @@ object HomeCatalogSettingsRepository {
     fun resetToDefaults() {
         ensureLoaded()
         heroEnabled = true
+        homeLogoOnly = false
         showCatalogType = true
         hideUnreleasedContent = false
         alwaysAnimateCollectionCards = false
@@ -428,6 +442,7 @@ object HomeCatalogSettingsRepository {
 
         if (parsedPayload != null) {
             lastPersistedPayload = payload
+            homeLogoOnly = parsedPayload.homeLogoOnly
             heroEnabled = parsedPayload.heroEnabled
             showCatalogType = parsedPayload.showCatalogType
             hideUnreleasedContent = parsedPayload.hideUnreleasedContent
@@ -550,6 +565,7 @@ object HomeCatalogSettingsRepository {
             .sortedBy { it.order }
 
         val nextState = HomeCatalogSettingsUiState(
+            homeLogoOnly = homeLogoOnly,
             heroEnabled = heroEnabled,
             showCatalogType = showCatalogType,
             hideUnreleasedContent = hideUnreleasedContent,
@@ -565,6 +581,7 @@ object HomeCatalogSettingsRepository {
     private fun persist() {
         val payload = json.encodeToString(
             StoredHomeCatalogSettingsPayload(
+                homeLogoOnly = homeLogoOnly,
                 heroEnabled = heroEnabled,
                 showCatalogType = showCatalogType,
                 hideUnreleasedContent = hideUnreleasedContent,

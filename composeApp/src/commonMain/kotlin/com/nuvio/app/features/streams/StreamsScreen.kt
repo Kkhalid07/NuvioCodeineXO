@@ -1290,7 +1290,7 @@ internal fun StreamList(
         NuvioDesktopVerticalScrollbar(
             state = listState,
             modifier = Modifier
-                .align(Alignment.CenterEnd)
+                .align(androidx.compose.ui.AbsoluteAlignment.CenterRight)
                 .fillMaxHeight()
                 .padding(vertical = 8.dp, horizontal = 4.dp),
         )

@@ -72,6 +72,9 @@ import nuvio.composeapp.generated.resources.settings_homescreen_section_hero_sou
 import nuvio.composeapp.generated.resources.settings_homescreen_selected_count
 import nuvio.composeapp.generated.resources.settings_homescreen_always_animate_collections
 import nuvio.composeapp.generated.resources.settings_homescreen_always_animate_collections_description
+import androidx.compose.runtime.collectAsState
+import nuvio.composeapp.generated.resources.home_logo_only
+import nuvio.composeapp.generated.resources.home_logo_only_hint
 import nuvio.composeapp.generated.resources.settings_homescreen_show_hero
 import nuvio.composeapp.generated.resources.settings_homescreen_show_hero_description
 import nuvio.composeapp.generated.resources.settings_homescreen_summary
@@ -122,6 +125,16 @@ internal fun LazyListScope.homescreenSettingsContent(
                     onCheckedChange = HomeCatalogSettingsRepository::setHeroEnabled,
                 )
                 SettingsGroupDivider(isTablet = isTablet)
+                if (com.nuvio.app.isDesktop) {
+                    SettingsSwitchRow(
+                        title = stringResource(Res.string.home_logo_only),
+                        description = stringResource(Res.string.home_logo_only_hint),
+                        checked = HomeCatalogSettingsRepository.uiState.collectAsState().value.homeLogoOnly,
+                        isTablet = isTablet,
+                        onCheckedChange = HomeCatalogSettingsRepository::setHomeLogoOnly,
+                    )
+                    SettingsGroupDivider(isTablet = isTablet)
+                }
                 SettingsSwitchRow(
                     title = stringResource(Res.string.layout_catalog_type),
                     description = stringResource(Res.string.layout_catalog_type_sub),

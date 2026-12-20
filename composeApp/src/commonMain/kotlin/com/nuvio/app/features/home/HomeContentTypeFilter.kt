@@ -114,9 +114,10 @@ internal fun HomeContentTypeSelector(
         animationSpec = tween(420, easing = NuvioTokens.Motion.standard),
         label = "home_content_type_glow",
     )
-    val labels = HomeContentType.entries.map { stringResource(it.label) }
+    val tabs = if (com.nuvio.app.isDesktop) listOf(HomeContentType.All, HomeContentType.Movies, HomeContentType.Series) else HomeContentType.entries
+    val labels = tabs.map { stringResource(it.label) }
     val items = remember(selected, labels, onSelect) {
-        HomeContentType.entries.mapIndexed { index, type ->
+        tabs.mapIndexed { index, type ->
             FloatingNavigationItem(
                 label = labels[index],
                 selected = type == selected,

@@ -2949,4 +2949,6 @@
     </plurals>
     <string name="player_android_libmpv_output_gpu_next_desc">Modern libmpv renderer with higher quality processing.</string>
     <string name="player_android_libmpv_output_gpu_desc">Compatibility renderer for devices that have issues with GPU next.</string>
+    <string name="home_logo_only">Show only the logo on Home</string>
+    <string name="home_logo_only_hint">Hide the description and details below the logo on Home</string>
 </resources>

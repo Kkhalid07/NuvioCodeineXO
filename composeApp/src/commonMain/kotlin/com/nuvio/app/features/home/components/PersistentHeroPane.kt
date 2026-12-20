@@ -538,6 +538,7 @@ internal fun PersistentHeroPane(
                             logo = displayed.logo,
                             titlePending = displayed.titlePending,
                             animateLateDetails = true,
+                            logoOnly = isDesktop && com.nuvio.app.features.home.HomeCatalogSettingsRepository.uiState.collectAsStateWithLifecycle().value.homeLogoOnly,
                             showImdbRating = metaSettings.showOverallRatings,
                             showMdbListRatings = showMdbListRatings,
                             showMetadataBadge = displayed.showMetadataBadge,

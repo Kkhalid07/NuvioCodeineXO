@@ -63,6 +63,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import com.nuvio.app.features.home.HomeCatalogSettingsRepository
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -660,6 +662,7 @@ private fun HeroDesktopContentLayers(
                 },
         ) {
             DesktopHeroContentBlock(
+                logoOnly = HomeCatalogSettingsRepository.uiState.collectAsState().value.homeLogoOnly,
                 item = item,
                 layout = layout,
                 showImdbRating = showImdbRating,
@@ -1005,6 +1008,7 @@ internal fun PersistentHomeHero(
     titlePending: Boolean = false,
     /** Home's live hero: late details animate in. Off for other callers, such as the details page's opening frame. */
     animateLateDetails: Boolean = false,
+    logoOnly: Boolean = false,
 ) {
     val detailsClickModifier = if (onDetailsClick != null) {
         Modifier
@@ -1036,9 +1040,9 @@ internal fun PersistentHomeHero(
         val contentHeight = desktopHeroLogoHeight(layout, compact) + metadataHeight + descriptionHeight +
             (if (compact) 8.dp else NuvioTokens.Space.s20 + NuvioTokens.Space.s24)
         val verticalPadding = layout.contentVerticalPadding
-        val top = (maxHeight - verticalPadding - contentHeight).coerceAtLeast(verticalPadding)
+        val top = if (logoOnly) 0.dp else (maxHeight - verticalPadding - contentHeight).coerceAtLeast(verticalPadding)
         Box(
-            modifier = Modifier.align(Alignment.TopStart)
+            modifier = Modifier.align(if (logoOnly) Alignment.BottomStart else Alignment.TopStart)
                 .fillMaxWidth(layout.contentWidthFraction)
                 .padding(horizontal = layout.contentHorizontalPadding)
                 .padding(top = top, bottom = verticalPadding),
@@ -1057,6 +1061,7 @@ internal fun PersistentHomeHero(
                 showDescription = !minimal,
                 persistentTitlePending = titlePending,
                 persistentHomeHero = animateLateDetails,
+                logoOnly = logoOnly,
             )
         }
     }
@@ -1273,6 +1278,7 @@ private fun DesktopHeroContentBlock(
     persistentTitlePending: Boolean = false,
     /** Home's persistent hero, as opposed to Shuffle's result, which keeps its own transitions. */
     persistentHomeHero: Boolean = false,
+    logoOnly: Boolean = false,
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val persistentLogo = titleLogoOrNull(persistentLogo)
@@ -1359,6 +1365,7 @@ private fun DesktopHeroContentBlock(
             DesktopHeroTitle(item.name, compact, maxLines = if (compact) 1 else 3)
         }
 
+        if (logoOnly) return@Column
         Spacer(modifier = Modifier.height(if (compact) 4.dp else NuvioTokens.Space.s20))
         val description = item.description?.takeIf { showDescription && it.isNotBlank() }
         if (persistentDetailsClickModifier != null) {
