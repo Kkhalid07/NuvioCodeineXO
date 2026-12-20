@@ -1,5 +1,7 @@
 package com.nuvio.app.features.settings.codeinexo
 
+import com.nuvio.app.features.settings.settingsLabel
+
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -65,7 +67,7 @@ internal fun VideoEnhancementsSection(isTablet: Boolean) {
             VideoEnhancementsHardwareNote()
             SettingsNavigationRow(
                 title = stringResource(Res.string.xo_anime_upscaler),
-                description = playerSettings.animeUpscalerOption.label,
+                description = playerSettings.animeUpscalerOption.settingsLabel(),
                 isTablet = isTablet,
                 onClick = { showAnimeUpscalerOptionDialog = true },
             )
@@ -73,7 +75,7 @@ internal fun VideoEnhancementsSection(isTablet: Boolean) {
                 SettingsGroupDivider(isTablet = isTablet)
                 SettingsNavigationRow(
                     title = stringResource(Res.string.xo_upscaler_mode),
-                    description = playerSettings.animeUpscalerMode.label,
+                    description = playerSettings.animeUpscalerMode.settingsLabel(),
                     isTablet = isTablet,
                     onClick = { showAnimeUpscalerModeDialog = true },
                 )
@@ -81,7 +83,7 @@ internal fun VideoEnhancementsSection(isTablet: Boolean) {
             SettingsGroupDivider(isTablet = isTablet)
             SettingsNavigationRow(
                 title = stringResource(Res.string.xo_motion_interpolation),
-                description = playerSettings.svpMotionOption.label,
+                description = playerSettings.svpMotionOption.settingsLabel(),
                 isTablet = isTablet,
                 onClick = { showSvpMotionOptionDialog = true },
             )

@@ -194,3 +194,7 @@ private fun resourceString(
 ): String = runCatching {
     runBlocking { provider() }
 }.getOrDefault(fallback)
+
+// For infrequent player error callbacks outside composition, never the playback clock.
+internal fun playerMessage(resource: org.jetbrains.compose.resources.StringResource): String =
+    runBlocking { getString(resource) }

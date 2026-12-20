@@ -66,7 +66,7 @@ internal fun AnimeUpscalerOptionDialog(
 ) {
     DialogSurface(
         onDismissRequest = onDismiss,
-        title = "Anime Upscaler",
+        title = stringResource(Res.string.settings_local_anime),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -75,11 +75,11 @@ internal fun AnimeUpscalerOptionDialog(
             AnimeUpscalerOption.entries.forEach { option ->
                 val isSelected = option == selectedOption
                 DialogOption(
-                    text = option.label,
+                    text = option.settingsLabel(),
                     description = when (option) {
-                        AnimeUpscalerOption.AUTO -> "Enhance detected anime and cartoons; bypass live action"
-                        AnimeUpscalerOption.ALWAYS_ON -> "Force Anime4K upscaler shaders on all content"
-                        AnimeUpscalerOption.OFF -> "Disable real-time upscaler shaders"
+                        AnimeUpscalerOption.AUTO -> stringResource(Res.string.settings_local_anime_auto)
+                        AnimeUpscalerOption.ALWAYS_ON -> stringResource(Res.string.settings_local_anime_all)
+                        AnimeUpscalerOption.OFF -> stringResource(Res.string.settings_local_anime_off)
                     },
                     selected = isSelected,
                     onClick = { onOptionSelected(option) },
@@ -108,7 +108,7 @@ internal fun SvpMotionOptionDialog(
 
     DialogSurface(
         onDismissRequest = onDismiss,
-        title = "Motion Interpolation (SVP)",
+        title = stringResource(Res.string.settings_local_motion),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -128,7 +128,7 @@ internal fun SvpMotionOptionDialog(
                 )
             } else {
                 Text(
-                    text = "Requires VapourSynth or SVP 4 to be installed on your system.",
+                    text = stringResource(Res.string.settings_local_svp),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
@@ -136,8 +136,8 @@ internal fun SvpMotionOptionDialog(
             }
             SvpMotionOption.entries.forEach { option ->
                 DialogOption(
-                    text = option.label,
-                    description = option.description,
+                    text = option.settingsLabel(),
+                    description = option.settingsDescription(),
                     selected = option == selectedOption,
                     enabled = !SvpRuntimeInstaller.isSupported || isInstalled || option == SvpMotionOption.OFF,
                     onClick = { onOptionSelected(option) },
@@ -163,7 +163,7 @@ internal fun AnimeUpscalerModeDialog(
 ) {
     DialogSurface(
         onDismissRequest = onDismiss,
-        title = "Anime Upscaler Mode",
+        title = stringResource(Res.string.settings_local_mode),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -172,8 +172,8 @@ internal fun AnimeUpscalerModeDialog(
             AnimeUpscalerMode.entries.forEach { mode ->
                 val isSelected = mode == selectedMode
                 DialogOption(
-                    text = mode.label,
-                    description = mode.description,
+                    text = mode.settingsLabel(),
+                    description = mode.settingsDescription(),
                     selected = isSelected,
                     onClick = { onModeSelected(mode) },
                 )
@@ -268,11 +268,11 @@ internal fun SubtitleOutlineEffectDialog(
 ) {
     PlatformBackHandler(enabled = true, onBack = onDismiss)
     val effectDescriptions = mapOf(
-        SubtitleOutlineEffect.OUTLINE to "Clean sharp border with adjustable thickness",
-        SubtitleOutlineEffect.SOFT_GLOW to "Soft blurred glow around text edges",
-        SubtitleOutlineEffect.OUTLINE_AND_SHADOW to "Outline with feathered shadow — natural Netflix-style",
-        SubtitleOutlineEffect.BACKGROUND_BOX to "Semi-transparent dark box behind subtitles",
-        SubtitleOutlineEffect.NONE to "Plain text without outline or shadow",
+        SubtitleOutlineEffect.OUTLINE to stringResource(Res.string.settings_local_edge),
+        SubtitleOutlineEffect.SOFT_GLOW to stringResource(Res.string.settings_local_glow),
+        SubtitleOutlineEffect.OUTLINE_AND_SHADOW to stringResource(Res.string.settings_local_halo),
+        SubtitleOutlineEffect.BACKGROUND_BOX to stringResource(Res.string.settings_local_box),
+        SubtitleOutlineEffect.NONE to stringResource(Res.string.settings_local_none),
     )
 
     AppBasicAlertDialog(
@@ -294,7 +294,7 @@ internal fun SubtitleOutlineEffectDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "Outline Style",
+                    text = stringResource(Res.string.settings_local_outline),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.SemiBold,
@@ -321,7 +321,7 @@ internal fun SubtitleOutlineEffectDialog(
                                 verticalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
                                 Text(
-                                    text = effect.label,
+                                    text = effect.settingsLabel(),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,

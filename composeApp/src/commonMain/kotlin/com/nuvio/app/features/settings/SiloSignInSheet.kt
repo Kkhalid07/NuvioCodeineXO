@@ -153,6 +153,7 @@ private fun AddressStep(state: SiloSignInState, flow: SiloSignInFlow, initial: S
     )
     Spacer(modifier = Modifier.height(NuvioTokens.Space.s20))
     OutlinedTextField(
+        textStyle = technicalTextStyle(),
         value = address,
         onValueChange = { address = it },
         modifier = Modifier.fillMaxWidth(),

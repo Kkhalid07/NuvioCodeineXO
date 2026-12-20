@@ -1,5 +1,7 @@
 package com.nuvio.app.features.settings.codeinexo
 
+import com.nuvio.app.features.settings.settingsLabel
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -68,7 +70,7 @@ internal fun SubtitlesSection(isTablet: Boolean) {
             SettingsGroupDivider(isTablet = isTablet)
             SettingsNavigationRow(
                 title = stringResource(Res.string.xo_outline_style),
-                description = subtitleStyle.outlineEffect.label,
+                description = subtitleStyle.outlineEffect.settingsLabel(),
                 isTablet = isTablet,
                 onClick = { showSubtitleOutlineEffectDialog = true },
             )

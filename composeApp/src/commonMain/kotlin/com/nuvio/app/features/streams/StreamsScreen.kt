@@ -76,6 +76,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
@@ -238,24 +239,11 @@ fun StreamsScreen(
     remember(parentMetaId) { StreamFilterSettingsRepository.onTitleOpened(parentMetaId) }
     val streamFilterSettings by StreamFilterSettingsRepository.settings.collectAsStateWithLifecycle()
     val resumeControls: @Composable (Modifier) -> Unit = { bannerModifier ->
-        Row(
-            modifier = bannerModifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(modifier = Modifier.weight(1f)) {
-                ResumeBanner(
-                    positionMs = availableResumeState.positionMs,
-                    progressFraction = availableResumeState.progressFraction,
-                    startFromBeginning = restartSelected,
-                    onStartFromBeginningChange = { restartSelected = it },
-                )
-            }
-            StreamSortFilterMenus(
-                settings = streamFilterSettings,
-                streams = uiState.addonFilteredGroups.flatMap { it.streams },
-            )
-        }
+        StreamActionsHeader(
+            bannerModifier, availableResumeState.positionMs, availableResumeState.progressFraction,
+            restartSelected, { restartSelected = it }, streamFilterSettings,
+            uiState.addonFilteredGroups.flatMap { it.streams },
+        )
     }
     val storedProgress = if (startFromBeginning) {
         null
@@ -783,6 +771,33 @@ internal fun resolveStreamResumeState(
 }
 
 @Composable
+internal fun StreamActionsHeader(
+    modifier: Modifier,
+    position: Long?,
+    progress: Float?,
+    restart: Boolean,
+    onRestart: (Boolean) -> Unit,
+    settings: StreamFilterSettings,
+    items: List<StreamItem>,
+) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        if (isDesktop && androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl && maxWidth < 540.dp &&
+            ((position ?: 0L) > 0L || (progress ?: 0f) > 0f)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ResumeBanner(position, progress, restart, onRestart)
+                StreamSortFilterMenus(settings, items)
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { ResumeBanner(position, progress, restart, onRestart) }
+                StreamSortFilterMenus(settings, items)
+            }
+        }
+    }
+}
+
+@Composable
 internal fun ResumeBanner(
     positionMs: Long?,
     progressFraction: Float? = null,
@@ -797,7 +812,7 @@ internal fun ResumeBanner(
         )
         positionMs != null && positionMs > 0L -> stringResource(
             Res.string.streams_resume_segment_time,
-            positionMs.toPlaybackClock(),
+            isolateStreamValue(positionMs.toPlaybackClock()),
         )
         else -> null
     } ?: return
@@ -1174,6 +1189,7 @@ internal fun StreamList(
     }
 
     CompositionLocalProvider(
+        LocalStreamSelectionContent provides isDesktop,
         LocalStreamSizeLabelFormat provides formatStreamSize,
         LocalRemoteNavigationRole provides RemoteNavigationRole.StreamSource,
     ) {
@@ -1474,7 +1490,10 @@ private fun StreamSectionHeader(
     ) {
         Text(
             text = addonName,
+            modifier = if (isDesktop) Modifier.weight(1f) else Modifier,
             style = MaterialTheme.typography.bodyMedium.copy(
+                textDirection = if (isDesktop) TextDirection.ContentOrLtr else TextDirection.Unspecified,
+                textAlign = if (isDesktop) TextAlign.Start else TextAlign.Unspecified,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
             ),
@@ -1496,10 +1515,14 @@ private fun StreamSourceHeader(
     sourceName: String,
     modifier: Modifier = Modifier,
 ) {
+    val naturalContent = isDesktop && androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
     Text(
         text = sourceName,
-        modifier = modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+        modifier = (if (naturalContent) modifier.fillMaxWidth() else modifier)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
         style = MaterialTheme.typography.labelLarge.copy(
+            textDirection = if (naturalContent) TextDirection.ContentOrLtr else TextDirection.Unspecified,
+            textAlign = if (naturalContent) TextAlign.Start else TextAlign.Unspecified,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.2.sp,
@@ -1719,6 +1742,7 @@ internal class StreamActionsPopupPositionProvider(
     ): IntOffset = IntOffset(
         x = positionContextMenuAxis(
             pointer = pointerPosition.x,
+            preferBefore = layoutDirection == LayoutDirection.Rtl,
             popupExtent = popupContentSize.width,
             windowExtent = windowSize.width,
             edgeMargin = edgeMarginPx,
@@ -1737,10 +1761,13 @@ internal fun positionContextMenuAxis(
     popupExtent: Int,
     windowExtent: Int,
     edgeMargin: Int,
+    preferBefore: Boolean = false,
 ): Int {
     val minimum = edgeMargin
     val maximum = (windowExtent - popupExtent - edgeMargin).coerceAtLeast(minimum)
-    val preferred = if (pointer + popupExtent <= windowExtent - edgeMargin) {
+    val preferred = if (preferBefore && pointer - popupExtent >= minimum) {
+        pointer - popupExtent
+    } else if (pointer + popupExtent <= windowExtent - edgeMargin) {
         pointer
     } else {
         pointer - popupExtent

@@ -5721,3 +5721,62 @@ html.edge-button-geometry .player.ui-codeinexo .codeine-back-button {
   visibility: hidden;
   pointer-events: none;
 }
+
+/* Keep transport, icons, badges and sliders in their original physical order. */
+html:lang(ar) .arabic-copy,
+html:lang(ar) :is(.track-title, .panel-title, .stat-label, .tooltip, .row-label, .party-title) {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+html:lang(ar) .player.ui-codeinexo .codeine-menu-action > span:not(.codeine-menu-keys) {
+  direction: rtl;
+  text-align: right;
+  white-space: normal;
+  line-height: 1.35;
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+html:lang(ar) .player.ui-codeinexo .codeine-menu-keys { padding-left: 0; }
+html:lang(ar) :is(kbd, input[type=range], .codeine-menu-keys, .time, .timeline) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Only menu content inherits RTL. Keep panel anchors and media coordinates physical. */
+html:lang(ar) :is(.track-row, .chapter-row, .subtitle-rail-title, .track-header,
+  .stats-section-header, .party-switch-row, .party-open-seat-row) { text-align: start; }
+html:lang(ar) .chapter-row-extra { padding-left: 0; padding-inline-start: 40px; }
+html:lang(ar) .subtitle-language-row {
+  height: auto;
+  flex-shrink: 0;
+  gap: 5px;
+}
+html:lang(ar) .subtitle-language-row .track-label {
+  flex: 1;
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+html:lang(ar) .subtitle-language-row .subtitle-count { margin-inline: 0; }
+html:lang(ar) .subtitle-sync-status { left: auto; inset-inline-start: clamp(28px, 4vw, 52px); }
+html:lang(ar) :is(.subtitle-option-title, .subtitle-option-metadata, .audio-track-name,
+  .audio-track-language, .episode-name, .stream-name, .stream-subtitle, .chapter-row-title) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+html:lang(ar) :is(.subtitle-source-chip, .stream-addon-label, .stream-badge-row, .stream-size-badge,
+  .episode-code, .episode-rating-badge, .chapter-row-time, .stats-value, .stepper-value,
+  .enhancement-detected-value, .track-panel input:not([type=search]), .party-code) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html:lang(ar) .stream-badge-row { justify-content: flex-end; }
+html:lang(ar) .party-tab-indicator { left: auto; inset-inline-start: 3px; }
+html:lang(ar) .party-tab-indicator.chat { transform: translateX(-100%); }
+html:lang(ar) .party-chat-bubble { unicode-bidi: plaintext; }
+
+html:lang(ar) .subtitle-source-row { flex-wrap: wrap; }
+html:lang(ar) .subtitle-source-row > * { flex-shrink: 0; }
+html:lang(ar) .kbd-badge { direction: ltr; unicode-bidi: isolate; }

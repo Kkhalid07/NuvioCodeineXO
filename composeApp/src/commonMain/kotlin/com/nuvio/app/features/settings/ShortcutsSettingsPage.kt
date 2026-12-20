@@ -51,7 +51,6 @@ import com.nuvio.app.features.player.shortcuts.displayLabel
 import com.nuvio.app.features.player.shortcuts.titleRes
 import nuvio.composeapp.generated.resources.*
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 internal fun LazyListScope.shortcutsSettingsContent(isTablet: Boolean) {
@@ -74,6 +73,8 @@ private fun ShortcutsSettingsBody(isTablet: Boolean) {
 
     DisposableEffect(Unit) { onDispose { PlayerShortcutCapture.cancel() } }
 
+    val reservedMessage = stringResource(Res.string.settings_shortcuts_reserved, "%1\$s")
+
     fun startCapture(target: ShortcutSlot) {
         PlayerShortcutCapture.cancel()
         capturing = target
@@ -82,7 +83,7 @@ private fun ShortcutsSettingsBody(isTablet: Boolean) {
             when {
                 chord == null -> Unit
                 chord.isReserved -> scope.launch {
-                    NuvioToastController.show(getString(Res.string.settings_shortcuts_reserved, chord.displayLabel()))
+                    NuvioToastController.show(reservedMessage.replace("%1\$s", chord.displayLabel()))
                 }
                 else -> {
                     val current = PlayerShortcutSettings.keymap.value
@@ -245,7 +246,8 @@ private fun ShortcutKeyChip(
                 chord != null -> chord.displayLabel()
                 else -> stringResource(Res.string.settings_shortcuts_add)
             },
-            style = MaterialTheme.typography.bodyMedium,
+            style = if (chord != null && !capturing) technicalTextStyle(MaterialTheme.typography.bodyMedium)
+                else MaterialTheme.typography.bodyMedium,
             color = if (chord != null || capturing) tokens.colors.textPrimary else tokens.colors.textMuted,
             textAlign = TextAlign.Center,
             maxLines = 1,

@@ -57,7 +57,7 @@ object DesktopDebugLog {
     val logDir: Path by lazy {
         val appData = System.getenv("APPDATA")?.takeIf { it.isNotBlank() }
         (appData?.let(Paths::get) ?: Paths.get(System.getProperty("user.home"), "AppData", "Roaming"))
-            .resolve("NuvioCodeineXO")
+            .resolve(com.nuvio.app.core.storage.DesktopStorage.APP_DIR_NAME)
             .resolve("logs")
     }
 

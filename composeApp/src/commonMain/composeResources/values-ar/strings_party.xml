@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="party_title">حفلة المشاهدة</string>
+    <string name="party_title">المشاهدة الجماعية</string>
     <string name="party_start_title">شاهدوا معًا</string>
     <string name="party_start_description">ادعُ أصدقاءك. يشغّل كل شخص المحتوى من مصادره الخاصة ويبقى الجميع متزامنين.</string>
     <string name="party_start_action">بدء حفلة مشاهدة</string>
@@ -10,7 +10,7 @@
     <string name="party_code_label">رمز الحفلة</string>
     <string name="party_copy_invite">نسخ الدعوة</string>
     <string name="party_invite_copied">تم نسخ الدعوة</string>
-    <string name="party_invite_message">انضم إلى حفلة المشاهدة على Nuvio باستخدام الرمز %1$s\n%2$s</string>
+    <string name="party_invite_message">انضم إلى المشاهدة الجماعية على Nuvio باستخدام الرمز %1$s\n%2$s</string>
     <string name="party_seats">المقاعد: %1$d من %2$d</string>
     <string name="party_host">المضيف</string>
     <string name="party_you">أنت</string>
@@ -24,7 +24,7 @@
     <string name="party_remove_message">لن يتمكن من الانضمام إلى هذه الحفلة مرة أخرى.</string>
     <string name="party_leave">مغادرة الحفلة</string>
     <string name="party_end">إنهاء للجميع</string>
-    <string name="party_end_title">إنهاء حفلة المشاهدة؟</string>
+    <string name="party_end_title">إنهاء المشاهدة الجماعية؟</string>
     <string name="party_end_message">سيتم فصل الجميع عن الحفلة.</string>
     <string name="party_now_watching">تشاهد الحفلة %1$s</string>
     <string name="party_switch">تحويل الحفلة إلى %1$s</string>
@@ -35,20 +35,20 @@
     <string name="party_waiting_for">في انتظار %1$s</string>
     <string name="party_waiting">في انتظار الجميع</string>
     <string name="party_reconnecting">جارٍ إعادة الاتصال</string>
-    <string name="party_member_joined">انضم %1$s إلى حفلة المشاهدة</string>
-    <string name="party_member_left">غادر %1$s حفلة المشاهدة</string>
-    <string name="party_removed">تمت إزالتك من حفلة المشاهدة</string>
-    <string name="party_ended">انتهت حفلة المشاهدة</string>
+    <string name="party_member_joined">انضم %1$s إلى المشاهدة الجماعية</string>
+    <string name="party_member_left">غادر %1$s المشاهدة الجماعية</string>
+    <string name="party_removed">تمت إزالتك من المشاهدة الجماعية</string>
+    <string name="party_ended">انتهت المشاهدة الجماعية</string>
     <string name="party_media_changed">تشاهد الحفلة الآن %1$s</string>
     <string name="party_join_title">الانضمام إلى حفلة مشاهدة</string>
     <string name="party_join_description">أدخل الرمز المكوّن من 6 أحرف الذي شاركه صديقك.</string>
     <string name="party_join_action">انضمام</string>
     <string name="party_error_not_found">لم يتم العثور على حفلة مشاهدة بهذا الرمز.</string>
-    <string name="party_error_full">حفلة المشاهدة هذه ممتلئة.</string>
-    <string name="party_error_removed">لا يمكنك الانضمام إلى حفلة المشاهدة هذه.</string>
-    <string name="party_error_ended">انتهت حفلة المشاهدة هذه.</string>
+    <string name="party_error_full">المشاهدة الجماعية هذه ممتلئة.</string>
+    <string name="party_error_removed">لا يمكنك الانضمام إلى المشاهدة الجماعية هذه.</string>
+    <string name="party_error_ended">انتهت المشاهدة الجماعية هذه.</string>
     <string name="party_error_rate_limited">محاولات كثيرة جدًا. حاول مرة أخرى بعد بضع دقائق.</string>
-    <string name="party_error_network">تعذر الوصول إلى حفلة المشاهدة. تحقق من اتصالك.</string>
+    <string name="party_error_network">تعذر الوصول إلى المشاهدة الجماعية. تحقق من اتصالك.</string>
     <string name="party_settings_description">انضم إلى أصدقائك برمز الحفلة</string>
     <string name="party_source">مصدر الحفلة</string>
     <string name="party_episode_format">م%1$d ح%2$d</string>
@@ -83,5 +83,5 @@
     <string name="party_chat_not_sent">لم يتم الإرسال. اضغط للمحاولة مرة أخرى</string>
     <string name="party_chat_new_messages">رسائل جديدة</string>
     <string name="party_companion_chatting_as">الدردشة باسم %1$s</string>
-    <string name="party_companion_seat_left">غادر جهازك الآخر حفلة المشاهدة.</string>
+    <string name="party_companion_seat_left">غادر جهازك الآخر المشاهدة الجماعية.</string>
 </resources>

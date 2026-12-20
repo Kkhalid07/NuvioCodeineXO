@@ -159,7 +159,7 @@ private fun AnimeSkipClientIdDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 14.dp, vertical = 12.dp),
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                textStyle = technicalTextStyle(MaterialTheme.typography.bodyLarge).copy(
                     color = MaterialTheme.colorScheme.onSurface,
                 ),
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),

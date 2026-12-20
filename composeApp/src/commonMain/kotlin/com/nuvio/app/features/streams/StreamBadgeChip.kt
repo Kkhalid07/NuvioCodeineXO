@@ -203,7 +203,7 @@ internal fun StreamFileSizeBadge(stream: StreamItem) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = LocalStreamSizeLabelFormat.current(sizeLabel),
+            text = LocalStreamSizeLabelFormat.current(isolateStreamValue(sizeLabel)),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontSize = StreamBadgeChipDefaults.fileSizeFontSize,
                 lineHeight = StreamBadgeChipDefaults.fileSizeLineHeight,
@@ -226,3 +226,10 @@ private fun String.toBadgeColorArgbOrNull(): Long? {
     }
     return argb.toLongOrNull(16)
 }
+
+// Isolate the whole value, including the decimal point and unit, inside the localized label.
+@Composable
+internal fun isolateStreamValue(value: String): String =
+    if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl)
+        "\u2066$value\u2069"
+    else value

@@ -4,6 +4,7 @@ import com.nuvio.app.core.build.AppVersionConfig
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.annotations.SupabaseInternal
 import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.auth.AuthConfig
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.functions.Functions
 import io.github.jan.supabase.postgrest.Postgrest
@@ -20,6 +21,8 @@ import io.ktor.serialization.kotlinx.KotlinxWebsocketSerializationConverter
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlin.time.Duration.Companion.seconds
+
+internal expect fun AuthConfig.configureSessionStorage(backendUrl: String)
 
 object SupabaseProvider {
     private val clientLock = SynchronizedObject()
@@ -110,7 +113,9 @@ object SupabaseProvider {
                     contentConverter = KotlinxWebsocketSerializationConverter(supabaseJson)
                 }
             }
-            install(Auth)
+            install(Auth) {
+                configureSessionStorage(configuration.backendUrl)
+            }
             install(Postgrest)
             install(Functions)
             install(Storage)

@@ -1,0 +1,16 @@
+<resources>
+    <string name="ui_player_opacity">العتامة</string>
+    <string name="ui_player_sample">نص تجريبي للترجمة 123</string>
+    <string name="ui_player_invalid_time">تحقّق من وقتَي البداية والنهاية.</string>
+    <string name="ui_player_submit_error">تعذّر إرسال التوقيتات.</string>
+    <string name="ui_player_closing">لا يزال المشغّل السابق قيد الإغلاق. حاول مجددًا.</string>
+    <string name="ui_player_starting">لا يزال المشغّل السابق قيد البدء. حاول مجددًا.</string>
+    <string name="ui_player_controls">تعذّر تحميل أدوات التحكّم. أعد فتح المشغّل.</string>
+    <string name="ui_player_svp_unavailable">تنعيم الحركة غير متاح. تحقّق من حالته في الإعدادات.</string>
+    <string name="ui_player_svp_required">يتطلب تنعيم الحركة تثبيت VapourSynth أو SVP 4.</string>
+    <string name="ui_player_svp_failed">حدث خطأ في تنعيم الحركة. تم تعطيل SVP.</string>
+    <string name="ui_player_shutdown">لا يزال المشغّل المدمج قيد الإغلاق. حاول مجددًا أو أغلق Nuvio.</string>
+    <string name="ui_player_shutdown_failure">تعذّر إغلاق المشغّل المدمج. أغلق Nuvio قبل إزالة المشغّل.</string>
+    <string name="ui_player_shutdown_timeout">انتهت مهلة إغلاق المشغّل المدمج. حاول مجددًا أو أغلق Nuvio.</string>
+    <string name="ui_player_not_available">التشغيل داخل التطبيق غير متاح حاليًا على سطح المكتب.</string>
+</resources>

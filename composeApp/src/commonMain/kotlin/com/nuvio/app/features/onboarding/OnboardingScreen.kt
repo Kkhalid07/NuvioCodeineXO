@@ -27,6 +27,8 @@ import com.nuvio.app.features.settings.transparentPreviewResource
 import com.nuvio.app.features.settings.DesktopNavigationLayout
 import com.nuvio.app.features.settings.SurfaceStyle
 import com.nuvio.app.features.settings.labelRes
+import com.nuvio.app.features.settings.settingsLabel
+import nuvio.composeapp.generated.resources.*
 import com.nuvio.app.features.settings.IosEnumSelectionDialog
 import com.nuvio.app.features.settings.seekPreviewSourceDescription
 import com.nuvio.app.features.settings.SeekrApiKeyDialog
@@ -310,7 +312,7 @@ fun OnboardingScreen(
                         color = Color.Transparent,
                     ) {
                         Text(
-                            text = "Exit",
+                            text = stringResource(Res.string.wizard_exit),
                             style = MaterialTheme.typography.labelMedium,
                             color = tokens.colors.textMuted,
                         )
@@ -324,7 +326,7 @@ fun OnboardingScreen(
                         color = Color.Transparent,
                     ) {
                         Text(
-                            text = "Skip",
+                            text = stringResource(Res.string.wizard_skip),
                             style = MaterialTheme.typography.labelMedium,
                             color = tokens.colors.textMuted,
                         )
@@ -443,14 +445,14 @@ private fun WelcomeStepContent(
         }.collectAsStateWithLifecycle()
         Image(
             painter = painterResource(iconState.selected.transparentPreviewResource),
-            contentDescription = "NuvioCodeineXO logo",
+            contentDescription = stringResource(Res.string.wizard_nuviocodeinexo_logo),
             modifier = Modifier.size(112.dp),
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "Welcome to NuvioCodeineXO",
+            text = stringResource(Res.string.wizard_welcome_to_nuviocodeinexo),
             style = MaterialTheme.typography.headlineLarge,
             color = tokens.colors.textPrimary,
             fontWeight = FontWeight.Bold,
@@ -475,7 +477,7 @@ private fun WelcomeStepContent(
                 horizontalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = "Get Started",
+                    text = stringResource(Res.string.wizard_get_started),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -589,7 +591,7 @@ private fun RecommendedSetupStepContent(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Recommended Setup",
+            text = stringResource(Res.string.wizard_recommended_setup),
             style = MaterialTheme.typography.headlineLarge,
             color = tokens.colors.textPrimary,
             fontWeight = FontWeight.Bold,
@@ -599,7 +601,7 @@ private fun RecommendedSetupStepContent(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "One-click activation for the definitive CodeineXO streaming configuration.",
+            text = stringResource(Res.string.wizard_one_click_activation_for_the_definitive),
             style = MaterialTheme.typography.bodyLarge,
             color = tokens.colors.textSecondary,
             textAlign = TextAlign.Center,
@@ -648,14 +650,14 @@ private fun RecommendedSetupStepContent(
                         }
                         Column {
                             Text(
-                                text = "Apply Recommended CodeineXO Setup",
+                                text = stringResource(Res.string.wizard_apply_recommended_codeinexo_setup),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = tokens.colors.textPrimary,
                                 fontWeight = FontWeight.Bold,
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Customize your recommended settings",
+                                text = stringResource(Res.string.wizard_customize_your_recommended_settings),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = tokens.colors.textMuted,
                             )
@@ -680,7 +682,7 @@ private fun RecommendedSetupStepContent(
                                     modifier = Modifier.size(14.dp),
                                 )
                                 Text(
-                                    text = if (presetState == RecommendedPresetState()) "Applied Recommended Settings" else "Applied Custom Settings",
+                                    text = if (presetState == RecommendedPresetState()) stringResource(Res.string.wizard_applied_recommended_settings) else stringResource(Res.string.wizard_applied_custom_settings),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = tokens.colors.accent,
                                     fontWeight = FontWeight.Bold,
@@ -700,24 +702,24 @@ private fun RecommendedSetupStepContent(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     FeatureHighlightRow(
                         icon = Icons.Rounded.Settings,
-                        title = "Appearance",
-                        subtitle = if (isDesktop) "Backdrop, frosted glass, navigation, and poster layout" else "Backdrop, frosted glass, and poster layout",
+                        title = stringResource(Res.string.wizard_appearance),
+                        subtitle = if (isDesktop) stringResource(Res.string.wizard_backdrop_frosted_glass_navigation_and_po) else stringResource(Res.string.wizard_backdrop_frosted_glass_and_poster_layout),
                     )
                     FeatureHighlightRow(
                         icon = Icons.Rounded.ArrowForward,
-                        title = "Playback",
-                        subtitle = "Player UI, seeking, subtitles, and network stats",
+                        title = stringResource(Res.string.wizard_playback),
+                        subtitle = stringResource(Res.string.wizard_player_ui_seeking_subtitles_and_network),
                     )
                     FeatureHighlightRow(
                         icon = Icons.Rounded.AutoAwesome,
-                        title = "Enhancements",
-                        subtitle = "Anime upscaling, motion interpolation, and episode options",
+                        title = stringResource(Res.string.wizard_enhancements),
+                        subtitle = stringResource(Res.string.wizard_anime_upscaling_motion_interpolation_and),
                     )
                 }
                 if (seekrKeyMissing(presetState.seekPreviewEnabled, presetState.seekPreviewSource, hasSeekrApiKey)) {
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "Seek Previews: API key required. Add your key in Customize.",
+                        text = stringResource(Res.string.wizard_seek_previews_api_key_required_add_your),
                         style = MaterialTheme.typography.bodySmall,
                         color = tokens.colors.textSecondary,
                     )
@@ -741,7 +743,7 @@ private fun RecommendedSetupStepContent(
                         ),
                     ) {
                         Text(
-                            text = "Customize",
+                            text = stringResource(Res.string.wizard_customize),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Medium,
                         )
@@ -759,7 +761,7 @@ private fun RecommendedSetupStepContent(
                         ),
                     ) {
                         Text(
-                            text = "Apply Recommended Settings",
+                            text = stringResource(Res.string.wizard_apply_recommended_settings),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -786,7 +788,7 @@ private fun RecommendedSetupStepContent(
                     contentColor = tokens.colors.textPrimary,
                 ),
             ) {
-                Text("Back")
+                Text(stringResource(Res.string.wizard_back))
             }
 
             Button(
@@ -805,7 +807,7 @@ private fun RecommendedSetupStepContent(
                     horizontalArrangement = Arrangement.Center,
                 ) {
                     Text(
-                        text = if (presetApplied) "Continue" else "Continue with Current Settings",
+                        text = if (presetApplied) stringResource(Res.string.wizard_continue) else stringResource(Res.string.wizard_continue_with_current_settings),
                         fontWeight = FontWeight.SemiBold,
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -861,7 +863,7 @@ private fun ReadyStepContent(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = if (isReviewMode) "Preset Configuration Ready" else "You're Ready to Stream!",
+            text = if (isReviewMode) stringResource(Res.string.wizard_preset_configuration_ready) else stringResource(Res.string.wizard_you_re_ready_to_stream),
             style = MaterialTheme.typography.headlineLarge,
             color = tokens.colors.textPrimary,
             fontWeight = FontWeight.Bold,
@@ -872,9 +874,9 @@ private fun ReadyStepContent(
 
         Text(
             text = when {
-                !presetApplied -> "You're continuing with your current settings. You can adjust them anytime in Settings."
-                usesRecommendedSettings -> "Recommended settings are active. You can adjust them anytime in Settings."
-                else -> "Your custom settings are active. You can adjust them anytime in Settings."
+                !presetApplied -> stringResource(Res.string.wizard_you_re_continuing_with_your_current_sett)
+                usesRecommendedSettings -> stringResource(Res.string.wizard_recommended_settings_are_active_you_can)
+                else -> stringResource(Res.string.wizard_your_custom_settings_are_active_you_can)
             },
             style = MaterialTheme.typography.bodyLarge,
             color = tokens.colors.textSecondary,
@@ -891,14 +893,14 @@ private fun ReadyStepContent(
             if (seekPreviewNeedsKey) {
                 FeatureHighlightRow(
                     icon = Icons.Rounded.Settings,
-                    title = "Seek Previews: API key required",
-                    subtitle = "Add your Seekr API key in Settings > Playback to enable thumbnail previews.",
+                    title = stringResource(Res.string.wizard_seek_previews_api_key_required),
+                    subtitle = stringResource(Res.string.wizard_add_your_seekr_api_key_in_settings_playb),
                 )
             }
             FeatureHighlightRow(
                 icon = Icons.Rounded.Settings,
-                title = "Settings Re-access",
-                subtitle = "Open Settings > CodeineXO or General anytime to launch this setup wizard again.",
+                title = stringResource(Res.string.wizard_settings_re_access),
+                subtitle = stringResource(Res.string.wizard_open_settings_codeinexo_or_general_anyti),
             )
         }
 
@@ -919,7 +921,7 @@ private fun ReadyStepContent(
                     contentColor = tokens.colors.textPrimary,
                 ),
             ) {
-                Text("Back")
+                Text(stringResource(Res.string.wizard_back))
             }
 
             Button(
@@ -938,7 +940,7 @@ private fun ReadyStepContent(
                     horizontalArrangement = Arrangement.Center,
                 ) {
                     Text(
-                        text = if (isReviewMode) "Finish Review" else "Launch CodeineXO",
+                        text = if (isReviewMode) stringResource(Res.string.wizard_finish_review) else stringResource(Res.string.wizard_launch_codeinexo),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -994,14 +996,14 @@ private fun RecommendedPresetReviewDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                         Text(
-                            text = "Customize",
+                            text = stringResource(Res.string.wizard_customize),
                             style = MaterialTheme.typography.titleLarge,
                             color = tokens.colors.textPrimary,
                             fontWeight = FontWeight.Bold,
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Customize any item before applying to your profile.",
+                            text = stringResource(Res.string.wizard_customize_any_item_before_applying_to_yo),
                             style = MaterialTheme.typography.bodySmall,
                             color = tokens.colors.textMuted,
                         )
@@ -1011,19 +1013,20 @@ private fun RecommendedPresetReviewDialog(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
+                        val resetNotice = stringResource(Res.string.wizard_reset_to_recommended_defaults)
                         OnboardingGlassSurface(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
                                 .remoteNavigationTarget(shape = RoundedCornerShape(8.dp)).clickable {
                                     onStateChange(RecommendedPresetState())
-                                    NuvioToastController.show("Reset to recommended defaults")
+                                    NuvioToastController.show(resetNotice)
                                 }
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                             color = Color.Transparent,
                             border = BorderStroke(tokens.borders.hairline, tokens.colors.borderSubtle),
                         ) {
                             Text(
-                                text = "Reset Defaults",
+                                text = stringResource(Res.string.wizard_reset_defaults),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = tokens.colors.accent,
                                 fontWeight = FontWeight.SemiBold,
@@ -1040,7 +1043,7 @@ private fun RecommendedPresetReviewDialog(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Rounded.Close,
-                                    contentDescription = "Close",
+                                    contentDescription = stringResource(Res.string.wizard_close),
                                     tint = tokens.colors.textMuted,
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -1065,7 +1068,7 @@ private fun RecommendedPresetReviewDialog(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         item {
-                            OnboardingSectionTitle("Appearance")
+                            OnboardingSectionTitle(stringResource(Res.string.wizard_appearance))
                             OnboardingSettingsGroup {
                                 SettingsSwitchRow(
                                     title = stringResource(Res.string.xo_aura_title),
@@ -1092,7 +1095,7 @@ private fun RecommendedPresetReviewDialog(
                                     SettingsGroupDivider(isTablet = false)
                                     PresetSegmentRow(
                                         title = stringResource(Res.string.settings_appearance_desktop_navigation),
-                                        description = "Choose where navigation appears",
+                                        description = stringResource(Res.string.wizard_choose_where_navigation_appears),
                                         options = DesktopNavigationLayout.entries.map { it to stringResource(it.labelRes) },
                                         selected = state.desktopNavigationLayout,
                                         onSelect = { onStateChange(state.copy(desktopNavigationLayout = it)) },
@@ -1121,11 +1124,11 @@ private fun RecommendedPresetReviewDialog(
                             }
                         }
                         item {
-                            OnboardingSectionTitle("Playback")
+                            OnboardingSectionTitle(stringResource(Res.string.wizard_playback))
                             OnboardingSettingsGroup {
                                 PresetSegmentRow<PlayerUiMode>(
                                     title = stringResource(Res.string.settings_playback_player_ui),
-                                    description = "Player interface theme and layout",
+                                    description = stringResource(Res.string.wizard_player_interface_theme_and_layout),
                                     options = listOf(
                                         PlayerUiMode.CODEINE_XO to stringResource(PlayerUiMode.CODEINE_XO.labelRes),
                                         PlayerUiMode.OFFICIAL to stringResource(PlayerUiMode.OFFICIAL.labelRes),
@@ -1136,7 +1139,7 @@ private fun RecommendedPresetReviewDialog(
                                 SettingsGroupDivider(isTablet = false)
                                 SettingsSwitchRow(
                                     title = stringResource(Res.string.settings_playback_show_seekbar_while_seeking),
-                                    description = "Show fluid seekbar bar overlay during fast-forward/rewind",
+                                    description = stringResource(Res.string.wizard_show_fluid_seekbar_bar_overlay_during_fa),
                                     checked = state.showSeekbarWhileSeeking,
                                     isTablet = false,
                                     onCheckedChange = { onStateChange(state.copy(showSeekbarWhileSeeking = it)) },
@@ -1162,15 +1165,15 @@ private fun RecommendedPresetReviewDialog(
                                     SettingsGroupDivider(isTablet = false)
                                     SettingsNavigationRow(
                                         title = stringResource(Res.string.settings_playback_seekr_api_key),
-                                        description = if (seekrApiKey.isBlank()) "API key required" else "\u2022".repeat(8),
+                                        description = if (seekrApiKey.isBlank()) stringResource(Res.string.wizard_api_key_required) else "\u2022".repeat(8),
                                         isTablet = false,
                                         onClick = { showKeyDialog = true },
                                     )
                                 }
                                 SettingsGroupDivider(isTablet = false)
                                 SettingsSwitchRow(
-                                    title = "Network Stats in Player",
-                                    description = "Real-time P2P peer count, seeds, and download speed overlay",
+                                    title = stringResource(Res.string.wizard_network_stats_in_player),
+                                    description = stringResource(Res.string.wizard_real_time_p2p_peer_count_seeds_and_downl),
                                     checked = state.showTorrentStatsOverlay,
                                     isTablet = false,
                                     onCheckedChange = { onStateChange(state.copy(showTorrentStatsOverlay = it)) },
@@ -1179,13 +1182,13 @@ private fun RecommendedPresetReviewDialog(
                         }
 
                         item {
-                            OnboardingSectionTitle("Video Enhancements")
+                            OnboardingSectionTitle(stringResource(Res.string.wizard_video_enhancements))
                             OnboardingSettingsGroup {
                                 VideoEnhancementsHardwareNote()
                                 PresetSegmentRow<AnimeUpscalerOption>(
-                                    title = "Anime Upscaler",
-                                    description = "High quality scaling for anime streams",
-                                    options = AnimeUpscalerOption.entries.map { it to it.label },
+                                    title = stringResource(Res.string.wizard_anime_upscaler),
+                                    description = stringResource(Res.string.wizard_high_quality_scaling_for_anime_streams),
+                                    options = AnimeUpscalerOption.entries.map { it to it.settingsLabel() },
                                     optionMaxLines = 2,
                                     selected = state.animeUpscalerOption,
                                     onSelect = { onStateChange(state.copy(animeUpscalerOption = it)) },
@@ -1193,9 +1196,9 @@ private fun RecommendedPresetReviewDialog(
                                 if (state.animeUpscalerOption != AnimeUpscalerOption.OFF) {
                                     SettingsGroupDivider(isTablet = false)
                                     PresetSegmentRow<AnimeUpscalerMode>(
-                                        title = "Upscaler Mode",
-                                        description = "Processing shader intensity",
-                                        options = AnimeUpscalerMode.entries.map { it to it.label },
+                                        title = stringResource(Res.string.wizard_upscaler_mode),
+                                        description = stringResource(Res.string.wizard_processing_shader_intensity),
+                                        options = AnimeUpscalerMode.entries.map { it to it.settingsLabel() },
                                         optionMaxLines = 2,
                                         selected = state.animeUpscalerMode,
                                         onSelect = { onStateChange(state.copy(animeUpscalerMode = it)) },
@@ -1210,15 +1213,15 @@ private fun RecommendedPresetReviewDialog(
                         }
 
                         item {
-                            OnboardingSectionTitle("Subtitles")
+                            OnboardingSectionTitle(stringResource(Res.string.wizard_subtitles))
                             OnboardingSettingsGroup {
                                 PresetSegmentRow<SubtitleOutlineEffect>(
-                                    title = "Outline Style",
-                                    description = "Subtitle edge effect with ${state.subtitleOutlineWidth.outlineWidthLabel()}px width and #${state.subtitleColor.toStorageHexString().takeLast(6)} text color",
+                                    title = stringResource(Res.string.wizard_outline_style),
+                                    description = stringResource(Res.string.wizard_subtitle_edge_effect_with_1_spx_width_an, state.subtitleOutlineWidth.outlineWidthLabel(), state.subtitleColor.toStorageHexString().takeLast(6)),
                                     options = listOf(
-                                        SubtitleOutlineEffect.OUTLINE_AND_SHADOW to "Halo",
-                                        SubtitleOutlineEffect.OUTLINE to SubtitleOutlineEffect.OUTLINE.label,
-                                        SubtitleOutlineEffect.SOFT_GLOW to "Glow",
+                                        SubtitleOutlineEffect.OUTLINE_AND_SHADOW to stringResource(Res.string.wizard_halo),
+                                        SubtitleOutlineEffect.OUTLINE to SubtitleOutlineEffect.OUTLINE.settingsLabel(),
+                                        SubtitleOutlineEffect.SOFT_GLOW to stringResource(Res.string.wizard_glow),
                                     ),
                                     selected = state.subtitleOutlineEffect,
                                     onSelect = { onStateChange(state.copy(subtitleOutlineEffect = it)) },
@@ -1226,23 +1229,23 @@ private fun RecommendedPresetReviewDialog(
                             }
                         }
                         item {
-                            OnboardingSectionTitle("Episodes")
+                            OnboardingSectionTitle(stringResource(Res.string.wizard_episodes))
                             OnboardingSettingsGroup {
                                 PresetSegmentRow<MetaEpisodeCardStyle>(
                                     title = stringResource(Res.string.settings_meta_episode_cards),
-                                    description = "Detailed thumbnail metadata layout",
+                                    description = stringResource(Res.string.wizard_detailed_thumbnail_metadata_layout),
                                     options = listOf(
-                                        MetaEpisodeCardStyle.Enhanced to "Enhanced",
-                                        MetaEpisodeCardStyle.Horizontal to "Horizontal",
-                                        MetaEpisodeCardStyle.List to "List",
+                                        MetaEpisodeCardStyle.Enhanced to stringResource(Res.string.wizard_enhanced),
+                                        MetaEpisodeCardStyle.Horizontal to stringResource(Res.string.wizard_horizontal),
+                                        MetaEpisodeCardStyle.List to stringResource(Res.string.wizard_list),
                                     ),
                                     selected = state.episodeCardStyle,
                                     onSelect = { onStateChange(state.copy(episodeCardStyle = it)) },
                                 )
                                 SettingsGroupDivider(isTablet = false)
                                 SettingsSwitchRow(
-                                    title = "Anime Filler Detection",
-                                    description = "Highlight and mark filler episodes in episode lists",
+                                    title = stringResource(Res.string.wizard_anime_filler_detection),
+                                    description = stringResource(Res.string.wizard_highlight_and_mark_filler_episodes_in_ep),
                                     checked = state.animeFillerDetectionEnabled,
                                     isTablet = false,
                                     onCheckedChange = { onStateChange(state.copy(animeFillerDetectionEnabled = it)) },
@@ -1268,12 +1271,12 @@ private fun RecommendedPresetReviewDialog(
                 // Action Buttons
                 DialogButtons {
                     DialogButton(
-                        text = "Cancel",
+                        text = stringResource(Res.string.wizard_cancel),
                         onClick = onDismissRequest,
                         style = DialogButtonStyle.Secondary,
                     )
                     DialogButton(
-                        text = "Apply",
+                        text = stringResource(Res.string.wizard_apply),
                         onClick = onConfirm,
                         style = DialogButtonStyle.Primary,
                     )
@@ -1417,9 +1420,9 @@ private fun SvpMotionPresetRow(
 ) {
     val runtimeState by SvpRuntimeInstaller.state.collectAsStateWithLifecycle()
     PresetSegmentRow(
-        title = "Motion Interpolation (SVP)",
+        title = stringResource(Res.string.wizard_motion_interpolation_svp),
         description = stringResource(Res.string.motion_smoothing_description),
-        options = SvpMotionOption.entries.map { it to it.label },
+        options = SvpMotionOption.entries.map { it to it.settingsLabel() },
         optionMaxLines = 2,
         selected = selected,
         onSelect = onSelect,

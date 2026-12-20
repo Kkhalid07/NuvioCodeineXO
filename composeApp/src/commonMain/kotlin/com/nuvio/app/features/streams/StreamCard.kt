@@ -32,6 +32,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -97,6 +102,8 @@ internal data class SharedStream(
     val label: String,
     val stream: StreamItem,
 )
+
+internal val LocalStreamSelectionContent = staticCompositionLocalOf { false }
 
 internal val LocalSharedStream = staticCompositionLocalOf<SharedStream?> { null }
 
@@ -219,92 +226,107 @@ internal fun StreamCard(
                 },
             ),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 68.dp)
-                .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                if (hasBadges && badgePlacement == StreamBadgePlacement.TOP) {
-                    StreamCardBadgeRow(
-                        badgeImages = badgeImages,
-                        labelBadges = labelBadges,
+        // Only the selection list has an LTR technical column. The in-player list keeps its layout.
+        val uiDirection = LocalLayoutDirection.current
+        val naturalContent = LocalStreamSelectionContent.current && uiDirection == LayoutDirection.Rtl
+        CompositionLocalProvider(LocalLayoutDirection provides if (naturalContent) LayoutDirection.Ltr else uiDirection) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 68.dp)
+                    .padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    if (hasBadges && badgePlacement == StreamBadgePlacement.TOP) {
+                        StreamCardBadgeRow(
+                            badgeImages = badgeImages,
+                            sizeDirection = uiDirection,
+                            labelBadges = labelBadges,
+                            stream = stream,
+                            showFileSizeBadges = showFileSizeBadges,
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                    }
+
+                    StreamNameWithInstantService(
+                        naturalContent = naturalContent,
                         stream = stream,
-                        showFileSizeBadges = showFileSizeBadges,
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
+                        appendInstantServiceToDefaultName = appendInstantServiceToDefaultName,
+                    ) {
+                        if (isCurrent && !currentLabel.isNullOrBlank()) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            CurrentStreamBadge(label = currentLabel)
+                        }
+                        if (highlightLabel != null) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = highlightLabel,
+                                color = primaryColor,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+
+                    val subtitle = stream.streamSubtitle
+                    if (!subtitle.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = subtitle,
+                            modifier = Modifier.fillMaxWidth(),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontSize = 12.sp,
+                                textDirection = if (naturalContent || uiDirection == LayoutDirection.Rtl) TextDirection.ContentOrLtr else TextDirection.Unspecified,
+                                textAlign = when {
+                                    naturalContent -> TextAlign.Start
+                                    uiDirection == LayoutDirection.Rtl -> TextAlign.Right
+                                    else -> TextAlign.Unspecified
+                                },
+                                lineHeight = 18.sp,
+                            ),
+                            color = detailColor,
+                        )
+                    }
+
+                    if (hasBadges && badgePlacement == StreamBadgePlacement.BOTTOM) {
+                        Spacer(modifier = Modifier.height(5.dp))
+                        StreamCardBadgeRow(
+                            badgeImages = badgeImages,
+                            sizeDirection = uiDirection,
+                            labelBadges = labelBadges,
+                            stream = stream,
+                            showFileSizeBadges = showFileSizeBadges,
+                        )
+                    }
                 }
 
-                StreamNameWithInstantService(
-                    stream = stream,
-                    appendInstantServiceToDefaultName = appendInstantServiceToDefaultName,
-                ) {
-                    if (isCurrent && !currentLabel.isNullOrBlank()) {
-                        Spacer(modifier = Modifier.width(8.dp))
-                        CurrentStreamBadge(label = currentLabel)
-                    }
-                    if (highlightLabel != null) {
-                        Spacer(modifier = Modifier.width(8.dp))
+                if (showAddonLogo) {
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        if (!stream.addonLogo.isNullOrBlank()) {
+                            AsyncImage(
+                                model = stream.addonLogo,
+                                contentDescription = stream.addonName,
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .clip(RoundedCornerShape(6.dp)),
+                                contentScale = ContentScale.Fit,
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = highlightLabel,
-                            color = primaryColor,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            text = stream.addonName,
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                            color = detailColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                }
-
-                val subtitle = stream.streamSubtitle
-                if (!subtitle.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            fontSize = 12.sp,
-                            lineHeight = 18.sp,
-                        ),
-                        color = detailColor,
-                    )
-                }
-
-                if (hasBadges && badgePlacement == StreamBadgePlacement.BOTTOM) {
-                    Spacer(modifier = Modifier.height(5.dp))
-                    StreamCardBadgeRow(
-                        badgeImages = badgeImages,
-                        labelBadges = labelBadges,
-                        stream = stream,
-                        showFileSizeBadges = showFileSizeBadges,
-                    )
-                }
-            }
-
-            if (showAddonLogo) {
-                Spacer(modifier = Modifier.width(12.dp))
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    if (!stream.addonLogo.isNullOrBlank()) {
-                        AsyncImage(
-                            model = stream.addonLogo,
-                            contentDescription = stream.addonName,
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clip(RoundedCornerShape(6.dp)),
-                            contentScale = ContentScale.Fit,
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = stream.addonName,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                        color = detailColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                 }
             }
         }
@@ -360,6 +382,7 @@ internal fun StreamCardSkeleton(modifier: Modifier = Modifier) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StreamCardBadgeRow(
+    sizeDirection: LayoutDirection,
     badgeImages: List<StreamBadge>,
     labelBadges: List<StreamBadge>,
     stream: StreamItem,
@@ -367,31 +390,44 @@ private fun StreamCardBadgeRow(
     modifier: Modifier = Modifier,
 ) {
     // Wrap onto extra lines instead of scrolling, so no badge is cut off at the card edge.
-    FlowRow(
-        modifier = modifier,
-        itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        labelBadges.forEach { badge ->
-            StreamLabelBadge(badge = badge)
-        }
-        badgeImages.forEach { badge ->
-            StreamBadgeImage(badge = badge)
-        }
-        if (showFileSizeBadges && (stream.resolvedVideoSize ?: 0L) > 0L) {
-            StreamFileSizeBadge(stream = stream)
+    // Badges represent an ordered technical sequence, anchored to the card's leading edge.
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        FlowRow(
+            modifier = modifier,
+            itemVerticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp, if (rtl) Alignment.End else Alignment.Start),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            labelBadges.forEach { badge ->
+                StreamLabelBadge(badge = badge)
+            }
+            badgeImages.forEach { badge ->
+                StreamBadgeImage(badge = badge)
+            }
+            if (showFileSizeBadges && (stream.resolvedVideoSize ?: 0L) > 0L) {
+                CompositionLocalProvider(LocalLayoutDirection provides sizeDirection) {
+                    StreamFileSizeBadge(stream = stream)
+                }
+            }
         }
     }
 }
 
 @Composable
 private fun StreamNameWithInstantService(
+    naturalContent: Boolean,
     stream: StreamItem,
     appendInstantServiceToDefaultName: Boolean,
     trailingContent: @Composable RowScope.() -> Unit = {},
 ) {
     val nameStyle = MaterialTheme.typography.bodyMedium.copy(
+        textDirection = TextDirection.ContentOrLtr,
+        textAlign = when {
+            naturalContent -> TextAlign.Start
+            LocalLayoutDirection.current == LayoutDirection.Rtl -> TextAlign.Right
+            else -> TextAlign.Unspecified
+        },
         fontSize = 14.sp,
         fontWeight = FontWeight.Bold,
         lineHeight = 20.sp,
@@ -412,33 +448,41 @@ private fun StreamNameWithInstantService(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stream.streamLabel,
-            modifier = Modifier.weight(1f, fill = false),
-            style = nameStyle,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        AnimatedVisibility(
-            visibleState = visibleState,
-            enter = fadeIn(animationSpec = tween(durationMillis = 260)) +
-                expandHorizontally(
-                    animationSpec = tween(durationMillis = 260),
-                    expandFrom = Alignment.Start,
-                ),
-            exit = fadeOut(animationSpec = tween(durationMillis = 120)) +
-                shrinkHorizontally(
-                    animationSpec = tween(durationMillis = 120),
-                    shrinkTowards = Alignment.Start,
-                ),
-            label = "streamNameInstantService",
-        ) {
+        val name: @Composable RowScope.() -> Unit = {
             Text(
-                text = " ${instantLabel.orEmpty()}",
+                text = stream.streamLabel,
+                modifier = Modifier.weight(1f, fill = naturalContent && !showInstantLabel),
                 style = nameStyle,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+            AnimatedVisibility(
+                visibleState = visibleState,
+                enter = fadeIn(animationSpec = tween(durationMillis = 260)) +
+                    expandHorizontally(
+                        animationSpec = tween(durationMillis = 260),
+                        expandFrom = Alignment.Start,
+                    ),
+                exit = fadeOut(animationSpec = tween(durationMillis = 120)) +
+                    shrinkHorizontally(
+                        animationSpec = tween(durationMillis = 120),
+                        shrinkTowards = Alignment.Start,
+                    ),
+                label = "streamNameInstantService",
+            ) {
+                Text(
+                    text = " ${instantLabel.orEmpty()}",
+                    style = nameStyle,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
         }
-        trailingContent()
+        if (naturalContent) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, content = name)
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { trailingContent() }
+        } else {
+            name()
+            trailingContent()
+        }
     }
 }
 

@@ -230,7 +230,7 @@ internal fun LazyListScope.posterCustomizationSettingsContent(
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         },
-                        textStyle = MaterialTheme.typography.bodySmall.copy(
+                        textStyle = technicalTextStyle(MaterialTheme.typography.bodySmall).copy(
                             fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                         ),
                         singleLine = false,

@@ -55,7 +55,9 @@ internal fun SettingsDestination(
         } else {
             Box(Modifier.fillMaxSize().navigationGlassSource(zIndex = -1f).background(MaterialTheme.nuvio.colors.background))
         }
-        SettingsSurfaceStyle { content(onBack) }
+        SettingsSurfaceStyle {
+            content(onBack)
+        }
     }
 }
 

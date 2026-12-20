@@ -1,5 +1,7 @@
 package com.nuvio.app.features.settings
 
+import nuvio.composeapp.generated.resources.*
+
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -74,16 +76,16 @@ internal fun LazyListScope.integrationsContent(
                 }
                 SettingsGroupDivider(isTablet = isTablet)
                 SettingsSwitchRow(
-                    title = "Anime Filler Detection",
-                    description = "Identify and mark filler episodes across catalog and metadata addons",
+                    title = stringResource(Res.string.settings_local_filler),
+                    description = stringResource(Res.string.settings_local_filler_desc),
                     checked = animeFillerEnabled,
                     isTablet = isTablet,
                     onCheckedChange = AnimeFillerSettingsRepository::setEnabled,
                 )
                 if (animeFillerEnabled) {
                     SettingsSwitchRow(
-                        title = "Hide Anime Filler Episodes",
-                        description = "Hide filler episodes from episode lists and skip them during playback (mixed episodes are kept)",
+                        title = stringResource(Res.string.settings_local_hide),
+                        description = stringResource(Res.string.settings_local_hide_desc),
                         checked = animeHideFillers,
                         isTablet = isTablet,
                         onCheckedChange = AnimeFillerSettingsRepository::setHideFillers,

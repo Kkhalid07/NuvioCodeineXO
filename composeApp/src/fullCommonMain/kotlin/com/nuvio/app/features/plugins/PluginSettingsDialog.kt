@@ -1,6 +1,8 @@
 package com.nuvio.app.features.plugins
 
 import com.nuvio.app.core.ui.remoteNavigationTarget
+import nuvio.composeapp.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -118,7 +120,7 @@ fun PluginSettingsDialog(
                                             it.jsonObject["value"]?.jsonPrimitive?.content == currentValue 
                                         }?.jsonObject?.get("label")?.jsonPrimitive?.content ?: currentValue
                                         
-                                        Text(text = selectedLabel.ifBlank { "Select option" })
+                                        Text(text = if (selectedLabel.isBlank()) stringResource(Res.string.settings_local_select_option) else selectedLabel)
                                         Icon(Icons.Rounded.ArrowDropDown, contentDescription = null)
                                     }
                                 }
@@ -181,11 +183,11 @@ fun PluginSettingsDialog(
 
         DialogButtons {
             DialogButton(
-                text = "Cancel",
+                text = stringResource(Res.string.settings_local_cancel),
                 onClick = onDismiss,
             )
             DialogButton(
-                text = "Save",
+                text = stringResource(Res.string.settings_local_save),
                 onClick = {
                     val result = JsonObject(currentSettings.toMap())
                     PluginStorage.saveScraperSettings(scraperId, result.toString())

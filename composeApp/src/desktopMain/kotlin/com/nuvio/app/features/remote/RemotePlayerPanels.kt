@@ -124,8 +124,8 @@ internal object RemotePlayerPanels {
                     put("rating", episode.rating)
                     put("current", episode.isCurrent)
                     put("watched", episode.isWatched)
-                    if (episode.isMixed) put("fillerLabel", "Mixed")
-                    else if (episode.isFiller) put("fillerLabel", "Filler")
+                    if (episode.isMixed) put("fillerLabel", if (java.util.Locale.getDefault().language == "ar") "مختلطة" else "Mixed")
+                    else if (episode.isFiller) put("fillerLabel", if (java.util.Locale.getDefault().language == "ar") "جانبية" else "Filler")
                 }
             }
         }

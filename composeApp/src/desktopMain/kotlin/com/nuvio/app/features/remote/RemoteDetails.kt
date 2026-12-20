@@ -118,7 +118,9 @@ internal object RemoteDetails {
                 seasons.keys.sortedWith(compareBy({ it == 0 }, { it })).forEach { season ->
                     addJsonObject {
                         put("number", season)
-                        put("label", if (season == 0) "Specials" else "Season $season")
+                        put("label", if (java.util.Locale.getDefault().language == "ar") {
+                            if (season == 0) "الحلقات الخاصة" else "الموسم $season"
+                        } else if (season == 0) "Specials" else "Season $season")
                         putJsonArray("episodes") {
                             seasons.getValue(season).sortedBy { it.value.episode ?: 0 }.forEach { (index, video) ->
                                 if (isAnime && fillerEnabled && hideFillers && video.isFiller && !video.isMixed) {
@@ -138,8 +140,8 @@ internal object RemoteDetails {
                                     put("rating", video.rating?.takeIf { it > 0 })
                                     put("released", video.released?.take(10))
                                     if (isAnime && fillerEnabled) {
-                                        if (video.isMixed) put("fillerLabel", "Mixed")
-                                        else if (video.isFiller) put("fillerLabel", "Filler")
+                                        if (video.isMixed) put("fillerLabel", if (java.util.Locale.getDefault().language == "ar") "مختلطة" else "Mixed")
+                                        else if (video.isFiller) put("fillerLabel", if (java.util.Locale.getDefault().language == "ar") "جانبية" else "Filler")
                                     }
                                 }
                             }

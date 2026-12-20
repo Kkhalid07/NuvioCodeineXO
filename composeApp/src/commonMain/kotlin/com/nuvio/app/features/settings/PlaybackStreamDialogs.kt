@@ -318,7 +318,7 @@ internal fun StreamAutoPlayRegexDialog(
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                 ),
-                textStyle = MaterialTheme.typography.bodyMedium.copy(
+                textStyle = technicalTextStyle(MaterialTheme.typography.bodyMedium).copy(
                     color = MaterialTheme.colorScheme.onSurface,
                 ),
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),

@@ -11,7 +11,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
-<title>NuvioCodeineXO Remote</title>
+<title data-ui-copy>NuvioCodeineXO Remote</title>
 <link rel="stylesheet" href="/cuppa.css">
 <script type="module">
   import { animate, stagger } from '/motion.mjs';
@@ -569,16 +569,21 @@
   #desktop-layout { flex-wrap: wrap; }
   .note { font-size: 13px; color: var(--ctp-subtext0); }
 </style>
+<style>
+html:lang(ar) :is(.browse, .sheet) :is(button, .tile, .episode, .stream-card, .synopsis, .picker) { text-align: start; }
+html:lang(ar) :is(.stream-card, .stream) .badges { direction: ltr; justify-content: flex-end; unicode-bidi: isolate; }
+html:lang(ar) :is(.stream-card, .stream) > * { unicode-bidi: plaintext; text-align: right; }
+html:lang(ar) :is(.arabic-copy, .t-sub, .row-title, .note, input[type=search]) { unicode-bidi: plaintext; } html:lang(ar) :is(.seek, .volume, input[type=range]) {direction:ltr}</style>
 </head>
 <body>
 <header>
   <h1 class="t-headline">NuvioCodeineXO</h1>
-  <span class="status" id="status" role="img" aria-label="Connecting"><span class="dot"></span><span class="spin-ring sm"></span></span>
-  <button class="btn btn-icon btn-gray" id="dpad-toggle" aria-label="Remote D-pad" aria-pressed="false"><svg class="line"><use href="#i-remote"/></svg></button>
+  <span class="status" id="status" role="img" aria-label="Connecting" data-ui-copy><span class="dot"></span><span class="spin-ring sm"></span></span>
+  <button class="btn btn-icon btn-gray" id="dpad-toggle" aria-label="Remote D-pad" aria-pressed="false" data-ui-copy><svg class="line"><use href="#i-remote"/></svg></button>
   <button class="btn btn-icon btn-gray" id="trackpad-toggle" aria-label="Trackpad" aria-pressed="false" data-enabled="<!-- trackpad enabled -->" hidden>
     <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15h18"/></svg>
   </button>
-  <button class="btn btn-icon btn-gray" id="appearance-open" aria-label="Appearance">
+  <button class="btn btn-icon btn-gray" id="appearance-open" aria-label="Appearance" data-ui-copy>
     <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1.1-2.5 1.5 1.5 0 0 1 1.1-2.5H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z"/><path d="M7.5 12h.01M9 8h.01M13 7h.01M17 10h.01"/></svg>
   </button>
 </header>
@@ -616,7 +621,7 @@
   <div class="hero-strip" id="hero-strip" hidden></div>
   <div class="hero-dots" id="hero-dots" aria-hidden="true"></div>
   <div id="home-rows" class="rows"></div>
-  <div class="card t-sub text-sub" id="home-empty" hidden>Nothing on Home yet.</div>
+  <div class="card t-sub text-sub" id="home-empty" hidden data-ui-copy>Nothing on Home yet.</div>
 </main>
 
 <main id="catalog" class="browse grid-page" hidden>
@@ -637,21 +642,21 @@
 <!-- The saved Library: a row per section, a tap opens the title on the PC. -->
 <main id="library" class="browse grid-page" hidden>
   <div class="catalog-head">
-    <h2 class="t-title2" id="library-title">Library</h2>
-    <button class="btn btn-icon btn-gray" id="library-layout" aria-label="Layout"><svg class="line"><use href="#i-layout-official"/></svg></button>
-    <button class="btn btn-icon btn-gray" id="library-downloads" aria-label="Downloads">
+    <h2 class="t-title2" id="library-title" data-ui-copy>Library</h2>
+    <button class="btn btn-icon btn-gray" id="library-layout" aria-label="Layout" data-ui-copy><svg class="line"><use href="#i-layout-official"/></svg></button>
+    <button class="btn btn-icon btn-gray" id="library-downloads" aria-label="Downloads" data-ui-copy>
       <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
     </button>
   </div>
   <div class="seg" id="library-views">
-    <button data-view="saved" aria-pressed="true">Saved</button>
-    <button data-view="cloud" aria-pressed="false">Cloud</button>
+    <button data-view="saved" aria-pressed="true" data-ui-copy>Saved</button>
+    <button data-view="cloud" aria-pressed="false" data-ui-copy>Cloud</button>
   </div>
   <div id="library-saved" class="library-part">
     <div class="discover-pickers">
-      <select class="picker" id="library-list" aria-label="List"></select>
-      <select class="picker" id="library-type" aria-label="Type"></select>
-      <select class="picker" id="library-sort" aria-label="Sort"></select>
+      <select class="picker" id="library-list" aria-label="List" data-ui-copy></select>
+      <select class="picker" id="library-type" aria-label="Type" data-ui-copy></select>
+      <select class="picker" id="library-sort" aria-label="Sort" data-ui-copy></select>
     </div>
     <div id="library-rows" class="rows"></div>
   </div>
@@ -663,7 +668,7 @@
 <main id="shuffle" class="browse is-loading" hidden>
   <!-- Until the PC's Shuffle arrives: its shape, shimmering. -->
   <div class="shuffle-skeleton" id="shuffle-skeleton">
-    <h2 class="t-title2">Shuffle</h2>
+    <h2 class="t-title2" data-ui-copy>Shuffle</h2>
     <div class="skel sk-line"></div>
     <div class="skel sk-form"></div>
     <div class="skel sk-button"></div>
@@ -684,8 +689,8 @@
 <main id="search" class="browse" hidden>
   <label class="search-box">
     <svg class="line"><use href="#i-search"/></svg>
-    <input id="search-input" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search movies & shows" aria-label="Search">
-    <button class="search-clear" id="search-clear" type="button" aria-label="Clear search">✕</button>
+    <input id="search-input" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search movies & shows" aria-label="Search" data-ui-copy>
+    <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" data-ui-copy>✕</button>
   </label>
   <div id="search-rows" class="rows"></div>
   <div class="card t-sub text-sub" id="search-empty" hidden></div>
@@ -693,17 +698,17 @@
   <div id="search-start">
     <section id="recent-section" hidden>
       <div class="row-head">
-        <h3 class="row-title">Recent searches</h3>
-        <button class="btn btn-sm btn-gray" id="recent-clear">Clear all</button>
+        <h3 class="row-title" data-ui-copy>Recent searches</h3>
+        <button class="btn btn-sm btn-gray" id="recent-clear" data-ui-copy>Clear all</button>
       </div>
       <div class="recent-list" id="recent-list"></div>
     </section>
     <section class="grid-page">
-      <h3 class="row-title">Discover</h3>
+      <h3 class="row-title" data-ui-copy>Discover</h3>
       <div class="discover-pickers">
-        <select class="picker" id="pick-type" aria-label="Type"></select>
-        <select class="picker" id="pick-catalog" aria-label="Catalog"></select>
-        <select class="picker" id="pick-genre" aria-label="Genre"></select>
+        <select class="picker" id="pick-type" aria-label="Type" data-ui-copy></select>
+        <select class="picker" id="pick-catalog" aria-label="Catalog" data-ui-copy></select>
+        <select class="picker" id="pick-genre" aria-label="Genre" data-ui-copy></select>
       </div>
       <div class="text-sub" id="discover-source"></div>
       <div class="catalog-grid" id="discover-grid"></div>
@@ -730,15 +735,15 @@
       <div id="d-pills"></div>
     </div>
   </div>
-  <button class="synopsis t-sub" id="d-desc" aria-label="Show the full synopsis"></button>
+  <button class="synopsis t-sub" id="d-desc" aria-label="Show the full synopsis" data-ui-copy></button>
   <div class="detail-actions">
-    <button class="btn btn-filled" id="d-play"><svg class="ic"><use href="#icon-play"/></svg><span id="d-play-label">Play</span></button>
-    <button class="btn btn-icon btn-gray" id="d-watched" aria-label="Watched" aria-pressed="false"><svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></button>
-    <button class="btn btn-icon btn-gray" id="d-saved" aria-label="Library" aria-pressed="false"><svg class="line" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="btn btn-filled" id="d-play"><svg class="ic"><use href="#icon-play"/></svg><span id="d-play-label" data-ui-copy>Play</span></button>
+    <button class="btn btn-icon btn-gray" id="d-watched" aria-label="Watched" aria-pressed="false" data-ui-copy><svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></button>
+    <button class="btn btn-icon btn-gray" id="d-saved" aria-label="Library" aria-pressed="false" data-ui-copy><svg class="line" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
   <section id="d-episodes-section">
     <div class="group-list" id="d-filler" hidden></div>
-    <h3 class="row-title">Seasons</h3>
+    <h3 class="row-title" data-ui-copy>Seasons</h3>
     <div class="chips" id="d-seasons"></div>
     <div class="episodes" id="d-episodes"></div>
   </section>
@@ -755,13 +760,13 @@
   <div class="resume-bar" id="s-resume" hidden>
     <span id="s-resume-label"></span>
     <div class="seg">
-      <button id="s-resume-btn" aria-pressed="true">Resume</button>
-      <button id="s-start-btn" aria-pressed="false">Start from beginning</button>
+      <button id="s-resume-btn" aria-pressed="true" data-ui-copy>Resume</button>
+      <button id="s-start-btn" aria-pressed="false" data-ui-copy>Start from beginning</button>
     </div>
   </div>
   <!-- Reload, Sort and Filter; the addon chips on their own row below. -->
   <div class="stream-filter" id="s-filter">
-    <button class="btn btn-sm btn-gray" id="s-reload">Reload</button>
+    <button class="btn btn-sm btn-gray" id="s-reload" data-ui-copy>Reload</button>
     <button class="btn btn-sm btn-gray" id="s-sort" hidden></button>
     <button class="btn btn-sm btn-gray" id="s-filter-open" hidden></button>
   </div>
@@ -773,27 +778,27 @@
 <main id="remote" hidden>
   <div class="t-sub text-sub pc-note" id="pc-note" hidden></div>
   <div class="dpad" id="dpad">
-    <button class="arrow up" data-key="up" aria-label="Up"><svg class="line" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
-    <button class="arrow left" data-key="left" aria-label="Left"><svg class="line" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-    <button class="ok" id="dpad-ok">OK</button>
-    <button class="arrow right" data-key="right" aria-label="Right"><svg class="line" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-    <button class="arrow down" data-key="down" aria-label="Down"><svg class="line" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="arrow up" data-key="up" aria-label="Up" data-ui-copy><svg class="line" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+    <button class="arrow left" data-key="left" aria-label="Left" data-ui-copy><svg class="line" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="ok" id="dpad-ok" data-ui-copy>OK</button>
+    <button class="arrow right" data-key="right" aria-label="Right" data-ui-copy><svg class="line" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="arrow down" data-key="down" aria-label="Down" data-ui-copy><svg class="line" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
-  <div class="card trackpad" id="trackpad" role="group" aria-label="Trackpad gestures" hidden>
-    <span class="t-sub text-sub">Tap to click · Two fingers to scroll in any direction or right-click · Tap, then touch again and move to drag</span>
+  <div class="card trackpad" id="trackpad" role="group" aria-label="Trackpad gestures" hidden data-ui-copy>
+    <span class="t-sub text-sub" data-ui-copy>Tap to click · Two fingers to scroll in any direction or right-click · Tap, then touch again and move to drag</span>
   </div>
 </main>
 
 <div class="bottom-controls">
   <div class="bottom-bar">
-    <nav class="tabbar" aria-label="Desktop tabs">
+    <nav class="tabbar" aria-label="Desktop tabs" data-ui-copy>
       <button class="tab" data-tab="home" aria-selected="true"><svg class="line"><use href="#i-home"/></svg>Home</button>
       <button class="tab" data-tab="search" aria-selected="false"><svg class="line"><use href="#i-search"/></svg>Search</button>
       <button class="tab" data-tab="shuffle" aria-selected="false"><svg class="line"><use href="#i-shuffle"/></svg>Shuffle</button>
       <button class="tab" data-tab="library" aria-selected="false"><svg class="line"><use href="#i-library"/></svg>Library</button>
     </nav>
     <div class="action-pill playback-pill" id="next-episode-pill" hidden>
-      <button class="tab" id="next-episode" aria-label="Next episode"><svg class="ic" aria-hidden="true"><use href="#icon-skip-next"/></svg>Next</button>
+      <button class="tab" id="next-episode" aria-label="Next episode" data-ui-copy><svg class="ic" aria-hidden="true"><use href="#icon-skip-next"/></svg>Next</button>
     </div>
     <div class="action-pill playback-pill" id="skip-segment-pill" hidden>
       <button class="tab" id="skip-segment"></button>
@@ -813,10 +818,10 @@
     <div class="shade"></div>
     <img class="logo" id="logo" alt="">
     <h2 class="t-title2 hero-title" id="hero-title"></h2>
-    <button class="hero-sleep-chip" id="sleep-chip" aria-label="Sleep timer" hidden>
+    <button class="hero-sleep-chip" id="sleep-chip" aria-label="Sleep timer" hidden data-ui-copy>
       <svg class="line" aria-hidden="true"><use href="#i-moon"/></svg><span id="sleep-chip-label"></span>
     </button>
-    <button class="hero-info-toggle" id="info-toggle" aria-label="Episode info" aria-expanded="false" hidden>
+    <button class="hero-info-toggle" id="info-toggle" aria-label="Episode info" aria-expanded="false" hidden data-ui-copy>
       <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
     </button>
     <div class="meta hero-info" id="hero-info" hidden>
@@ -838,16 +843,16 @@
   <div class="controls">
     <div class="seek">
       <div class="seek-times"><span id="position">0:00</span><span id="duration">0:00</span></div>
-      <input class="range" type="range" id="seek" min="0" max="1" step="1000" value="0" aria-label="Seek">
+      <input class="range" type="range" id="seek" min="0" max="1" step="1000" value="0" aria-label="Seek" data-ui-copy>
     </div>
     <div class="transport">
-      <button class="skip seek-step" id="seek-back" aria-label="Back 10 seconds"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seek-arrow"/><use href="#i-seek-ten"/></svg></button>
-      <button class="play" id="play" aria-label="Play / Pause"><svg class="ic"><use id="play-icon" href="#icon-play"/></svg></button>
-      <button class="skip seek-step" id="seek-forward" aria-label="Forward 10 seconds"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seek-arrow" transform="translate(24 0) scale(-1 1)"/><use href="#i-seek-ten"/></svg></button>
+      <button class="skip seek-step" id="seek-back" aria-label="Back 10 seconds" data-ui-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seek-arrow"/><use href="#i-seek-ten"/></svg></button>
+      <button class="play" id="play" aria-label="Play / Pause" data-ui-copy><svg class="ic"><use id="play-icon" href="#icon-play"/></svg></button>
+      <button class="skip seek-step" id="seek-forward" aria-label="Forward 10 seconds" data-ui-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seek-arrow" transform="translate(24 0) scale(-1 1)"/><use href="#i-seek-ten"/></svg></button>
     </div>
     <label class="volume">
       <svg class="ic"><use href="#icon-volume-compact"/></svg>
-      <input class="range" type="range" id="volume" min="0" max="2" step="0.05" value="1" aria-label="Volume">
+      <input class="range" type="range" id="volume" min="0" max="2" step="0.05" value="1" aria-label="Volume" data-ui-copy>
       <output id="volume-label">100%</output>
     </label>
   </div>
@@ -866,15 +871,15 @@
 
 <!-- More playback controls available on the phone. -->
 <dialog class="sheet" id="more" autofocus tabindex="-1">
-  <div class="sheet-head"><div class="grip"></div><div class="bar"><h2 class="t-title2">More playback controls</h2></div></div>
+  <div class="sheet-head"><div class="grip"></div><div class="bar"><h2 class="t-title2" data-ui-copy>More playback controls</h2></div></div>
   <div class="sheet-body">
     <div class="group-list more">
-      <button class="row" data-click="quality" data-panel="quality" id="quality-item" hidden><svg class="line" aria-hidden="true"><use href="#i-quality"/></svg><span class="copy">Quality<small id="quality-state"></small></span></button>
+      <button class="row" data-click="quality" data-panel="quality" id="quality-item" hidden><svg class="line" aria-hidden="true"><use href="#i-quality"/></svg><span class="copy" data-ui-copy>Quality<small id="quality-state"></small></span></button>
       <button class="row" data-click="speed" data-panel="speed"><svg class="ic"><use href="#icon-speed"/></svg>Playback speed</button>
-      <button class="row" data-click="aspect" data-stay><svg class="ic"><use href="#icon-aspect"/></svg><span class="copy">Aspect ratio<small id="aspect"></small></span></button>
+      <button class="row" data-click="aspect" data-stay><svg class="ic"><use href="#icon-aspect"/></svg><span class="copy" data-ui-copy>Aspect ratio<small id="aspect"></small></span></button>
       <button class="row" data-click="enhance" data-panel="enhance"><svg class="ic"><use href="#icon-wand"/></svg>Enhance</button>
       <button class="row" data-click="eyeFilter" data-panel="eyeFilter"><svg class="ic"><use href="#icon-eye"/></svg>Eye filter</button>
-      <button class="row" id="sleep-open"><svg class="line" aria-hidden="true"><use href="#i-moon"/></svg><span class="copy">Sleep timer<small id="sleep-state">Off</small></span></button>
+      <button class="row" id="sleep-open"><svg class="line" aria-hidden="true"><use href="#i-moon"/></svg><span class="copy" data-ui-copy>Sleep timer<small id="sleep-state" data-ui-copy>Off</small></span></button>
       <button class="row" data-click="chapters" data-panel="chapters" id="chapters-item" hidden><svg class="ic"><use href="#icon-chapters"/></svg>Chapters</button>
     </div>
   </div>
@@ -882,12 +887,12 @@
 
 <!-- The sleep timer runs on the PC (so it keeps going when the phone locks); the phone sets it and shows the time left. -->
 <dialog class="sheet" id="sleep" autofocus tabindex="-1">
-  <div class="sheet-head"><div class="grip"></div><div class="bar"><h2 class="t-title2">Sleep timer</h2><button class="btn btn-sm btn-plain" data-dismiss>Close</button></div></div>
+  <div class="sheet-head"><div class="grip"></div><div class="bar"><h2 class="t-title2" data-ui-copy>Sleep timer</h2><button class="btn btn-sm btn-plain" data-dismiss data-ui-copy>Close</button></div></div>
   <div class="sheet-body">
     <p class="note" id="sleep-summary"></p>
     <div class="group-list" id="sleep-pc"></div>
     <div class="group-list" id="sleep-options"></div>
-    <button class="btn btn-gray" id="sleep-cancel" hidden>Cancel timer</button>
+    <button class="btn btn-gray" id="sleep-cancel" hidden data-ui-copy>Cancel timer</button>
   </div>
 </dialog>
 
@@ -896,7 +901,7 @@
     <div class="bar">
       <div><h2 class="t-title2" id="panel-title"></h2><div class="t-sub text-sub" id="panel-subtitle" hidden></div></div>
       <span id="panel-actions"></span>
-      <button class="btn btn-sm btn-gray" id="panel-close" data-dismiss>Close</button>
+      <button class="btn btn-sm btn-gray" id="panel-close" data-dismiss data-ui-copy>Close</button>
     </div>
   </div>
   <div class="sheet-body" id="panel-body"></div>
@@ -906,16 +911,16 @@
 <!-- The sources page's Sort and Filter menus, as on the PC: every change applies there too. -->
 <dialog class="sheet" id="stream-sort" autofocus tabindex="-1">
   <div class="sheet-head"><div class="grip"></div>
-    <div class="bar"><h2 class="t-title2" id="ss-title">Sort</h2><button class="btn btn-sm btn-plain" data-dismiss>Done</button></div>
+    <div class="bar"><h2 class="t-title2" id="ss-title" data-ui-copy>Sort</h2><button class="btn btn-sm btn-plain" data-dismiss data-ui-copy>Done</button></div>
   </div>
   <div class="sheet-body" id="ss-body"></div>
 </dialog>
 <dialog class="sheet" id="stream-filters" autofocus tabindex="-1">
   <div class="sheet-head"><div class="grip"></div>
     <div class="bar">
-      <h2 class="t-title2" id="sf-title">Filter</h2>
-      <span><button class="btn btn-sm btn-gray" id="sf-reset">Reset</button></span>
-      <button class="btn btn-sm btn-plain" data-dismiss>Done</button>
+      <h2 class="t-title2" id="sf-title" data-ui-copy>Filter</h2>
+      <span><button class="btn btn-sm btn-gray" id="sf-reset" data-ui-copy>Reset</button></span>
+      <button class="btn btn-sm btn-plain" data-dismiss data-ui-copy>Done</button>
     </div>
   </div>
   <div class="sheet-body" id="sf-body">
@@ -935,7 +940,7 @@
 
 <dialog class="sheet" id="card-menu" aria-labelledby="card-menu-title" tabindex="-1">
   <div class="sheet-head"><div class="grip"></div>
-    <div class="bar"><h2 class="t-title2" id="card-menu-title"></h2><button class="btn btn-sm btn-plain" data-dismiss>Close</button></div>
+    <div class="bar"><h2 class="t-title2" id="card-menu-title"></h2><button class="btn btn-sm btn-plain" data-dismiss data-ui-copy>Close</button></div>
   </div>
   <div class="sheet-body">
     <p class="t-sub text-sub" id="card-menu-description" hidden></p>
@@ -946,26 +951,30 @@
 <!-- Appearance: desktop layout and the phone's theme. -->
 <dialog class="sheet" id="appearance" autofocus tabindex="-1">
   <div class="sheet-head"><div class="grip"></div>
-    <div class="bar"><h2 class="t-title2">Appearance</h2><button class="btn btn-sm btn-plain" data-dismiss>Done</button></div>
+    <div class="bar"><h2 class="t-title2" data-ui-copy>Appearance</h2><button class="btn btn-sm btn-plain" data-dismiss data-ui-copy>Done</button></div>
   </div>
   <div class="sheet-body">
     <div class="group-list">
-      <div class="row row-stack"><span class="t-sub text-sub" id="desktop-layout-label">Desktop layout</span>
+      <div class="row row-stack"><span class="t-sub text-sub" id="desktop-layout-label" data-ui-copy>Desktop layout</span>
         <div class="chips" id="desktop-layout" role="group" aria-labelledby="desktop-layout-label">
-          <button class="chip" data-layout="official" aria-pressed="false" disabled>Official</button>
-          <button class="chip" data-layout="scroll_posters" aria-pressed="false" disabled>Scroll Posters</button>
-          <button class="chip" data-layout="persistent_hero" aria-pressed="false" disabled>Persistent Hero</button>
+          <button class="chip" data-layout="official" aria-pressed="false" disabled data-ui-copy>Official</button>
+          <button class="chip" data-layout="scroll_posters" aria-pressed="false" disabled data-ui-copy>Scroll Posters</button>
+          <button class="chip" data-layout="persistent_hero" aria-pressed="false" disabled data-ui-copy>Persistent Hero</button>
         </div></div>
-      <div class="row row-stack"><span class="t-sub text-sub">Theme</span>
-        <div class="chips"><button class="chip" data-flavor="auto">Auto</button><button class="chip" data-flavor="latte">Light</button><button class="chip" data-flavor="macchiato">Dark</button></div></div>
-      <div class="row row-stack"><span class="t-sub text-sub">Corner radius</span>
-        <div class="chips"><button class="chip" data-radius="tight">Subtle</button><button class="chip" data-radius="apple">Classic</button><button class="chip" data-radius="soft">Pill</button></div></div>
-      <div class="row row-stack"><span class="t-sub text-sub">Accent</span><div class="swatches" id="accents"></div></div>
+      <div class="row row-stack"><span class="t-sub text-sub" data-ui-copy>Theme</span>
+        <div class="chips"><button class="chip" data-flavor="auto" data-ui-copy>Auto</button><button class="chip" data-flavor="latte" data-ui-copy>Light</button><button class="chip" data-flavor="macchiato" data-ui-copy>Dark</button></div></div>
+      <div class="row row-stack"><span class="t-sub text-sub" data-ui-copy>Corner radius</span>
+        <div class="chips"><button class="chip" data-radius="tight" data-ui-copy>Subtle</button><button class="chip" data-radius="apple" data-ui-copy>Classic</button><button class="chip" data-radius="soft" data-ui-copy>Pill</button></div></div>
+      <div class="row row-stack"><span class="t-sub text-sub" data-ui-copy>Accent</span><div class="swatches" id="accents"></div></div>
     </div>
   </div>
 </dialog>
 
+<script>/* __NUVIO_UI_COPY__ */</script>
 <script>
+  if (document.documentElement.lang === 'ar') {
+    document.querySelectorAll('.browse, .sheet').forEach(panel => { panel.dir = 'rtl'; });
+  }
   const $ = (id) => document.getElementById(id);
   let ws = null;
   let retry = 500;
@@ -1022,7 +1031,7 @@
 
   function setStatus(on) {
     const status = $('status');
-    status.setAttribute('aria-label', on ? 'Connected' : 'Reconnecting');
+    status.setAttribute('aria-label', on ? uiCopy['Connected'] : uiCopy['Reconnecting']);
     status.classList.toggle('on', on);
   }
 
@@ -1176,7 +1185,7 @@
   }
 
   // ─── Which screen: follow the desktop route, with an optional D-pad for browsing ───
-  const TAB_NAMES = { home: 'Home', search: 'Search', shuffle: 'Shuffle', library: 'Library' };
+  const TAB_NAMES = { home: uiCopy['Home'], search: uiCopy['Search'], shuffle: uiCopy['Shuffle'], library: uiCopy['Library'] };
   let browseTab = 'home';
   let dpadMode = false;
   let dpadPress = null;
@@ -1297,8 +1306,8 @@
     setHidden('dpad', hideDpad);
     setHidden('trackpad', !trackpadMode);
     $('pc-note').hidden = !(pcTab || pcPage);
-    $('pc-note').textContent = pcTab ? `${TAB_NAMES[browseTab]} is open on your PC. Use the D-pad to move around.`
-      : pcPage ? 'This page is open on your PC. Use the D-pad to move around.' : '';
+    $('pc-note').textContent = pcTab ? `${TAB_NAMES[browseTab]} ${uiCopy["is open on your PC. Use the D-pad to move around."]}`
+      : pcPage ? uiCopy['This page is open on your PC. Use the D-pad to move around.'] : '';
     $('dpad-toggle').hidden = playing;
     $('dpad-toggle').setAttribute('aria-pressed', dpadMode);
     $('trackpad-toggle').hidden = !trackpadAvailable;
@@ -1448,7 +1457,7 @@
       const summary = $('card-menu-description');
       summary.textContent = options.description || '';
       summary.hidden = !options.description;
-      $('card-menu-actions').replaceChildren(loader('Loading actions…'));
+      $('card-menu-actions').replaceChildren(loader(uiCopy['Loading actions…']));
       present(menu);
       send({ cmd: 'cardMenu', menu: ++cardMenuRequest, ...options.target });
     }
@@ -1525,7 +1534,7 @@
       const open = () => { markBusy(card); send({ cmd: 'open', ...location }); };
       bindCardMenu(card, open, posterMenu(hero, location));
     }
-    info.append(el('button', 'btn btn-sm', continuing ? 'Resume' : 'View Details'));
+    info.append(el('button', 'btn btn-sm', continuing ? uiCopy['Resume'] : uiCopy['View Details']));
     card.append(info);
     return card;
   }
@@ -1583,7 +1592,7 @@
     const head = el('div', 'row-head');
     head.append(el('h3', 'row-title', title));
     if (viewAll) {
-      const button = el('button', 'btn btn-sm btn-gray', 'View All');
+      const button = el('button', 'btn btn-sm btn-gray', uiCopy['View All']);
       button.addEventListener('click', () => { markBusy(button); viewAll(); });
       head.append(button);
     }
@@ -1766,7 +1775,7 @@
     if ($('home').hidden || homeHeroes.length < 2) return;
     const [first, second] = homeHeroStrip.children;
     const step = second.offsetLeft - first.offsetLeft;
-    if (step <= 0) return;
+    if (step === 0) return;
     homeHeroIndex = Math.min(homeHeroes.length - 1, Math.max(0, Math.round(homeHeroStrip.scrollLeft / step)));
     if (homeHeroTarget !== null) {
       const targetLeft = homeHeroStrip.children[homeHeroTarget].offsetLeft - first.offsetLeft;
@@ -1810,8 +1819,8 @@
   // The line under a page: loading, or why it is empty.
   function pageStatus(status, { loading, error, count }) {
     status.replaceChildren();
-    if (loading) status.append(el('span', 'spin-ring'), el('span', '', count ? 'Loading more…' : 'Loading…'));
-    else if (!count) status.append(el('span', '', error || 'Nothing here yet.'));
+    if (loading) status.append(el('span', 'spin-ring'), el('span', '', count ? uiCopy['Loading more…'] : uiCopy['Loading…']));
+    else if (!count) status.append(el('span', '', error || uiCopy['Nothing here yet.']));
   }
 
   // A paged grid asks the PC for its next page when its end comes near, once per page.
@@ -1876,7 +1885,7 @@
     if (!row.items.length) {
       section.querySelector('.row-scroll').append(...(row.loading
         ? [el('div', 'skel sk-poster'), el('div', 'skel sk-poster'), el('div', 'skel sk-poster')]
-        : [el('div', 'row-note text-sub', row.error || 'Nothing here yet.')]));
+        : [el('div', 'row-note text-sub', row.error || uiCopy['Nothing here yet.'])]));
     }
     return section;
   }
@@ -1919,7 +1928,7 @@
     lastHome = msg;
     if (msg.continue.length) sections.push({
       sig: JSON.stringify([msg.continueViewAll, msg.continue]),
-      build: () => rowSection('Continue Watching', msg.continue.map(resumeTile),
+      build: () => rowSection(uiCopy['Continue Watching'], msg.continue.map(resumeTile),
         msg.continueViewAll ? () => send({ cmd: 'viewAll', row: 'continue' }) : null),
     });
     // Catalog rows open a title; collection rows (Discover, Streaming…) open a folder.
@@ -2031,7 +2040,7 @@
     setChildren($('d-pills'), heroPills(msg));
     $('d-desc').textContent = msg.description || '';
     $('d-desc').hidden = !msg.description;
-    $('d-play-label').textContent = msg.playLabel || 'Play';
+    $('d-play-label').textContent = msg.playLabel || uiCopy['Play'];
     $('d-play').parentElement.hidden = !msg.hasMetadata;
     for (const id of ['d-play', 'd-watched', 'd-saved']) $(id).disabled = !msg.actionsReady;
     $('d-watched').setAttribute('aria-pressed', msg.watched);
@@ -2059,8 +2068,8 @@
     filler.replaceChildren();
     if (!filler.hidden) {
       filler.append(
-        toggle('Anime Filler Detection', '', details.fillerDetection, (value) => send({ cmd: 'fillerDetection', value })),
-        toggle('Hide Anime Filler Episodes', '', details.hideFillers, (value) => send({ cmd: 'hideFillers', value })),
+        toggle(uiCopy['Anime Filler Detection'], '', details.fillerDetection, (value) => send({ cmd: 'fillerDetection', value })),
+        toggle(uiCopy['Hide Anime Filler Episodes'], '', details.hideFillers, (value) => send({ cmd: 'hideFillers', value })),
       );
     }
     const selected = seasons.find((s) => s.number === season) ||
@@ -2079,7 +2088,7 @@
       card.disabled = !actionsReady;
       return card;
     }));
-    if (!episodes.length) $('d-episodes').append(el('p', 't-sub text-sub', 'All episodes in this season are hidden.'));
+    if (!episodes.length) $('d-episodes').append(el('p', 't-sub text-sub', uiCopy['All episodes in this season are hidden.']));
     positionDetailsEpisode();
   }
 
@@ -2093,7 +2102,7 @@
     const copy = el('span', 'copy');
     copy.append(el('b', '', ep.title || ep.code));
     if (ep.overview) copy.append(el('p', '', ep.overview));
-    const info = [ep.current ? 'Playing' : ep.watched ? 'Watched' : null, ep.fillerLabel, ep.runtime,
+    const info = [ep.current ? uiCopy['Playing'] : ep.watched ? uiCopy['Watched'] : null, ep.fillerLabel, ep.runtime,
       ep.rating ? `IMDb ${ep.rating}` : null, ep.released].filter(Boolean).join(' · ');
     if (info) copy.append(el('small', '', info));
     card.append(thumb, copy);
@@ -2130,7 +2139,7 @@
     // Resume from the saved position, or start over, like the PC's banner.
     $('s-resume').hidden = !msg.resumeMs || !!msg.autoSelecting;
     if (msg.resumeMs) {
-      $('s-resume-label').textContent = `Resume from ${clock(msg.resumeMs)}`;
+      $('s-resume-label').textContent = `${uiCopy["Resume from"]} ${clock(msg.resumeMs)}`;
       $('s-resume-btn').setAttribute('aria-pressed', !msg.fromStart);
       $('s-start-btn').setAttribute('aria-pressed', !!msg.fromStart);
     }
@@ -2145,7 +2154,7 @@
     $('s-filter').hidden = !!streams.autoSelecting;
     $('s-addons').hidden = !!streams.autoSelecting;
     if (streams.autoSelecting) {
-      setChildren($('s-list'), [loader('Picking a source…')]);
+      setChildren($('s-list'), [loader(uiCopy['Picking a source…'])]);
       $('s-empty').hidden = true;
       return;
     }
@@ -2155,7 +2164,7 @@
     const named = groups.filter((g) => g.addon);
     if (addonFilter !== null && !named.some((g) => g.addon === addonFilter)) addonFilter = null;
     const chips = [{ addon: null }, ...named].map((g) => {
-      const chip = el('button', 'chip', g.addon ?? 'All');
+      const chip = el('button', 'chip', g.addon ?? uiCopy['All']);
       chip.setAttribute('aria-pressed', addonFilter === g.addon);
       chip.addEventListener('click', () => { addonFilter = g.addon; renderStreams(); });
       return chip;
@@ -2186,7 +2195,7 @@
           if (stream.sizeBytes > 0) {
             const mib = stream.sizeBytes / 1024 ** 2;
             const size = mib >= 1024 ? `${(mib / 1024).toFixed(1)} GB` : `${Math.round(mib)} MB`;
-            badges.append(el('span', 'badge badge-outline badge-sq', `SIZE ${size}`));
+            badges.append(el('span', 'badge badge-outline badge-sq', `${uiCopy["SIZE"]} ${size}`));
           }
           card.append(badges);
         }
@@ -2198,7 +2207,7 @@
       });
     });
     const anyStreams = shown.some((g) => g.streams.length);
-    if (!anyStreams && streams.loading) nodes.unshift(loader('Finding sources…'));
+    if (!anyStreams && streams.loading) nodes.unshift(loader(uiCopy['Finding sources…']));
     setChildren($('s-list'), nodes);
     $('s-empty').hidden = anyStreams || streams.loading || shown.some((g) => g.error);
     // Everything hidden by the filter: say so, with Reset, like the PC.
@@ -2207,7 +2216,7 @@
       const reset = el('button', 'btn btn-sm btn-gray', hidden.labels.reset);
       reset.addEventListener('click', () => send({ cmd: 'streamFilterReset' }));
       setChildren($('s-empty'), [el('b', '', hidden.labels.hiddenTitle), el('p', '', hidden.labels.hiddenMessage), reset]);
-    } else $('s-empty').textContent = 'No sources found.';
+    } else $('s-empty').textContent = uiCopy['No sources found.'];
     if (scroll !== null) scrollTo({ top: scroll });
   }
   // ─── Sort and Filter: the PC's menus, sent with the sources; each tap or typed value applies on the PC ───
@@ -2335,7 +2344,7 @@
         renderSearch();
       });
       const forget = el('button', '', '✕');
-      forget.setAttribute('aria-label', `Remove ${query}`);
+      forget.setAttribute('aria-label', `${uiCopy["Remove"]} ${query}`);
       forget.addEventListener('click', () => send({ cmd: 'searchRemove', query }));
       row.append(again, forget);
       return row;
@@ -2570,9 +2579,9 @@
     replaceRows($('search-rows'), rows.map((row) => rowSection(row.title,
       row.items.map((item, i) => posterTile(item, row.shape, { from: 'search', row: row.key, item: i })))));
     const searching = typed && searchResults.loading;
-    if (searching) $('search-rows').append(loader(rows.length ? 'Loading more results…' : 'Searching…'));
+    if (searching) $('search-rows').append(loader(rows.length ? uiCopy['Loading more results…'] : uiCopy['Searching…']));
     $('search-empty').hidden = !typed || rows.length > 0 || searching;
-    $('search-empty').textContent = 'No results.';
+    $('search-empty').textContent = uiCopy['No results.'];
     $('search-start').hidden = Boolean(typed);
     if (!typed) loadMoreIfNear();
   }
@@ -2632,7 +2641,7 @@
 
   const SLEEP_CHOICES = [
     { label: '15 minutes', seconds: 900 }, { label: '30 minutes', seconds: 1800 }, { label: '45 minutes', seconds: 2700 },
-    { label: '1 hour', seconds: 3600 }, { label: '1 hour 30 minutes', seconds: 5400 }, { label: 'End of episode', endOfEpisode: true },
+    { label: '1 hour', seconds: 3600 }, { label: '1 hour 30 minutes', seconds: 5400 }, { label: uiCopy['End of episode'], endOfEpisode: true },
   ];
 
   function showSleep(msg) {
@@ -2650,18 +2659,18 @@
 
   // The chip, the More row and the sheet's summary, from the one state.
   function renderSleep() {
-    const after = sleep.sleepPc ? ' · then sleeps the PC' : '';
-    const text = sleep.endOfEpisode ? 'At the end of the episode' : `${sleepLeft()} left`;
+    const after = sleep.sleepPc ? ' · ' + uiCopy['then sleeps the PC'] : '';
+    const text = sleep.endOfEpisode ? uiCopy['At the end of the episode'] : `${sleepLeft()} ${uiCopy["left"]}`;
     $('sleep-chip').hidden = !sleep.active;
-    $('sleep-chip-label').textContent = sleep.endOfEpisode ? 'Ep end' : sleepLeft();
-    $('sleep-state').textContent = sleep.active ? text + after : 'Off';
-    $('sleep-summary').textContent = sleep.active ? `Pauses ${text.charAt(0).toLowerCase()}${text.slice(1)}${after}.`
-      : 'Pauses playback and puts the PC to sleep after the time you pick.';
+    $('sleep-chip-label').textContent = sleep.endOfEpisode ? uiCopy['Ep end'] : sleepLeft();
+    $('sleep-state').textContent = sleep.active ? text + after : uiCopy['Off'];
+    $('sleep-summary').textContent = sleep.active ? `${uiCopy["Pauses"]} ${text.charAt(0).toLowerCase()}${text.slice(1)}${after}.`
+      : uiCopy['Pauses playback and puts the PC to sleep after the time you pick.'];
     $('sleep-cancel').hidden = !sleep.active;
   }
   setInterval(() => { if (sleep.active && !sleep.endOfEpisode) renderSleep(); }, 1000);
 
-  $('sleep-pc').append(toggle('Just pause', 'Pauses playback without putting the PC to sleep', justPause, (on) => {
+  $('sleep-pc').append(toggle(uiCopy['Just pause'], uiCopy['Pauses playback without putting the PC to sleep'], justPause, (on) => {
     justPause = on;
     try { localStorage.setItem('nuvio_sleep_just_pause', on ? '1' : '0'); } catch (_) {}
   }));
@@ -2778,7 +2787,7 @@
     body.replaceChildren();
     $('panel-actions').replaceChildren();
     $('panel-subtitle').hidden = true;
-    $('panel-close').textContent = openPanel === 'p2pConsent' ? state.p2pConsent.cancelLabel : 'Close';
+    $('panel-close').textContent = openPanel === 'p2pConsent' ? state.p2pConsent.cancelLabel : uiCopy['Close'];
     panels[openPanel]();
     body.scrollTop = scroll;
     const chips = body.querySelector(chipRow);
@@ -2790,7 +2799,10 @@
         positionPlayingEpisode = false;
         body.scrollTop += episode.getBoundingClientRect().top - body.getBoundingClientRect().top;
         const activeSeason = chips?.querySelector('[aria-pressed="true"]');
-        if (activeSeason) chips.scrollLeft += activeSeason.getBoundingClientRect().left - chips.getBoundingClientRect().left;
+        if (activeSeason) {
+          const edge = getComputedStyle(chips).direction === 'rtl' ? 'right' : 'left';
+          chips.scrollLeft += activeSeason.getBoundingClientRect()[edge] - chips.getBoundingClientRect()[edge];
+        }
       });
     }
   }
@@ -2844,7 +2856,7 @@
     const row = el('div', 'row');
     row.append(el('span', 'copy', label), el('span', 'value', value));
     const seg = el('div', 'seg');
-    [['-', onMinus, 'Less'], ['+', onPlus, 'More']].forEach(([text, onClick, name]) => {
+    [['-', onMinus, uiCopy['Less']], ['+', onPlus, uiCopy['More']]].forEach(([text, onClick, name]) => {
       const btn = el('button', '', text);
       btn.setAttribute('aria-label', `${name} ${label}`);
       btn.disabled = disabled;
@@ -2872,21 +2884,21 @@
 
   const languageName = (code, fallback = '') => {
     const value = String(code || '').trim().toLowerCase().replace(/_/g, '-');
-    if (!value || value === 'und' || value === '__unknown__') return fallback || 'Unknown';
+    if (!value || value === 'und' || value === '__unknown__') return fallback || uiCopy['Unknown'];
     try { return new Intl.DisplayNames([navigator.language || 'en'], { type: 'language' }).of(value) || value; }
     catch (_) { return fallback || value.toUpperCase(); }
   };
 
   const speeds = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
   const upscalerOptions = [
-    { key: 'off', label: 'Off', value: 0 }, { key: 'auto', label: 'Anime Only', value: 1 },
-    { key: 'always_on', label: 'All Media', value: 2 },
+    { key: 'off', label: uiCopy['Off'], value: 0 }, { key: 'auto', label: uiCopy['Anime Only'], value: 1 },
+    { key: 'always_on', label: uiCopy['All Media'], value: 2 },
   ];
   const svpOptions = [
-    { mode: 'auto', label: 'Anime Only', description: '60 FPS for Anime and Cartoons only', value: 1 },
-    { mode: 'global', label: 'All Media', description: '60 FPS for all contents', value: 2 },
+    { mode: 'auto', label: uiCopy['Anime Only'], description: uiCopy['60 FPS for Anime and Cartoons only'], value: 1 },
+    { mode: 'global', label: uiCopy['All Media'], description: uiCopy['60 FPS for all contents'], value: 2 },
   ];
-  const contentLabels = { anime: 'Anime', cartoon: 'Cartoon', live_action: 'Live Action' };
+  const contentLabels = { anime: uiCopy['Anime'], cartoon: uiCopy['Cartoon'], live_action: uiCopy['Live Action'] };
 
   function renderSourceCards(sources, selectAction) {
     const filters = sources.filters || [];
@@ -2895,7 +2907,7 @@
     if (filters.length) {
       const chips = el('div', 'chips player-source-filters');
       chips.setAttribute('role', 'group');
-      chips.setAttribute('aria-label', 'Source providers');
+      chips.setAttribute('aria-label', uiCopy['Source providers']);
       filters.forEach((filter) => {
         const chip = el('button', 'chip', filter.label);
         chip.setAttribute('aria-pressed', filter === selected);
@@ -2911,13 +2923,13 @@
     }
     const items = playerSourceFilter ? sources.items.filter((item) => item.filterId === playerSourceFilter) : sources.items;
     const loading = playerSourceFilter ? selected?.loading : sources.loading;
-    if (!items.length) return loading ? add(loader('Loading sources…')) : empty('No streams found');
+    if (!items.length) return loading ? add(loader(uiCopy['Loading sources…'])) : empty(uiCopy['No streams found']);
     items.forEach((item) => {
       const card = el('button', 'card card-tap stream');
       card.setAttribute('aria-checked', item.current);
       card.disabled = !item.enabled;
       const top = el('span', 'top', item.label);
-      if (item.current) top.append(el('span', 'badge badge-solid', 'Playing'));
+      if (item.current) top.append(el('span', 'badge badge-solid', uiCopy['Playing']));
       card.append(top);
       if (item.subtitle) card.append(el('span', 'sub', item.subtitle));
       if (item.badges.length || item.size) {
@@ -2940,21 +2952,21 @@
     },
 
     sources() {
-      header('Sources', state.title);
-      action('Reload', () => player('reloadSources'));
+      header(uiCopy['Sources'], state.title);
+      action(uiCopy['Reload'], () => player('reloadSources'));
       renderSourceCards(state.sources, 'selectSource');
     },
 
     episodes() {
       const { seasons, items, streams, blurUnwatched } = state.episodes;
       if (streams) {
-        header('Episode sources', streams.title);
-        action('Reload', () => player('reloadEpisodeStreams'));
+        header(uiCopy['Episode sources'], streams.title);
+        action(uiCopy['Reload'], () => player('reloadEpisodeStreams'));
         renderSourceCards(streams, 'selectEpisodeStream');
         return;
       }
 
-      header('Episodes', state.title);
+      header(uiCopy['Episodes'], state.title);
       if (!seasons.some((season) => season.number === playerSeason)) {
         playerSeason = (seasons.find((season) => season.current) || seasons[0])?.number ?? null;
       }
@@ -2974,7 +2986,7 @@
         add(chips);
       }
       const episodes = items.filter((episode) => episode.season === playerSeason);
-      if (!episodes.length) return empty('No episodes available');
+      if (!episodes.length) return empty(uiCopy['No episodes available']);
       episodes.forEach((episode) => {
         const blur = blurUnwatched && !episode.watched && !episode.current;
         add(episodeCard(episode, () => player('selectEpisode', episode.index), blur));
@@ -2983,14 +2995,14 @@
 
     subtitles() {
       const subs = state.subtitles;
-      header('Subtitles');
+      header(uiCopy['Subtitles']);
 
       const secondary = Boolean(subs.slots?.secondarySelected);
       const sendSubtitle = (type, value) => player(secondary ? `secondary:${type}` : type, value);
       if (subs.slots) {
         const slots = el('div', 'seg seg-fill');
         slots.setAttribute('role', 'group');
-        slots.setAttribute('aria-label', 'Subtitle slot');
+        slots.setAttribute('aria-label', uiCopy['Subtitle slot']);
         [subs.slots.primaryLabel, subs.slots.secondaryLabel].forEach((label, index) => {
           const btn = el('button', '', label);
           btn.setAttribute('aria-pressed', Number(secondary) === index);
@@ -3002,7 +3014,7 @@
 
       // The panel's tabs; switching here switches the PC's tab too.
       const tabs = el('div', 'seg seg-fill');
-      [['subtitles', 'Subtitles', 'subtitleTabSubtitles'], ['customization', 'Customization', 'subtitleTabCustomization']]
+      [['subtitles', uiCopy['Subtitles'], 'subtitleTabSubtitles'], ['customization', uiCopy['Customization'], 'subtitleTabCustomization']]
         .forEach(([tab, label, target]) => {
           const btn = el('button', '', label);
           btn.setAttribute('aria-pressed', subtitleTab === tab);
@@ -3020,10 +3032,10 @@
       }
 
       const languages = subs.languages.some((l) => l.key === '__off__')
-        ? subs.languages : [{ key: '__off__', label: 'None', count: 0 }, ...subs.languages];
+        ? subs.languages : [{ key: '__off__', label: uiCopy['None'], count: 0 }, ...subs.languages];
       const chips = el('div', 'chips subtitle-languages');
       languages.forEach((language) => {
-        const label = language.key === '__off__' ? (language.label || 'None') : (language.label || 'Imported');
+        const label = language.key === '__off__' ? (language.label || uiCopy['None']) : (language.label || uiCopy['Imported']);
         const chip = el('button', 'chip', label);
         chip.setAttribute('aria-pressed', language.key === subtitleLanguage);
         if (language.count > 0) chip.append(el('span', 'count', String(language.count)));
@@ -3037,7 +3049,7 @@
       add(chips);
 
       const options = subs.options.filter((o) => o.language === subtitleLanguage);
-      if (subtitleLanguage === '__off__') return add(el('div', 'card t-sub text-sub', 'Subtitles are off.'));
+      if (subtitleLanguage === '__off__') return add(el('div', 'card t-sub text-sub', uiCopy['Subtitles are off.']));
       add(group(...options.map((option) => choice({
         tag: option.source, label: option.title || option.source, detail: option.metadata,
         checked: option.id === subs.selected || option.selected,
@@ -3047,17 +3059,17 @@
 
     audio() {
       const audio = state.audio;
-      header('Audio Tracks');
-      if (!audio.tracks.length) empty('No audio tracks available');
+      header(uiCopy['Audio Tracks']);
+      if (!audio.tracks.length) empty(uiCopy['No audio tracks available']);
       else add(group(...audio.tracks.map((track) => choice({
-        label: track.label || languageName(track.language) || `Track ${track.index + 1}`,
+        label: track.label || languageName(track.language) || `${uiCopy["Track"]} ${track.index + 1}`,
         detail: track.language && track.language !== 'und' ? languageName(track.language) : '',
         checked: track.selected,
         onClick: () => { player('selectAudioTrack', track.id >= 0 ? track.id : track.index); closeSheet(); },
       }))));
-      add(section('Night Mode'), group(...['Off', 'Light', 'Medium', 'Strong'].map((label, level) => choice({
+      add(section(uiCopy['Night Mode']), group(...[uiCopy['Off'], uiCopy['Light'], uiCopy['Medium'], uiCopy['Strong']].map((label, level) => choice({
         label: (audio.nightModeLabels && audio.nightModeLabels[level]) || label,
-        detail: ['', 'Up to +6 dB', 'Up to +10 dB', 'Up to +15 dB'][level],
+        detail: ['', uiCopy['Up to +6 dB'], uiCopy['Up to +10 dB'], uiCopy['Up to +15 dB']][level],
         checked: audio.nightMode === ['off', 'light', 'medium', 'strong'][level],
         onClick: () => player('setAudioNightMode', level),
       }))));
@@ -3065,14 +3077,14 @@
 
     enhance() {
       const e = state.enhancements;
-      header('Enhancements');
+      header(uiCopy['Enhancements']);
 
       const index = Math.max(0, upscalerOptions.findIndex((o) => o.key === e.upscaler));
       const upscalerOff = upscalerOptions[index].key === 'off';
       const step = (delta) => player('setAnimeUpscalerOption',
         upscalerOptions[(index + delta + upscalerOptions.length) % upscalerOptions.length].value);
-      add(section('Anime Upscaler'), group(
-        stepper('Mode', upscalerOptions[index].label, () => step(-1), () => step(1)),
+      add(section(uiCopy['Anime Upscaler']), group(
+        stepper(uiCopy['Mode'], upscalerOptions[index].label, () => step(-1), () => step(1)),
         ...e.modes.map((mode) => choice({
           label: mode.label, detail: mode.description, checked: !upscalerOff && mode.index === e.mode,
           disabled: upscalerOff, onClick: () => player('setAnimeUpscalerMode', mode.index),
@@ -3081,22 +3093,22 @@
 
       const svpOff = e.svp === 'off' || !e.svpAvailable;
       if (!svpOff) lastSvpMode = e.svp === 'global' || e.svp === 'cinema' ? 'global' : 'auto';
-      add(section('Motion Smoothing (SVP)'));
-      if (!e.svpAvailable) add(el('div', 'note', 'Motion smoothing runtime is unavailable. Check its status in Settings.'));
+      add(section(uiCopy['Motion Smoothing (SVP)']));
+      if (!e.svpAvailable) add(el('div', 'note', uiCopy['Motion smoothing runtime is unavailable. Check its status in Settings.']));
       add(group(
-        toggle('Motion smoothing', '', !svpOff, (on) => player('setSvpMode', on ? (lastSvpMode === 'global' ? 2 : 1) : 0), !e.svpAvailable),
+        toggle(uiCopy['Motion smoothing'], '', !svpOff, (on) => player('setSvpMode', on ? (lastSvpMode === 'global' ? 2 : 1) : 0), !e.svpAvailable),
         ...svpOptions.map((option) => choice({
           label: option.label, detail: option.description, checked: !svpOff && option.mode === lastSvpMode,
           disabled: svpOff, onClick: () => { lastSvpMode = option.mode; player('setSvpMode', option.value); },
         })),
       ));
       const detected = el('div', 'row');
-      detected.append(el('span', 'copy', 'Detected Content'), el('span', 'badge badge-tint', contentLabels[e.content] || 'Unknown'));
+      detected.append(el('span', 'copy', uiCopy['Detected Content']), el('span', 'badge badge-tint', contentLabels[e.content] || uiCopy['Unknown']));
       add(group(detected));
     },
 
     speed() {
-      header('Playback Speed');
+      header(uiCopy['Playback Speed']);
       const current = parseFloat(state.speed);
       add(group(...speeds.map((speed) => choice({
         label: speed === 1 ? '1x (Normal)' : `${speed}x`, checked: Math.abs(speed - current) < 0.01,
@@ -3106,32 +3118,32 @@
 
     // Like the PC's panel: the filter, its opacity and colour (Black, Deep Navy, B&W or any colour), and frosted matte.
     eyeFilter() {
-      header('Eye Filter');
+      header(uiCopy['Eye Filter']);
       const color = String(state.eyeFilterColor || '#000000').toUpperCase();
       const bw = color === 'BW' || color === '#BW';
       const opacity = Math.round(Math.max(0.1, Math.min(0.8, Number(state.eyeFilterOpacity ?? 0.35))) * 100);
       const setOpacity = (percent) => player('setEyeFilterOpacity', Math.max(10, Math.min(80, percent)) / 100);
       const presets = [0x000000, 0x0F172A];
       add(group(
-        toggle('Eye filter', 'Warm tint or screen dimmer to reduce eye strain', state.eyeFilter,
+        toggle(uiCopy['Eye filter'], uiCopy['Warm tint or screen dimmer to reduce eye strain'], state.eyeFilter,
           (on) => player('setEyeFilterEnabled', on ? 1 : 0)),
       ));
       add(group(
-        stepper('Opacity', `${opacity}%`, () => setOpacity(opacity - 5), () => setOpacity(opacity + 5)),
+        stepper(uiCopy['Opacity'], `${opacity}%`, () => setOpacity(opacity - 5), () => setOpacity(opacity + 5)),
         // With B&W on, no colour swatch is the chosen one.
-        swatches('Color', ['#FF000000', '#FF0F172A'], bw ? '#FF000001' : '#FF' + color.slice(1),
+        swatches(uiCopy['Color'], ['#FF000000', '#FF0F172A'], bw ? '#FF000001' : '#FF' + color.slice(1),
           (index) => player('setEyeFilterColor', presets[index]), (rgb) => player('setEyeFilterColor', rgb)),
-        toggle('B&W', 'Black and white monochrome filter', bw, (on) => player('setEyeFilterBw', on ? 1 : 0)),
+        toggle('B&W', uiCopy['Black and white monochrome filter'], bw, (on) => player('setEyeFilterBw', on ? 1 : 0)),
       ));
       add(group(
-        toggle('Frosted matte filter', 'Static frosted veil for hemophobia protection', state.frostedFilter,
+        toggle(uiCopy['Frosted matte filter'], uiCopy['Static frosted veil for hemophobia protection'], state.frostedFilter,
           (on) => player('setGrainFilterEnabled', on ? 1 : 0)),
       ));
     },
 
     quality() {
       const q = state.quality || { options: [] };
-      header(q.title || 'Quality');
+      header(q.title || uiCopy['Quality']);
       add(group(...q.options.map((option) => choice({
         label: option.label, checked: option.variantIndex === q.selected, disabled: q.switching,
         onClick: () => { if (option.variantIndex !== q.selected) player('selectHlsQuality', option.variantIndex); closeSheet(); },
@@ -3139,9 +3151,9 @@
     },
 
     chapters() {
-      header('Chapters');
+      header(uiCopy['Chapters']);
       add(group(...state.chapters.map((chapter, i) => choice({
-        label: chapter.title || `Chapter ${i + 1}`, detail: clock(chapter.startMs),
+        label: chapter.title || `${uiCopy["Chapter"]} ${i + 1}`, detail: clock(chapter.startMs),
         onClick: () => { player('selectChapter', i); closeSheet(); },
       }))));
     },
@@ -3167,7 +3179,7 @@
       swatch.addEventListener('click', () => onSwatch(index));
       box.append(swatch);
     });
-    const custom = el('label', 'btn btn-sm btn-gray custom', 'Custom');
+    const custom = el('label', 'btn btn-sm btn-gray custom', uiCopy['Custom']);
     const input = el('input');
     input.type = 'color';
     input.value = rgbHex(selected);
@@ -3185,52 +3197,52 @@
     const boxed = style.effect === 'background_box';
     const text = alphaPercent(style.textColor);
     const outline = alphaPercent(style.effectColor);
-    const delay = stepper('Subtitle Delay', formatDelay(style.delayMs),
+    const delay = stepper(uiCopy['Subtitle Delay'], formatDelay(style.delayMs),
       () => sendSubtitle('subtitleDelayDelta', -100), () => sendSubtitle('subtitleDelayDelta', 100));
     delay.classList.add('row-delay');
-    const reset = el('button', 'btn btn-sm btn-gray', 'Reset');
+    const reset = el('button', 'btn btn-sm btn-gray', uiCopy['Reset']);
     reset.addEventListener('click', () => sendSubtitle('subtitleDelayReset'));
     delay.querySelector('.value').after(reset);
     add(group(
       delay,
-      stepper('Font Size', `${style.fontSize}sp`, () => sendSubtitle('subtitleFontSizeDelta', -1), () => sendSubtitle('subtitleFontSizeDelta', 1)),
-      stepper('Bottom Offset', String(style.bottomOffset), () => sendSubtitle('subtitleBottomOffsetDelta', -5), () => sendSubtitle('subtitleBottomOffsetDelta', 5)),
+      stepper(uiCopy['Font Size'], `${style.fontSize}sp`, () => sendSubtitle('subtitleFontSizeDelta', -1), () => sendSubtitle('subtitleFontSizeDelta', 1)),
+      stepper(uiCopy['Bottom Offset'], String(style.bottomOffset), () => sendSubtitle('subtitleBottomOffsetDelta', -5), () => sendSubtitle('subtitleBottomOffsetDelta', 5)),
     ));
 
     add(group(
-      toggle('Use custom styling', '', style.custom, () => player('subtitleCustomStyleToggle')),
-      stepper('Font', style.font, () => sendSubtitle('subtitleFontDelta', -1), () => sendSubtitle('subtitleFontDelta', 1), off),
-      toggle('Bold', '', style.bold, () => sendSubtitle('subtitleBoldToggle'), off),
-      swatches('Color', style.textSwatches, style.textColor,
+      toggle(uiCopy['Use custom styling'], '', style.custom, () => player('subtitleCustomStyleToggle')),
+      stepper(uiCopy['Font'], style.font, () => sendSubtitle('subtitleFontDelta', -1), () => sendSubtitle('subtitleFontDelta', 1), off),
+      toggle(uiCopy['Bold'], '', style.bold, () => sendSubtitle('subtitleBoldToggle'), off),
+      swatches(uiCopy['Color'], style.textSwatches, style.textColor,
         (index) => sendSubtitle('subtitleTextColor', index), (rgb) => sendSubtitle('subtitleTextColorRgb', rgb), off),
-      stepper('Text Opacity', `${text}%`, () => sendSubtitle('subtitleTextOpacity', Math.max(0, text - 10)),
+      stepper(uiCopy['Text Opacity'], `${text}%`, () => sendSubtitle('subtitleTextOpacity', Math.max(0, text - 10)),
         () => sendSubtitle('subtitleTextOpacity', Math.min(100, text + 10)), off),
-      stepper('Outline Style', style.effectLabel, () => sendSubtitle('subtitleOutlineEffectDelta', -1), () => sendSubtitle('subtitleOutlineEffectDelta', 1), off),
-      swatches(boxed ? 'Box Color' : 'Outline Color', style.outlineSwatches, style.effectColor,
+      stepper(uiCopy['Outline Style'], style.effectLabel, () => sendSubtitle('subtitleOutlineEffectDelta', -1), () => sendSubtitle('subtitleOutlineEffectDelta', 1), off),
+      swatches(boxed ? uiCopy['Box Color'] : uiCopy['Outline Color'], style.outlineSwatches, style.effectColor,
         (index) => sendSubtitle('subtitleOutlineColor', index), (rgb) => sendSubtitle('subtitleOutlineColorRgb', rgb), off || noEffect),
-      stepper(boxed ? 'Box Opacity' : 'Outline Opacity', `${outline}%`, () => sendSubtitle('subtitleOutlineOpacity', Math.max(0, outline - 10)),
+      stepper(boxed ? uiCopy['Box Opacity'] : uiCopy['Outline Opacity'], `${outline}%`, () => sendSubtitle('subtitleOutlineOpacity', Math.max(0, outline - 10)),
         () => sendSubtitle('subtitleOutlineOpacity', Math.min(100, outline + 10)), off || noEffect),
-      stepper('Outline Thickness', String(style.outlineWidth), () => sendSubtitle('subtitleOutlineThicknessDelta', -1),
+      stepper(uiCopy['Outline Thickness'], String(style.outlineWidth), () => sendSubtitle('subtitleOutlineThicknessDelta', -1),
         () => sendSubtitle('subtitleOutlineThicknessDelta', 1), off || boxed || noEffect),
     ));
 
     // Auto Sync: tap the line being spoken now, and the subtitle shifts to match.
     const sync = style.autoSync;
     const buttons = el('div', 'row');
-    buttons.append(el('span', 'copy', 'Auto Sync'));
-    [['Reload', 'subtitleAutoSyncReload'], ['Capture', 'subtitleAutoSyncCapture']].forEach(([label, type]) => {
+    buttons.append(el('span', 'copy', uiCopy['Auto Sync']));
+    [[uiCopy['Reload'], 'subtitleAutoSyncReload'], [uiCopy['Capture'], 'subtitleAutoSyncCapture']].forEach(([label, type]) => {
       const btn = el('button', 'btn btn-sm btn-gray', label);
       btn.disabled = !sync.enabled;
       btn.addEventListener('click', () => sendSubtitle(type));
       buttons.append(btn);
     });
-    const status = !sync.enabled ? 'Select an addon subtitle first' : sync.loading ? 'Loading subtitle lines...' : sync.error;
+    const status = !sync.enabled ? uiCopy['Select an addon subtitle first'] : sync.loading ? uiCopy['Loading subtitle lines...'] : sync.error;
     const rows = [buttons];
     if (status) { const note = el('div', 'row note', status); rows.push(note); }
     sync.cues.forEach((cue) => rows.push(choice({ label: cue.text, detail: cue.time, onClick: () => sendSubtitle('subtitleAutoSyncCue', cue.index) })));
     add(group(...rows));
 
-    const resetAll = el('button', 'btn btn-block btn-gray', 'Reset Defaults');
+    const resetAll = el('button', 'btn btn-block btn-gray', uiCopy['Reset Defaults']);
     resetAll.addEventListener('click', () => sendSubtitle('subtitleStyleReset'));
     add(resetAll);
   }

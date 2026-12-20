@@ -1,0 +1,16 @@
+<resources>
+    <string name="ui_player_opacity">Opacity</string>
+    <string name="ui_player_sample">Sample Subtitle Text 123</string>
+    <string name="ui_player_invalid_time">Check the start and end times.</string>
+    <string name="ui_player_submit_error">Unable to submit timestamps.</string>
+    <string name="ui_player_closing">Previous player is still shutting down. Please try again.</string>
+    <string name="ui_player_starting">Previous player is still starting. Please try again.</string>
+    <string name="ui_player_controls">Player controls could not be loaded. Please reopen the player.</string>
+    <string name="ui_player_svp_unavailable">Motion smoothing is unavailable. Check its status in Settings.</string>
+    <string name="ui_player_svp_required">Motion Smoothing requires VapourSynth or SVP 4 to be installed.</string>
+    <string name="ui_player_svp_failed">Motion Smoothing error occurred. Disabled SVP.</string>
+    <string name="ui_player_shutdown">Native player is still shutting down. Please retry or quit Nuvio.</string>
+    <string name="ui_player_shutdown_failure">Native player shutdown failed. Quit Nuvio before removing the player.</string>
+    <string name="ui_player_shutdown_timeout">Native player shutdown timed out. Please retry or quit Nuvio.</string>
+    <string name="ui_player_not_available">Desktop in-app playback is not available yet.</string>
+</resources>

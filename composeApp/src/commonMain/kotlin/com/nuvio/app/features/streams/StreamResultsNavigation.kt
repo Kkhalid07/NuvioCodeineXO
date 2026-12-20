@@ -64,6 +64,9 @@ internal fun Modifier.streamResultsNavigation(
     onFilterSelected: (String?) -> Unit,
 ): Modifier = composed {
     val session = LocalRemoteNavigation.current
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    val previousKey = if (rtl) Key.DirectionRight else Key.DirectionLeft
+    val nextKey = if (rtl) Key.DirectionLeft else Key.DirectionRight
     this.onFocusChanged { if (!it.hasFocus) navigation.pending = null }
         .pointerInput(navigation) {
             awaitPointerEventScope {
@@ -78,13 +81,13 @@ internal fun Modifier.streamResultsNavigation(
         .onPreviewKeyEvent { event ->
             val focused = navigation.focused
             val resultFocused = focused != null && !focused.isTab
-            val horizontal = event.key == Key.DirectionLeft || event.key == Key.DirectionRight
+            val horizontal = event.key == previousKey || event.key == nextKey
             val toTab = resultFocused && focused?.id == navigation.firstResult && event.key == Key.DirectionUp
             val toResults = focused == StreamResultsFocusKey(true, selectedFilter) && event.key == Key.DirectionDown
             // Tab-row edges: stop here instead of letting focus search jump to another row.
             val tabRowEdge = focused != null && focused.isTab && (
-                event.key == Key.DirectionRight && focused.id == tabs.lastOrNull() && focused.id != REFRESH_TAB_ID ||
-                    event.key == Key.DirectionLeft && focused.id == REFRESH_TAB_ID
+                event.key == nextKey && focused.id == tabs.lastOrNull() && focused.id != REFRESH_TAB_ID ||
+                    event.key == previousKey && focused.id == REFRESH_TAB_ID
                 )
             if (session != null && tabRowEdge) {
                 session.keyboard = true
@@ -104,12 +107,12 @@ internal fun Modifier.streamResultsNavigation(
                         toResults -> navigation.enterResults(selectedFilter)
                         else -> {
                             val index = tabs.indexOf(selectedFilter)
-                            val next = index + if (event.key == Key.DirectionLeft) -1 else 1
+                            val next = index + if (event.key == previousKey) -1 else 1
                             if (index >= 0 && next in tabs.indices) {
                                 val filter = tabs[next]
                                 navigation.enterResults(filter)
                                 onFilterSelected(filter)
-                            } else if (event.key == Key.DirectionLeft && next < 0) {
+                            } else if (event.key == previousKey && next < 0) {
                                 return@onPreviewKeyEvent false
                             }
                         }

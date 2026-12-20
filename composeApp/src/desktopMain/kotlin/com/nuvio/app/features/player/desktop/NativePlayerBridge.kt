@@ -408,7 +408,7 @@ internal object NativePlayerBridge {
 
     private fun exportControlsPageAssets(): ControlsPageAssets {
         val files = linkedMapOf(
-            "controls.html" to readResourceBytes("/player-ui/controls.html"),
+            "controls.html" to com.nuvio.app.core.DesktopUiCopy.render(readTextResource("/player-ui/controls.html")).toByteArray(Charsets.UTF_8),
             "controls.css" to readTextResource("/player-ui/controls.css")
                 .replace("/* __NUVIO_PLAYER_FONT_FACES__ */", nativePlayerFontFaces())
                 .toByteArray(Charsets.UTF_8),

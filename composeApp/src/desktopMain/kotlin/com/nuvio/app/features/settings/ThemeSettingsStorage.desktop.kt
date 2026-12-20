@@ -35,7 +35,7 @@ internal actual object ThemeSettingsStorage : AuraSettingsStore {
     private const val auraBackgroundEnabledKey = "aura_background_enabled"
     private const val appScaleKey = "app_scale"
     // Aura, surface style, and the legacy player preference remain local to each profile.
-    private val deviceLocale = Locale.getDefault()
+    internal val deviceLocale = Locale.getDefault()
     private val store = DesktopStorage.store("nuvio_theme_settings")
 
     actual fun loadSelectedTheme(profileId: Int): String? =
@@ -84,14 +84,19 @@ internal actual object ThemeSettingsStorage : AuraSettingsStore {
 
     actual fun loadSelectedAppLanguage(): String? =
         store.getString(selectedAppLanguageKey)
-            ?: Locale.getDefault().toLanguageTag().takeIf { it.isNotBlank() }
+            ?: if (com.nuvio.app.core.build.AppVersionConfig.ISOLATED_WINDOWS) AppLanguage.ARABIC.code
+            else Locale.getDefault().toLanguageTag().takeIf { it.isNotBlank() }
 
     actual fun saveSelectedAppLanguage(languageCode: String) {
         store.putString(selectedAppLanguageKey, languageCode)
     }
 
     actual fun applySelectedAppLanguage(languageCode: String) {
-        Locale.setDefault(resolveDesktopAppLocale(languageCode, deviceLocale))
+        val locale = resolveDesktopAppLocale(languageCode, deviceLocale)
+        Locale.setDefault(locale)
+        if (com.nuvio.app.core.build.AppVersionConfig.ISOLATED_WINDOWS && locale.language == "ar") {
+            Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag("ar-u-nu-latn"))
+        }
     }
 
     actual fun loadNavBarStyle(): String? =

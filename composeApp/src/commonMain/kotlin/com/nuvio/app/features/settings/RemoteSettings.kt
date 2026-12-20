@@ -1,5 +1,7 @@
 package com.nuvio.app.features.settings
 
+import nuvio.composeapp.generated.resources.*
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -64,14 +66,14 @@ internal fun RemoteSettings(isTablet: Boolean) {
     var showPortDialog by remember { mutableStateOf(false) }
     var showQrDialog by remember(url) { mutableStateOf(false) }
 
-    SettingsSection(title = "REMOTE", isTablet = isTablet) {
+    SettingsSection(title = stringResource(Res.string.settings_local_remote), isTablet = isTablet) {
         SettingsGroup(isTablet = isTablet) {
             SettingsSwitchRow(
-                title = "Phone Remote",
+                title = stringResource(Res.string.settings_local_phone),
                 description = connection.error ?: if (enabled && url == null) {
                     stringResource(Res.string.compose_settings_remote_no_address)
                 } else {
-                    "Control Nuvio from a phone on the same Wi-Fi"
+                    stringResource(Res.string.settings_local_phone_desc)
                 },
                 checked = enabled,
                 isTablet = isTablet,
@@ -79,7 +81,7 @@ internal fun RemoteSettings(isTablet: Boolean) {
             )
             SettingsGroupDivider(isTablet = isTablet)
             SettingsNavigationRow(
-                title = "Port",
+                title = stringResource(Res.string.settings_local_port),
                 description = port.toString(),
                 isTablet = isTablet,
                 onClick = { showPortDialog = true },
@@ -208,8 +210,9 @@ private fun RemotePortDialog(initialPort: Int, onSave: (Int) -> Unit, onDismiss:
     var isEditing by remember { mutableStateOf(false) }
     val parsed = value.toIntOrNull()?.takeIf { it in RemoteServer.PORTS }
 
-    DialogSurface(onDismissRequest = onDismiss, title = "Remote Port") {
+    DialogSurface(onDismissRequest = onDismiss, title = stringResource(Res.string.settings_local_remote_port)) {
         OutlinedTextField(
+            textStyle = technicalTextStyle(),
             value = value,
             onValueChange = { text -> value = text.filter(Char::isDigit).take(5) },
             readOnly = isRemoteKeyboardNavigationActive && !isEditing,
@@ -217,7 +220,7 @@ private fun RemotePortDialog(initialPort: Int, onSave: (Int) -> Unit, onDismiss:
                 .remoteNavigationTarget(textField = true, onEditingChange = { isEditing = it }),
             singleLine = true,
             isError = parsed == null,
-            label = { Text("Port (${RemoteServer.PORTS.first}-${RemoteServer.PORTS.last})") },
+            label = { Text("${stringResource(Res.string.settings_local_port)} (‎${RemoteServer.PORTS.first}-${RemoteServer.PORTS.last}‎)") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = tokens.colors.borderFocus.copy(alpha = tokens.opacity.strong),
@@ -227,9 +230,9 @@ private fun RemotePortDialog(initialPort: Int, onSave: (Int) -> Unit, onDismiss:
             ),
         )
         DialogButtons {
-            DialogButton(text = "Cancel", onClick = onDismiss)
+            DialogButton(text = stringResource(Res.string.settings_local_cancel), onClick = onDismiss)
             DialogButton(
-                text = "Save",
+                text = stringResource(Res.string.settings_local_save),
                 style = DialogButtonStyle.Primary,
                 enabled = parsed != null,
                 onClick = { parsed?.let(onSave) },

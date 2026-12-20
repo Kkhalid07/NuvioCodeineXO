@@ -288,7 +288,7 @@ internal object DesktopRemoteServer : RemoteServerPlatform {
      * in from its controls page, so the phone shows the same icons.
      */
     private fun page(): String {
-        val html = resource("index.html")
+        val html = com.nuvio.app.core.DesktopUiCopy.render(resource("index.html"))
         val controls = javaClass.getResource("/player-ui/controls.html")?.readText().orEmpty()
         val start = controls.indexOf("<svg width=\"0\"")
         val end = controls.indexOf("</svg>", start)

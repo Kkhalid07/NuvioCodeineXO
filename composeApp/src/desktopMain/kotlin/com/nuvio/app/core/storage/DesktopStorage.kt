@@ -37,7 +37,7 @@ internal object DesktopStorage {
     val cacheDir: Path by lazy {
         runCatching { resolveCacheDir().also { Files.createDirectories(it) } }
             .getOrElse {
-                Paths.get(System.getProperty("java.io.tmpdir")).resolve("nuvio-cache")
+                Paths.get(System.getProperty("java.io.tmpdir")).resolve(if (com.nuvio.app.core.build.AppVersionConfig.ISOLATED_WINDOWS) "NuvioCodeineXO-Arabic" else "nuvio-cache")
                     .also { Files.createDirectories(it) }
             }
     }
@@ -66,7 +66,7 @@ internal object DesktopStorage {
         }
     }
 
-    private const val APP_DIR_NAME = "NuvioCodeineXO"
+    internal val APP_DIR_NAME = if (com.nuvio.app.core.build.AppVersionConfig.ISOLATED_WINDOWS) "NuvioCodeineXO-Arabic" else "NuvioCodeineXO"
 
     private fun resolveAppDataDir(): Path {
         val osName = System.getProperty("os.name").orEmpty().lowercase(Locale.ROOT)

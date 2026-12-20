@@ -1,5 +1,8 @@
 package com.nuvio.app.features.player
 
+import nuvio.composeapp.generated.resources.ui_player_invalid_time
+import nuvio.composeapp.generated.resources.ui_player_submit_error
+import nuvio.composeapp.generated.resources.player_torrent_buffered_status
 import nuvio.composeapp.generated.resources.compose_player_primary_subtitle
 import nuvio.composeapp.generated.resources.compose_player_secondary_subtitle
 import androidx.compose.animation.AnimatedVisibility
@@ -346,7 +349,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
         else -> {
             val bufferedSeconds = ((playbackSnapshot.bufferedPositionMs - playbackSnapshot.positionMs) / 1000L)
                 .coerceAtLeast(0L)
-            "${bufferedSeconds}s buffered · ${p2pPeerInfo.orEmpty()} · ${p2pDownloadSpeed.orEmpty()}"
+            stringResource(Res.string.player_torrent_buffered_status, "${bufferedSeconds}s", p2pPeerInfo.orEmpty(), p2pDownloadSpeed.orEmpty())
         }
     }
     val p2pRebufferProgress = when {
@@ -2184,7 +2187,7 @@ private fun PlayerScreenRuntime.submitIntroFromPlayerControls() {
     val start = submitIntroStartTimeSec
     val end = submitIntroEndTimeSec
     if (imdbId.isNullOrBlank() || season == null || episode == null || start == null || end == null || end <= start) {
-        submitIntroStatusMessage = "Check the start and end times."
+        submitIntroStatusMessage = com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_invalid_time)
         return
     }
     isSubmitIntroSubmitting = true
@@ -2209,7 +2212,7 @@ private fun PlayerScreenRuntime.submitIntroFromPlayerControls() {
             playerControlsCloseModalsToken += 1
             playerControlsSubmitIntroSuccessToken += 1
         } else {
-            submitIntroStatusMessage = "Unable to submit timestamps."
+            submitIntroStatusMessage = com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_submit_error)
         }
     }
 }

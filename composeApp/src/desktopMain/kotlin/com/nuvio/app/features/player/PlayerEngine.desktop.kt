@@ -1,5 +1,6 @@
 package com.nuvio.app.features.player
 
+import nuvio.composeapp.generated.resources.ui_player_not_available
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -579,7 +580,7 @@ private fun DesktopStubPlayerSurface(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = "Desktop in-app playback is not available yet.",
+            text = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.ui_player_not_available),
             color = Color.White,
             style = MaterialTheme.typography.bodyMedium,
         )

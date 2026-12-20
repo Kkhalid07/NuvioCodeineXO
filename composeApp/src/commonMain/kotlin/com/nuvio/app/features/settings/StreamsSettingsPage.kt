@@ -417,6 +417,7 @@ private fun BadgeUrlManagerDialog(
             color = tokens.colors.textSecondary,
         )
         OutlinedTextField(
+            textStyle = technicalTextStyle(),
             value = draftUrl,
             onValueChange = {
                 draftUrl = it

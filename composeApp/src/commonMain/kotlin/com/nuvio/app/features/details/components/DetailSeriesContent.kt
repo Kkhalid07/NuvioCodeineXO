@@ -230,11 +230,12 @@ private fun rememberSeriesRowNavigation(
     var focusedIndex by remember(items) { mutableStateOf(0) }
     var moving by remember(items) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     return SeriesRowNavigation(
         modifier = Modifier.onPreviewKeyEvent { event ->
             val step = when (event.key) {
-                Key.DirectionLeft -> -1
-                Key.DirectionRight -> 1
+                Key.DirectionLeft -> if (rtl) 1 else -1
+                Key.DirectionRight -> if (rtl) -1 else 1
                 else -> return@onPreviewKeyEvent false
             }
             if (event.type == KeyEventType.KeyDown && !moving) {
@@ -483,7 +484,7 @@ fun DetailSeriesContent(
                             Unit
                         },
                         onClick = { episodeListOpen = true },
-                        onLeft = {
+                        onTowardSeasons = {
                             seasonNavigationEntry?.requestFocus(restoreRememberedRow = false)
                             Unit
                         },
@@ -1649,10 +1650,11 @@ private fun ViewListButton(
     onDown: (suspend () -> Unit)?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onLeft: (suspend () -> Unit)? = null,
+    onTowardSeasons: (suspend () -> Unit)? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val keyScope = rememberCoroutineScope()
+    val towardSeasons = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
     val pillShape = RoundedCornerShape(NuvioTokens.Radius.full)
 
     Box(
@@ -1667,8 +1669,8 @@ private fun ViewListButton(
             .remoteNavigationDown(onDown)
             .onPreviewKeyEvent { event ->
                 // Sideways stays put, except Left back to the season pills when this sits in their row.
-                if (event.key == Key.DirectionLeft && onLeft != null && event.type == KeyEventType.KeyDown) {
-                    keyScope.launch { onLeft() }
+                if (event.key == towardSeasons && onTowardSeasons != null && event.type == KeyEventType.KeyDown) {
+                    keyScope.launch { onTowardSeasons() }
                 }
                 event.key == Key.DirectionLeft || event.key == Key.DirectionRight
             }

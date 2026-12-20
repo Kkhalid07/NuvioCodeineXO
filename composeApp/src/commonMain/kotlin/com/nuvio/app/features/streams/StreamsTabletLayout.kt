@@ -61,7 +61,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.app.core.ui.NuvioAsyncImage as AsyncImage
@@ -160,7 +162,9 @@ internal fun TabletStreamsLayout(
         val aspectRatio = maxWidth.value / maxHeight.value
         val isWideLayout = aspectRatio >= 2f
         val baseArtworkWidth = (maxHeight.value * StandardDesktopViewportAspectRatio).dp.coerceAtMost(maxWidth)
-        val resultsWidth = (if (isWideLayout) baseArtworkWidth * 0.36f else maxWidth * 0.36f).coerceAtMost(maxWidth)
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        val standardWidth = (if (isWideLayout) baseArtworkWidth * 0.36f else maxWidth * 0.36f).coerceAtMost(maxWidth)
+        val resultsWidth = if (rtl) standardWidth.coerceAtLeast(440.dp.coerceAtMost(maxWidth * 0.56f)) else standardWidth
 
         DesktopStreamsBackdrop(
             backdrop = background ?: poster,
@@ -170,19 +174,19 @@ internal fun TabletStreamsLayout(
 
         val sidebarContentInset = LocalDesktopSidebarContentInset.current
         val infoPanelAreaWidth = (maxWidth - resultsWidth).coerceAtLeast(0.dp)
-        val infoPanelCenterOffset = (sidebarContentInset / 2)
+        val edgePadding = desktopPageHorizontalPaddingForWidth(maxWidth.value)
 
         Box(
             modifier = Modifier
-                .align(Alignment.CenterStart)
+                .align(if (rtl) Alignment.CenterEnd else Alignment.CenterStart)
                 .width(infoPanelAreaWidth)
                 .fillMaxHeight()
                 .padding(
-                    start = sidebarContentInset + desktopPageHorizontalPaddingForWidth(maxWidth.value),
+                    start = if (rtl) 32.dp else sidebarContentInset + edgePadding,
                     end = 32.dp,
                 )
                 .padding(vertical = 24.dp),
-            contentAlignment = Alignment.CenterStart,
+            contentAlignment = if (rtl) Alignment.Center else Alignment.CenterStart,
         ) {
             if (isEpisode && seasonNumber != null && episodeNumber != null) {
                 // The episode pill blurs the same backdrop as the results panel.
@@ -207,12 +211,14 @@ internal fun TabletStreamsLayout(
 
         Box(
             modifier = Modifier
-                .align(Alignment.CenterEnd)
+                .align(if (rtl) Alignment.CenterStart else Alignment.CenterEnd)
                 .width(resultsWidth)
                 .fillMaxHeight()
                 .padding(
-                    top = 36.dp,
-                    end = 12.dp,
+                    // Leave room for the existing 48dp navigation button on the right.
+                    top = if (rtl) 72.dp else 36.dp,
+                    start = if (rtl) sidebarContentInset + 12.dp else 0.dp,
+                    end = if (rtl) 0.dp else 12.dp,
                     bottom = 36.dp,
                 ),
         ) {
@@ -284,6 +290,7 @@ internal fun DesktopStreamsBackdrop(
     // No dominant colour here: extracting it redraws the full-size backdrop into a bitmap on the UI thread,
     // ~90ms that landed before the first frame and swallowed the page's fade-in.
     val colorScheme = MaterialTheme.colorScheme
+    val rtlBackdrop = LocalLayoutDirection.current == LayoutDirection.Rtl
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val aspectRatio = maxWidth.value / maxHeight.value
         // Near-16:9 windows (e.g. maximized with taskbar) fill and crop; only true ultrawide pins a framed artwork.
@@ -296,7 +303,7 @@ internal fun DesktopStreamsBackdrop(
         ).dp
         val artworkModifier = if (useWideArtworkFrame) {
             Modifier
-                .align(Alignment.CenterStart)
+                .align(if (rtlBackdrop) Alignment.CenterEnd else Alignment.CenterStart)
                 .width(artworkWidth)
                 .fillMaxHeight()
         } else {
@@ -323,7 +330,7 @@ internal fun DesktopStreamsBackdrop(
                     contentDescription = null,
                     carriedArtwork = carriedArtwork,
                     modifier = artworkModifier,
-                    alignment = BiasAlignment(-0.05f, DesktopBackdropVerticalBias),
+                    alignment = BiasAlignment(if (rtlBackdrop) 0.05f else -0.05f, DesktopBackdropVerticalBias),
                     contentScale = if (useWideArtworkFrame && !cropWideArtwork) ContentScale.Fit else ContentScale.Crop,
                     onSuccess = {},
                 )
@@ -332,7 +339,9 @@ internal fun DesktopStreamsBackdrop(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.6f)),
+                    .then(if (rtlBackdrop) Modifier.background(Brush.horizontalGradient(
+                        listOf(Color.Black.copy(alpha = 0.68f), Color.Black.copy(alpha = 0.52f), Color.Black.copy(alpha = 0.60f))
+                    )) else Modifier.background(Color.Black.copy(alpha = 0.6f))),
             )
         }
     }
@@ -540,7 +549,9 @@ private fun LegacyTabletStreamsLayout(
     }
 }
 
-// Placement mirrors the enhanced movie details hero: left-aligned, vertically centred, 560dp x 120dp logo.
+// The RTL desktop hero uses the remaining space beside the results, not the window center.
+private val centerStreamInfo: Boolean
+    @Composable get() = isDesktop && LocalLayoutDirection.current == LayoutDirection.Rtl
 
 @Composable
 private fun InfoPanelColumn(
@@ -553,7 +564,7 @@ private fun InfoPanelColumn(
                 if (isDesktop) Modifier
                 else Modifier.clip(RoundedCornerShape(20.dp)).background(Color.Black.copy(alpha = 0.68f)).padding(20.dp),
             ),
-        horizontalAlignment = Alignment.Start,
+        horizontalAlignment = if (centerStreamInfo) Alignment.CenterHorizontally else Alignment.Start,
         verticalArrangement = Arrangement.Center,
     ) {
         DarkGlassPanelContent { content() }
@@ -576,7 +587,7 @@ private fun InfoPanelLogo(
             maxHeight = 120.dp,
             verticalAlignment = Alignment.Bottom,
         ),
-        alignment = Alignment.CenterStart,
+        alignment = if (centerStreamInfo) Alignment.Center else Alignment.CenterStart,
         contentScale = ContentScale.Fit,
         onSuccess = { logoAspect = it.painter.logoAspectRatioOrNull() },
         onError = { onError() },
@@ -588,6 +599,8 @@ private fun InfoPanelTitle(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.displayLarge.copy(
+            textAlign = if (centerStreamInfo) TextAlign.Center else TextAlign.Unspecified,
+            textDirection = TextDirection.ContentOrLtr,
             fontSize = NuvioTokens.Type.displayMd,
             lineHeight = NuvioTokens.LineHeight.displayMd,
             fontWeight = FontWeight.ExtraBold,
@@ -617,6 +630,7 @@ private fun TabletMovieInfoPanel(
         } else {
             Text(
                 text = stringResource(Res.string.streams_no_metadata),
+                textAlign = if (centerStreamInfo) TextAlign.Center else TextAlign.Unspecified,
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontSize = 16.sp,
                     fontStyle = FontStyle.Italic,
@@ -651,19 +665,22 @@ private fun TabletEpisodeInfoPanel(
         Spacer(modifier = Modifier.height(NuvioTokens.Space.s20))
         StreamEpisodePill(seasonNumber = seasonNumber, episodeNumber = episodeNumber)
         Spacer(modifier = Modifier.height(NuvioTokens.Space.s16))
-        // The panel is centred, so its height must not change between episodes or the logo and pill
-        // would shift. Reserve room for the longest title (2 lines) and synopsis (4 lines + gap);
-        // shorter text leaves the slack below it.
-        val density = LocalDensity.current
-        val reservedTextHeight = with(density) {
+        // Measure actual lines in the centered layout. Reserving invisible rows pushes the group up.
+        val centered = centerStreamInfo
+        val reservedTextHeight = if (centered) 0.dp else with(LocalDensity.current) {
             (NuvioTokens.LineHeight.bodyLg * 2).toDp() + NuvioTokens.Space.s16 + (NuvioTokens.LineHeight.bodyMd * 4).toDp()
         }
-        Column(modifier = Modifier.heightIn(min = reservedTextHeight)) {
+        Column(
+            modifier = Modifier.heightIn(min = reservedTextHeight),
+            horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
+        ) {
             Text(
                 text = localizedEpisodeTitle(episodeTitle, episodeNumber)
                     ?: episodeTitle?.takeIf { it.isNotBlank() }
                     ?: stringResource(Res.string.streams_episode_fallback_title),
                 style = MaterialTheme.typography.bodyLarge.copy(
+                    textAlign = if (centered) TextAlign.Center else TextAlign.Unspecified,
+                    textDirection = TextDirection.ContentOrLtr,
                     fontSize = NuvioTokens.Type.bodyLg,
                     lineHeight = NuvioTokens.LineHeight.bodyLg,
                     fontWeight = FontWeight.SemiBold,
@@ -685,16 +702,23 @@ private val InfoPanelMaxWidth = 760.dp
 internal fun StreamSynopsis(description: String?, heroStyle: Boolean = false) {
     val synopsis = description?.trim()?.takeIf { it.isNotEmpty() } ?: return
     if (heroStyle) {
+        val centered = centerStreamInfo
         Text(
             text = synopsis,
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontSize = NuvioTokens.Type.bodyMd,
                 lineHeight = NuvioTokens.LineHeight.bodyMd,
                 letterSpacing = NuvioTokens.LetterSpacing.none,
-                textAlign = TextAlign.Justify,
+                textDirection = if (centered) TextDirection.ContentOrLtr else TextDirection.Unspecified,
+                textAlign = when {
+                    centered -> TextAlign.Center
+                    LocalLayoutDirection.current == LayoutDirection.Rtl -> TextAlign.Start
+                    else -> TextAlign.Justify
+                },
             ),
             color = MaterialTheme.colorScheme.onSurface,
-            // Same cap as the details hero synopsis (action row edge).
+            maxLines = if (centered) 4 else Int.MAX_VALUE,
+            overflow = if (centered) TextOverflow.Ellipsis else TextOverflow.Clip,
             modifier = Modifier.padding(top = NuvioTokens.Space.s16).widthIn(max = 520.dp),
         )
         return

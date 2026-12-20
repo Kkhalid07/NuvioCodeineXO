@@ -55,6 +55,7 @@ internal fun SettingsSecretTextField(
     var isEditing by remember { mutableStateOf(false) }
 
     OutlinedTextField(
+        textStyle = technicalTextStyle(),
         value = value,
         onValueChange = onValueChange,
         readOnly = isRemoteKeyboardNavigationActive && !isEditing,

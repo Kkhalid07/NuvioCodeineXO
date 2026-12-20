@@ -198,21 +198,21 @@
     <div class="top-gradient"></div>
     <div class="bottom-gradient"></div>
     <div class="pip-lock-overlay" id="pipLockOverlay" aria-hidden="true"></div>
-    <button class="pip-lock-badge" id="pipLockBadge" type="button" aria-label="Unlock player controls" hidden>
+    <button class="pip-lock-badge" id="pipLockBadge" type="button" aria-label="Unlock player controls" hidden data-ui-copy>
       <svg><use href="#icon-lock-open"></use></svg>
     </button>
     <div class="subtitle-drop-overlay" id="subtitleDropOverlay" hidden aria-hidden="true">
       <div class="subtitle-drop-card">
         <svg class="subtitle-drop-icon" viewBox="0 0 24 24"><use href="#icon-subs"></use></svg>
-        <div class="subtitle-drop-title">Drop subtitle to import</div>
-        <div class="subtitle-drop-hint">Supports .srt, .vtt, .ass, .ssa, .sub</div>
+        <div class="subtitle-drop-title" data-ui-copy>Drop subtitle to import</div>
+        <div class="subtitle-drop-hint" data-ui-copy>Supports .srt, .vtt, .ass, .ssa, .sub</div>
       </div>
     </div>
-    <section class="opening-overlay" id="openingOverlay" aria-label="Opening player" aria-hidden="true">
+    <section class="opening-overlay" id="openingOverlay" aria-label="Opening player" aria-hidden="true" data-ui-copy>
       <img class="opening-artwork" id="openingArtwork" alt="" data-decoding="sync">
       <div class="opening-scrim"></div>
-      <nav class="opening-actions" aria-label="Player actions">
-        <button class="opening-button" id="openingBackButton" data-command="back" aria-label="Go back">
+      <nav class="opening-actions" aria-label="Player actions" data-ui-copy>
+        <button class="opening-button" id="openingBackButton" data-command="back" aria-label="Go back" data-ui-copy>
           <svg><use href="#icon-arrow-back"></use></svg>
         </button>
       </nav>
@@ -246,7 +246,7 @@
     <div class="content">
       <header class="header">
         <div class="header-left">
-          <button class="header-button codeine-back-button" id="codeineBackButton" data-command="back" aria-label="Close player">
+          <button class="header-button codeine-back-button" id="codeineBackButton" data-command="back" aria-label="Close player" data-ui-copy>
             <svg><use href="#icon-arrow-back"></use></svg>
           </button>
         </div>
@@ -255,15 +255,15 @@
           <div class="codeine-episode" id="codeineEpisode" hidden></div>
           <div class="codeine-player-badges" id="codeinePlayerBadges" hidden></div>
         </div>
-        <nav class="header-actions" aria-label="Player actions">
-          <button class="header-button" id="submitIntroButton" data-command="submitIntro" aria-label="Submit intro"><svg><use href="#icon-flag"></use></svg></button>
-          <button class="header-button" id="partyButton" type="button" aria-label="Watch party" hidden><svg><use href="#icon-party"></use></svg></button>
-          <button class="header-button" id="videoSettingsButton" data-command="videoSettings" aria-label="Video settings"><svg><use href="#icon-build"></use></svg></button>
-          <button class="header-button" id="miniPlayerButton" data-command="minimize" aria-label="Mini player"><svg><use href="#icon-miniplayer"></use></svg></button>
-          <button class="header-button pip-lock-button" id="pipLockButton" type="button" aria-pressed="false" aria-label="Lock player controls"><svg><use href="#icon-lock"></use></svg></button>
-          <button class="header-button" id="pipButton" data-command="pictureInPicture" aria-label="Picture in Picture"><svg><use href="#icon-pip"></use></svg></button>
-          <button class="header-button" id="fullscreenButton" data-command="toggleFullscreen" aria-label="Enter fullscreen"><svg><use id="fullscreenIcon" href="#icon-fullscreen"></use></svg></button>
-          <button class="header-button" id="backButton" data-command="back" aria-label="Close player"><svg><use href="#icon-close"></use></svg></button>
+        <nav class="header-actions" aria-label="Player actions" data-ui-copy>
+          <button class="header-button" id="submitIntroButton" data-command="submitIntro" aria-label="Submit intro" data-ui-copy><svg><use href="#icon-flag"></use></svg></button>
+          <button class="header-button" id="partyButton" type="button" aria-label="Watch party" hidden data-ui-copy><svg><use href="#icon-party"></use></svg></button>
+          <button class="header-button" id="videoSettingsButton" data-command="videoSettings" aria-label="Video settings" data-ui-copy><svg><use href="#icon-build"></use></svg></button>
+          <button class="header-button" id="miniPlayerButton" data-command="minimize" aria-label="Mini player" data-ui-copy><svg><use href="#icon-miniplayer"></use></svg></button>
+          <button class="header-button pip-lock-button" id="pipLockButton" type="button" aria-pressed="false" aria-label="Lock player controls" data-ui-copy><svg><use href="#icon-lock"></use></svg></button>
+          <button class="header-button" id="pipButton" data-command="pictureInPicture" aria-label="Picture in Picture" data-ui-copy><svg><use href="#icon-pip"></use></svg></button>
+          <button class="header-button" id="fullscreenButton" data-command="toggleFullscreen" aria-label="Enter fullscreen" data-ui-copy><svg><use id="fullscreenIcon" href="#icon-fullscreen"></use></svg></button>
+          <button class="header-button" id="backButton" data-command="back" aria-label="Close player" data-ui-copy><svg><use href="#icon-close"></use></svg></button>
         </nav>
       </header>
 
@@ -273,12 +273,12 @@
         <span class="party-pill-text" id="partyPillText"></span>
       </button>
 
-      <section class="parental-guide" id="parentalGuide" aria-label="Parental guide" aria-hidden="true">
+      <section class="parental-guide" id="parentalGuide" aria-label="Parental guide" aria-hidden="true" data-ui-copy>
         <div class="parental-guide-line" id="parentalGuideLine"></div>
         <div class="parental-guide-list" id="parentalGuideList"></div>
       </section>
 
-      <aside class="torrent-stats-overlay" id="torrentStatsOverlay" aria-label="Network statistics" hidden>
+      <aside class="torrent-stats-overlay" id="torrentStatsOverlay" aria-label="Network statistics" hidden data-ui-copy>
         <span class="torrent-stats-time-row" id="torrentStatsTimeRow">
           <span class="torrent-stats-clock" id="torrentStatsClock"></span>
           <span class="torrent-stats-dot" aria-hidden="true">·</span>
@@ -287,53 +287,53 @@
         <span class="torrent-stats-text" id="torrentStatsText"></span>
       </aside>
 
-      <aside class="playback-stats-overlay" id="playbackStatsOverlay" aria-label="Playback statistics" hidden>
+      <aside class="playback-stats-overlay" id="playbackStatsOverlay" aria-label="Playback statistics" hidden data-ui-copy>
         <div class="stats-header-bar">
           <div class="stats-header-title-row">
             <svg class="stats-header-icon"><use href="#icon-info-circle"></use></svg>
-            <span class="stats-title-text">Playback Statistics</span>
+            <span class="stats-title-text" data-ui-copy>Playback Statistics</span>
           </div>
-          <button class="stats-close-btn" id="playbackStatsCloseBtn" type="button" aria-label="Close statistics">
+          <button class="stats-close-btn" id="playbackStatsCloseBtn" type="button" aria-label="Close statistics" data-ui-copy>
             <svg><use href="#icon-close"></use></svg>
           </button>
         </div>
         <div class="stats-body">
-        <nav class="stats-tabs" id="playbackStatsTabs" role="tablist" aria-orientation="vertical" aria-label="Statistics sections">
-          <button class="stats-tab is-active" type="button" role="tab" data-section="statsSectionVideo" aria-selected="true" aria-label="Video"><svg aria-hidden="true"><use href="#icon-videocam"></use></svg></button>
-          <button class="stats-tab" type="button" role="tab" data-section="statsSectionEnhancements" aria-selected="false" aria-label="Enhancements"><svg aria-hidden="true"><use href="#icon-sparkles"></use></svg></button>
+        <nav class="stats-tabs" id="playbackStatsTabs" role="tablist" aria-orientation="vertical" aria-label="Statistics sections" data-ui-copy>
+          <button class="stats-tab is-active" type="button" role="tab" data-section="statsSectionVideo" aria-selected="true" aria-label="Video" data-ui-copy><svg aria-hidden="true"><use href="#icon-videocam"></use></svg></button>
+          <button class="stats-tab" type="button" role="tab" data-section="statsSectionEnhancements" aria-selected="false" aria-label="Enhancements" data-ui-copy><svg aria-hidden="true"><use href="#icon-sparkles"></use></svg></button>
           <button class="stats-tab" type="button" role="tab" data-section="statsSectionMpv" aria-selected="false" aria-label="mpv" hidden><svg aria-hidden="true"><use href="#icon-build"></use></svg></button>
-          <button class="stats-tab" type="button" role="tab" data-section="statsSectionBuffer" aria-selected="false" aria-label="Network"><svg aria-hidden="true"><use href="#icon-network"></use></svg></button>
-          <button class="stats-tab" type="button" role="tab" data-section="statsSectionAudio" aria-selected="false" aria-label="Audio"><svg aria-hidden="true"><use href="#icon-audio"></use></svg></button>
-          <button class="stats-tab" type="button" role="tab" data-section="statsSectionSubtitles" aria-selected="false" aria-label="Subtitles"><svg aria-hidden="true"><use href="#icon-subs"></use></svg></button>
-          <button class="stats-tab" type="button" role="tab" data-section="statsSectionSource" aria-selected="false" aria-label="Source"><svg aria-hidden="true"><use href="#icon-source"></use></svg></button>
+          <button class="stats-tab" type="button" role="tab" data-section="statsSectionBuffer" aria-selected="false" aria-label="Network" data-ui-copy><svg aria-hidden="true"><use href="#icon-network"></use></svg></button>
+          <button class="stats-tab" type="button" role="tab" data-section="statsSectionAudio" aria-selected="false" aria-label="Audio" data-ui-copy><svg aria-hidden="true"><use href="#icon-audio"></use></svg></button>
+          <button class="stats-tab" type="button" role="tab" data-section="statsSectionSubtitles" aria-selected="false" aria-label="Subtitles" data-ui-copy><svg aria-hidden="true"><use href="#icon-subs"></use></svg></button>
+          <button class="stats-tab" type="button" role="tab" data-section="statsSectionSource" aria-selected="false" aria-label="Source" data-ui-copy><svg aria-hidden="true"><use href="#icon-source"></use></svg></button>
         </nav>
         <div class="stats-scroll-content" id="playbackStatsContent">
           <!-- Video Section -->
           <div class="stats-section is-active" id="statsSectionVideo">
             <button class="stats-section-header" type="button" aria-expanded="true">
-              <span class="stats-section-title">Video</span>
+              <span class="stats-section-title" data-ui-copy>Video</span>
               <svg class="stats-chevron"><use href="#icon-chevron-down"></use></svg>
             </button>
             <div class="stats-section-body">
-              <div class="stats-row"><span class="stats-label">Source FPS</span><span class="stats-value" id="statVideoFps">-</span></div>
-              <div class="stats-row" title="Estimated frame rate after video filters">
-                <span class="stats-label">Post-filter FPS</span>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Source FPS</span><span class="stats-value" id="statVideoFps">-</span></div>
+              <div class="stats-row" title="Estimated frame rate after video filters" data-ui-copy>
+                <span class="stats-label" data-ui-copy>Post-filter FPS</span>
                 <div class="stats-fps-value">
                   <span class="stats-value" id="statFilteredFps">-</span>
                   <span class="stats-svp-badge" id="statFilteredFpsSvp" hidden>SVP</span>
                 </div>
               </div>
-              <div class="stats-row"><span class="stats-label">Display refresh</span><span class="stats-value" id="statDisplayRefresh">-</span></div>
-              <div class="stats-row"><span class="stats-label">Decoder drops</span><span class="stats-value" id="statVideoDropped">-</span></div>
-              <div class="stats-row"><span class="stats-label">Renderer drops</span><span class="stats-value" id="statRendererDropped">-</span></div>
-              <div class="stats-row"><span class="stats-label">Format</span><span class="stats-value" id="statVideoFormat">-</span></div>
-              <div class="stats-row" id="statFileSizeRow" hidden><span class="stats-label">File Size</span><span class="stats-value" id="statFileSize">-</span></div>
-              <div class="stats-row"><span class="stats-label">Codec</span><span class="stats-value" id="statVideoCodec">-</span></div>
-              <div class="stats-row"><span class="stats-label">Decoder</span><span class="stats-value" id="statVideoDecoder">-</span></div>
-              <div class="stats-row"><span class="stats-label">Resolution</span><span class="stats-value" id="statVideoResolution">-</span></div>
-              <div class="stats-row" title="Size the video is drawn at on screen"><span class="stats-label">Output Resolution</span><span class="stats-value" id="statOutputResolution">-</span></div>
-              <div class="stats-row"><span class="stats-label">Bitrate</span><span class="stats-value" id="statVideoBitrate">-</span></div>
-              <div class="stats-row"><span class="stats-label">Color / Pixel</span><span class="stats-value" id="statVideoColor">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Display refresh</span><span class="stats-value" id="statDisplayRefresh">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Decoder drops</span><span class="stats-value" id="statVideoDropped">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Renderer drops</span><span class="stats-value" id="statRendererDropped">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Format</span><span class="stats-value" id="statVideoFormat">-</span></div>
+              <div class="stats-row" id="statFileSizeRow" hidden><span class="stats-label" data-ui-copy>File Size</span><span class="stats-value" id="statFileSize">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Codec</span><span class="stats-value" id="statVideoCodec">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Decoder</span><span class="stats-value" id="statVideoDecoder">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Resolution</span><span class="stats-value" id="statVideoResolution">-</span></div>
+              <div class="stats-row" title="Size the video is drawn at on screen" data-ui-copy><span class="stats-label" data-ui-copy>Output Resolution</span><span class="stats-value" id="statOutputResolution">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Bitrate</span><span class="stats-value" id="statVideoBitrate">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Color / Pixel</span><span class="stats-value" id="statVideoColor">-</span></div>
               <div class="stats-row"><span class="stats-label">HDR</span><span class="stats-value" id="statVideoHdr">-</span></div>
             </div>
           </div>
@@ -341,135 +341,135 @@
           <!-- Enhancements & Processing Section -->
           <div class="stats-section" id="statsSectionEnhancements">
             <button class="stats-section-header" type="button" aria-expanded="true">
-              <span class="stats-section-title">Enhancements & Processing</span>
+              <span class="stats-section-title" data-ui-copy>Enhancements & Processing</span>
               <svg class="stats-chevron"><use href="#icon-chevron-down"></use></svg>
             </button>
             <div class="stats-section-body">
-              <div class="stats-row"><span class="stats-label">Motion Smoothing</span><span class="stats-value" id="statEnhancementSvp">-</span></div>
-              <div class="stats-row"><span class="stats-label">Upscaler</span><span class="stats-value" id="statEnhancementUpscaler">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Motion Smoothing</span><span class="stats-value" id="statEnhancementSvp">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Upscaler</span><span class="stats-value" id="statEnhancementUpscaler">-</span></div>
               <div class="stats-row" id="statRtxRow" hidden><span class="stats-label">RTX Super Resolution</span><span class="stats-value" id="statEnhancementRtx">-</span></div>
-              <div class="stats-row"><span class="stats-label">Eye tint overlay</span><span class="stats-value" id="statEnhancementTint">-</span></div>
-              <div class="stats-row"><span class="stats-label">Playback Speed</span><span class="stats-value" id="statEnhancementSpeed">-</span></div>
-              <div class="stats-row"><span class="stats-label">Aspect Ratio</span><span class="stats-value" id="statEnhancementAspect">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Eye tint overlay</span><span class="stats-value" id="statEnhancementTint">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Playback Speed</span><span class="stats-value" id="statEnhancementSpeed">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Aspect Ratio</span><span class="stats-value" id="statEnhancementAspect">-</span></div>
             </div>
           </div>
 
           <div class="stats-section" id="statsSectionMpv" hidden>
             <button class="stats-section-header" type="button" aria-expanded="true">
-              <span class="stats-section-title">mpv configuration</span>
+              <span class="stats-section-title" data-ui-copy>mpv configuration</span>
               <svg class="stats-chevron"><use href="#icon-chevron-down"></use></svg>
             </button>
             <div class="stats-section-body">
-              <div class="stats-row"><span class="stats-label">Session</span><span class="stats-value" id="statMpvConfig">-</span></div>
-              <div class="stats-row"><span class="stats-label">Custom options</span><span class="stats-value" id="statMpvCustomOptions">-</span></div>
-              <div class="stats-row"><span class="stats-label">Renderer</span><span class="stats-value" id="statMpvRenderer">-</span></div>
-              <div class="stats-row"><span class="stats-label">Scaling</span><span class="stats-value" id="statMpvScaling">-</span></div>
-              <div class="stats-row"><span class="stats-label">Scaling options</span><span class="stats-value" id="statMpvScalingOptions">-</span></div>
-              <div class="stats-row"><span class="stats-label">Debanding</span><span class="stats-value" id="statMpvDeband">-</span></div>
-              <div class="stats-row"><span class="stats-label">Dither depth</span><span class="stats-value" id="statMpvDither">-</span></div>
-              <div class="stats-row"><span class="stats-label">Tone mapping</span><span class="stats-value" id="statMpvToneMap">-</span></div>
-              <div class="stats-row"><span class="stats-label">HDR handling</span><span class="stats-value" id="statMpvHdr">-</span></div>
-              <div class="stats-row"><span class="stats-label">Display sync</span><span class="stats-value" id="statMpvDisplaySync">-</span></div>
-              <div class="stats-row"><span class="stats-label">Renderer interpolation</span><span class="stats-value" id="statMpvInterpolation">-</span></div>
-              <div class="stats-row"><span class="stats-label">Frame timing</span><span class="stats-value" id="statMpvTiming">-</span></div>
-              <div class="stats-row"><span class="stats-label">Configured shaders</span><span class="stats-value" id="statMpvShaders">-</span></div>
-              <div class="stats-row" id="statMpvShaderErrorRow" hidden><span class="stats-label">Shader diagnostic</span><span class="stats-value" id="statMpvShaderError"></span></div>
-              <div class="stats-row"><span class="stats-label">Video filters (vf)</span><span class="stats-value" id="statMpvVf">-</span></div>
-              <div class="stats-row"><span class="stats-label">Audio filters (af)</span><span class="stats-value" id="statMpvAf">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Session</span><span class="stats-value" id="statMpvConfig">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Custom options</span><span class="stats-value" id="statMpvCustomOptions">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Renderer</span><span class="stats-value" id="statMpvRenderer">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Scaling</span><span class="stats-value" id="statMpvScaling">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Scaling options</span><span class="stats-value" id="statMpvScalingOptions">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Debanding</span><span class="stats-value" id="statMpvDeband">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Dither depth</span><span class="stats-value" id="statMpvDither">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Tone mapping</span><span class="stats-value" id="statMpvToneMap">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>HDR handling</span><span class="stats-value" id="statMpvHdr">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Display sync</span><span class="stats-value" id="statMpvDisplaySync">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Renderer interpolation</span><span class="stats-value" id="statMpvInterpolation">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Frame timing</span><span class="stats-value" id="statMpvTiming">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Configured shaders</span><span class="stats-value" id="statMpvShaders">-</span></div>
+              <div class="stats-row" id="statMpvShaderErrorRow" hidden><span class="stats-label" data-ui-copy>Shader diagnostic</span><span class="stats-value" id="statMpvShaderError"></span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Video filters (vf)</span><span class="stats-value" id="statMpvVf">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Audio filters (af)</span><span class="stats-value" id="statMpvAf">-</span></div>
             </div>
           </div>
 
           <!-- Buffer & Network Section -->
           <div class="stats-section" id="statsSectionBuffer">
             <button class="stats-section-header" type="button" aria-expanded="true">
-              <span class="stats-section-title">Buffer & Network</span>
+              <span class="stats-section-title" data-ui-copy>Buffer & Network</span>
               <svg class="stats-chevron"><use href="#icon-chevron-down"></use></svg>
             </button>
             <div class="stats-section-body">
-              <div class="stats-row"><span class="stats-label">Cache Duration</span><span class="stats-value" id="statBufferDuration">-</span></div>
-              <div class="stats-row"><span class="stats-label">Cache Size</span><span class="stats-value" id="statBufferSize">-</span></div>
-              <div class="stats-row"><span class="stats-label">Cache Speed</span><span class="stats-value" id="statBufferSpeed">-</span></div>
-              <div class="stats-row" id="statParallelRow" hidden><span class="stats-label">Parallel Connections</span><span class="stats-value" id="statParallelText">-</span></div>
-              <div class="stats-row" id="statP2pRow" hidden><span class="stats-label">Network Details</span><span class="stats-value" id="statP2pText">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Cache Duration</span><span class="stats-value" id="statBufferDuration">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Cache Size</span><span class="stats-value" id="statBufferSize">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Cache Speed</span><span class="stats-value" id="statBufferSpeed">-</span></div>
+              <div class="stats-row" id="statParallelRow" hidden><span class="stats-label" data-ui-copy>Parallel Connections</span><span class="stats-value" id="statParallelText">-</span></div>
+              <div class="stats-row" id="statP2pRow" hidden><span class="stats-label" data-ui-copy>Network Details</span><span class="stats-value" id="statP2pText">-</span></div>
             </div>
           </div>
 
           <!-- Audio Section -->
           <div class="stats-section" id="statsSectionAudio">
             <button class="stats-section-header" type="button" aria-expanded="true">
-              <span class="stats-section-title">Audio</span>
+              <span class="stats-section-title" data-ui-copy>Audio</span>
               <svg class="stats-chevron"><use href="#icon-chevron-down"></use></svg>
             </button>
             <div class="stats-section-body">
-              <div class="stats-row"><span class="stats-label">Codec</span><span class="stats-value" id="statAudioCodec">-</span></div>
-              <div class="stats-row"><span class="stats-label">Channels</span><span class="stats-value" id="statAudioChannels">-</span></div>
-              <div class="stats-row"><span class="stats-label">Sample Rate</span><span class="stats-value" id="statAudioSampleRate">-</span></div>
-              <div class="stats-row"><span class="stats-label">Bitrate</span><span class="stats-value" id="statAudioBitrate">-</span></div>
-              <div class="stats-row"><span class="stats-label">Output</span><span class="stats-value" id="statAudioOutput">-</span></div>
-              <div class="stats-row"><span class="stats-label">Active Track</span><span class="stats-value" id="statAudioTrack">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Codec</span><span class="stats-value" id="statAudioCodec">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Channels</span><span class="stats-value" id="statAudioChannels">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Sample Rate</span><span class="stats-value" id="statAudioSampleRate">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Bitrate</span><span class="stats-value" id="statAudioBitrate">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Output</span><span class="stats-value" id="statAudioOutput">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Active Track</span><span class="stats-value" id="statAudioTrack">-</span></div>
               <div class="stats-row" id="statAudioLanguageRow" hidden><span class="stats-label" id="statAudioLanguageLabel"></span><span class="stats-value" id="statAudioLanguage"></span></div>
-              <div class="stats-row"><span class="stats-label">Night Mode</span><span class="stats-value" id="statEnhancementNightMode">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Night Mode</span><span class="stats-value" id="statEnhancementNightMode">-</span></div>
             </div>
           </div>
 
           <!-- Subtitles Section -->
           <div class="stats-section" id="statsSectionSubtitles">
             <button class="stats-section-header" type="button" aria-expanded="true">
-              <span class="stats-section-title">Subtitles</span>
+              <span class="stats-section-title" data-ui-copy>Subtitles</span>
               <svg class="stats-chevron"><use href="#icon-chevron-down"></use></svg>
             </button>
             <div class="stats-section-body">
-              <div class="stats-row"><span class="stats-label">Active Track</span><span class="stats-value" id="statSubtitleTrack">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Active Track</span><span class="stats-value" id="statSubtitleTrack">-</span></div>
               <div class="stats-row" id="statSubtitleLanguageRow" hidden><span class="stats-label" id="statSubtitleLanguageLabel"></span><span class="stats-value" id="statSubtitleLanguage"></span></div>
               <div class="stats-row" id="statSubtitleSourceRow" hidden><span class="stats-label" id="statSubtitleSourceLabel"></span><span class="stats-value" id="statSubtitleSource"></span></div>
-              <div class="stats-row"><span class="stats-label">Sync Offset</span><span class="stats-value" id="statSubtitleDelay">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Sync Offset</span><span class="stats-value" id="statSubtitleDelay">-</span></div>
             </div>
           </div>
 
           <!-- Stream & Source Section -->
           <div class="stats-section" id="statsSectionSource">
             <button class="stats-section-header" type="button" aria-expanded="true">
-              <span class="stats-section-title">Stream & Source</span>
+              <span class="stats-section-title" data-ui-copy>Stream & Source</span>
               <svg class="stats-chevron"><use href="#icon-chevron-down"></use></svg>
             </button>
             <div class="stats-section-body">
-              <div class="stats-row"><span class="stats-label">Title</span><span class="stats-value" id="statSourceTitle">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Title</span><span class="stats-value" id="statSourceTitle">-</span></div>
               <img class="stats-provider-logo" id="statProviderLogo" alt="" hidden>
-              <div class="stats-row"><span class="stats-label">Provider</span><span class="stats-value" id="statSourceProvider">-</span></div>
-              <div class="stats-row"><span class="stats-label">Stream Details</span><span class="stats-value" id="statSourceStream">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Provider</span><span class="stats-value" id="statSourceProvider">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Stream Details</span><span class="stats-value" id="statSourceStream">-</span></div>
               <div class="stats-row" id="statStreamDescriptionRow" hidden><span class="stats-label" id="statStreamDescriptionLabel"></span><span class="stats-value" id="statStreamDescription"></span></div>
               <div class="stats-row" id="statPlaybackEngineRow" hidden><span class="stats-label" id="statPlaybackEngineLabel"></span><span class="stats-value" id="statPlaybackEngine"></span></div>
               <div class="stats-row" id="statServerSummaryRow" hidden><span class="stats-label" id="statServerSummaryLabel"></span><span class="stats-value" id="statServerSummary"></span></div>
-              <div class="stats-row"><span class="stats-label">Time</span><span class="stats-value" id="statSourceTime">-</span></div>
+              <div class="stats-row"><span class="stats-label" data-ui-copy>Time</span><span class="stats-value" id="statSourceTime">-</span></div>
             </div>
           </div>
         </div>
         </div>
       </aside>
 
-      <section class="center-status" id="bufferingStatus" aria-label="Buffering" aria-hidden="true">
+      <section class="center-status" id="bufferingStatus" aria-label="Buffering" aria-hidden="true" data-ui-copy>
         <canvas class="center-spinner" aria-hidden="true"></canvas>
       </section>
 
-      <section class="playback-error" id="playbackError" aria-label="Playback error" aria-hidden="true">
-        <nav class="playback-error-actions" aria-label="Player actions">
-          <button class="opening-button playback-error-back" id="playbackErrorBackButton" type="button" tabindex="-1" data-command="back" aria-label="Go back">
+      <section class="playback-error" id="playbackError" aria-label="Playback error" aria-hidden="true" data-ui-copy>
+        <nav class="playback-error-actions" aria-label="Player actions" data-ui-copy>
+          <button class="opening-button playback-error-back" id="playbackErrorBackButton" type="button" tabindex="-1" data-command="back" aria-label="Go back" data-ui-copy>
             <svg><use href="#icon-arrow-back"></use></svg>
           </button>
         </nav>
         <div class="playback-error-content">
-          <h1 class="playback-error-title" id="playbackErrorTitle">Playback error</h1>
+          <h1 class="playback-error-title" id="playbackErrorTitle" data-ui-copy>Playback error</h1>
           <p class="playback-error-message" id="playbackErrorMessage"></p>
           <button class="playback-error-action" id="playbackErrorAction" type="button" data-command="back">
-            <span id="playbackErrorActionLabel">Go back</span>
+            <span id="playbackErrorActionLabel" data-ui-copy>Go back</span>
           </button>
         </div>
       </section>
 
-      <button class="skip-prompt" id="skipPrompt" type="button" aria-label="Skip" aria-hidden="true">
+      <button class="skip-prompt" id="skipPrompt" type="button" aria-label="Skip" aria-hidden="true" data-ui-copy>
         <span class="skip-prompt-row">
           <svg><use href="#icon-skip-next"></use></svg>
-          <span class="skip-prompt-label" id="skipPromptLabel">Skip</span>
+          <span class="skip-prompt-label" id="skipPromptLabel" data-ui-copy>Skip</span>
         </span>
         <span class="skip-progress-track">
           <span class="skip-progress-fill" id="skipPromptProgress"></span>
@@ -482,9 +482,9 @@
         </span>
         <span class="next-episode-copy">
           <span class="next-episode-header-row">
-            <span class="next-episode-header" id="nextEpisodeHeader">Next episode</span>
-            <span class="episode-filler-badge" id="nextEpisodeFillerBadge" hidden><span class="episode-filler-dot"></span><span class="episode-filler-text">FILLER</span></span>
-            <span class="episode-mixed-badge" id="nextEpisodeMixedBadge" hidden><span class="episode-mixed-dot"></span><span class="episode-mixed-text">MIXED</span></span>
+            <span class="next-episode-header" id="nextEpisodeHeader" data-ui-copy>Next episode</span>
+            <span class="episode-filler-badge" id="nextEpisodeFillerBadge" hidden><span class="episode-filler-dot"></span><span class="episode-filler-text" data-ui-copy>FILLER</span></span>
+            <span class="episode-mixed-badge" id="nextEpisodeMixedBadge" hidden><span class="episode-mixed-dot"></span><span class="episode-mixed-text" data-ui-copy>MIXED</span></span>
           </span>
           <span class="next-episode-title" id="nextEpisodeTitle"></span>
           <span class="next-episode-status" id="nextEpisodeStatus"></span>
@@ -492,7 +492,7 @@
         <span class="next-episode-actions">
           <span class="next-episode-action">
             <svg><use href="#icon-play"></use></svg>
-            <span id="nextEpisodeAction">Play</span>
+            <span id="nextEpisodeAction" data-ui-copy>Play</span>
           </span>
           <span class="next-episode-action next-episode-exit" id="nextEpisodeExit" hidden>
             <svg><use href="#icon-close"></use></svg>
@@ -501,8 +501,8 @@
         </span>
       </button>
 
-      <section class="progress" aria-label="Playback progress">
-        <section class="metadata" aria-label="Playback metadata">
+      <section class="progress" aria-label="Playback progress" data-ui-copy>
+        <section class="metadata" aria-label="Playback metadata" data-ui-copy>
           <button class="title parental-guide-trigger" id="title" type="button" data-command="showParentalGuide"></button>
           <div class="episode" id="episode" hidden></div>
           <div class="meta-row">
@@ -528,7 +528,7 @@
             <div class="codeine-seek-track-buffer"></div>
             <div class="codeine-seek-track-hover"></div>
             <div class="codeine-seek-track-progress"></div>
-            <input id="seek" class="scrub" type="range" min="0" max="1000" step="any" value="0" aria-label="Seek">
+            <input id="seek" class="scrub" type="range" min="0" max="1000" step="any" value="0" aria-label="Seek" data-ui-copy>
             <div class="chapter-marks" id="chapterMarks" aria-hidden="true"></div>
           </div>
           <button class="codeine-time-pill codeine-time-duration" id="codeineDuration" type="button">00:00</button>
@@ -539,105 +539,105 @@
         </div>
         <div class="action-row official-action-row">
           <div class="action-pill">
-            <button class="action playback-action" id="toggle" data-command="toggle" aria-label="Play">
-              <svg><use id="toggleIcon" href="#icon-play"></use></svg><span id="toggleLabel">Play</span>
+            <button class="action playback-action" id="toggle" data-command="toggle" aria-label="Play" data-ui-copy>
+              <svg><use id="toggleIcon" href="#icon-play"></use></svg><span id="toggleLabel" data-ui-copy>Play</span>
             </button>
-            <button class="action optional" id="nextEpisodeButton" data-command="playNextEpisode" aria-label="Next episode" hidden>
-              <svg><use href="#icon-skip-next"></use></svg><span id="nextEpisodeButtonLabel">Next episode</span>
+            <button class="action optional" id="nextEpisodeButton" data-command="playNextEpisode" aria-label="Next episode" hidden data-ui-copy>
+              <svg><use href="#icon-skip-next"></use></svg><span id="nextEpisodeButtonLabel" data-ui-copy>Next episode</span>
             </button>
-            <button class="action" id="resizeButton" data-command="resize" data-tooltip="Aspect ratio"><svg><use href="#icon-aspect"></use></svg><span id="resizeLabel">Fit</span></button>
-            <button class="action" id="speedButton" data-command="speed" data-tooltip="Playback speed"><svg><use href="#icon-speed"></use></svg><span id="speedLabel">1x</span></button>
-            <button class="action" id="subtitlesButton" data-command="subtitles" data-tooltip="Subtitles"><svg><use href="#icon-subs"></use></svg><span id="subtitlesLabel">Subs</span></button>
-            <button class="action" id="audioButton" data-command="audio"><svg><use href="#icon-audio"></use></svg><span id="audioLabel">Audio</span></button>
-            <button class="action optional" id="sourcesButton" data-command="sources"><svg><use href="#icon-source"></use></svg><span id="sourcesLabel">Sources</span></button>
-            <button class="action optional" id="episodesButton" data-command="episodes"><svg><use href="#icon-episodes"></use></svg><span id="episodesLabel">Episodes</span></button>
-            <button class="action optional" id="chaptersButton" data-command="chapters" hidden><svg><use href="#icon-chapters"></use></svg><span id="chaptersLabel">Chapters</span></button>
-            <button class="action optional" id="shadersButton" data-command="shaders" aria-label="Enhancements"><svg><use href="#icon-wand"></use></svg><span id="shadersLabel">Enhancements</span></button>
-            <button class="action optional" id="eyeFilterButton" data-command="eyeFilter" aria-label="Eye filter"><svg><use href="#icon-eye"></use></svg><span id="eyeFilterLabel">Eye Filter</span></button>
-            <button class="action optional" id="qualityButton" data-command="quality" aria-label="Quality" hidden><i class="quality-icon"><svg><use href="#icon-settings"></use></svg><sup class="quality-badge" hidden></sup></i><span id="qualityLabel">Quality</span></button>
-            <button class="action optional stats-toggle-btn" id="statsButton" type="button" aria-label="Playback statistics" aria-pressed="false"><svg><use href="#icon-info-circle"></use></svg><span id="statsLabel">Stream info</span></button>
+            <button class="action" id="resizeButton" data-command="resize" data-tooltip="Aspect ratio" data-ui-copy><svg><use href="#icon-aspect"></use></svg><span id="resizeLabel" data-ui-copy>Fit</span></button>
+            <button class="action" id="speedButton" data-command="speed" data-tooltip="Playback speed" data-ui-copy><svg><use href="#icon-speed"></use></svg><span id="speedLabel">1x</span></button>
+            <button class="action" id="subtitlesButton" data-command="subtitles" data-tooltip="Subtitles" data-ui-copy><svg><use href="#icon-subs"></use></svg><span id="subtitlesLabel" data-ui-copy>Subs</span></button>
+            <button class="action" id="audioButton" data-command="audio"><svg><use href="#icon-audio"></use></svg><span id="audioLabel" data-ui-copy>Audio</span></button>
+            <button class="action optional" id="sourcesButton" data-command="sources"><svg><use href="#icon-source"></use></svg><span id="sourcesLabel" data-ui-copy>Sources</span></button>
+            <button class="action optional" id="episodesButton" data-command="episodes"><svg><use href="#icon-episodes"></use></svg><span id="episodesLabel" data-ui-copy>Episodes</span></button>
+            <button class="action optional" id="chaptersButton" data-command="chapters" hidden><svg><use href="#icon-chapters"></use></svg><span id="chaptersLabel" data-ui-copy>Chapters</span></button>
+            <button class="action optional" id="shadersButton" data-command="shaders" aria-label="Enhancements" data-ui-copy><svg><use href="#icon-wand"></use></svg><span id="shadersLabel" data-ui-copy>Enhancements</span></button>
+            <button class="action optional" id="eyeFilterButton" data-command="eyeFilter" aria-label="Eye filter" data-ui-copy><svg><use href="#icon-eye"></use></svg><span id="eyeFilterLabel" data-ui-copy>Eye Filter</span></button>
+            <button class="action optional" id="qualityButton" data-command="quality" aria-label="Quality" hidden data-ui-copy><i class="quality-icon"><svg><use href="#icon-settings"></use></svg><sup class="quality-badge" hidden></sup></i><span id="qualityLabel" data-ui-copy>Quality</span></button>
+            <button class="action optional stats-toggle-btn" id="statsButton" type="button" aria-label="Playback statistics" aria-pressed="false" data-ui-copy><svg><use href="#icon-info-circle"></use></svg><span id="statsLabel" data-ui-copy>Stream info</span></button>
           </div>
           <div class="playback-status">
-            <button class="live-chip" id="liveChip" type="button" data-command="goToLive" aria-label="LIVE" hidden><span class="live-chip-dot" aria-hidden="true"></span><span class="live-chip-label">LIVE</span><span class="live-chip-behind"></span></button>
-            <div class="volume-control" id="volumeControl" aria-label="Volume">
-              <button class="volume-button" id="volumeButton" aria-label="Mute" type="button">
+            <button class="live-chip" id="liveChip" type="button" data-command="goToLive" aria-label="LIVE" hidden data-ui-copy><span class="live-chip-dot" aria-hidden="true"></span><span class="live-chip-label" data-ui-copy>LIVE</span><span class="live-chip-behind"></span></button>
+            <div class="volume-control" id="volumeControl" aria-label="Volume" data-ui-copy>
+              <button class="volume-button" id="volumeButton" aria-label="Mute" type="button" data-ui-copy>
                 <svg><use id="volumeIcon" href="#icon-volume"></use></svg>
               </button>
-              <input id="volumeSlider" class="volume-slider" type="range" min="0" max="200" value="100" aria-label="Volume">
+              <input id="volumeSlider" class="volume-slider" type="range" min="0" max="200" value="100" aria-label="Volume" data-ui-copy>
             </div>
-            <div class="time-label" id="timeLabel" data-tooltip="Toggle remaining time" aria-label="Toggle between total and remaining time">00:00 / 00:00</div>
+            <div class="time-label" id="timeLabel" data-tooltip="Toggle remaining time" aria-label="Toggle between total and remaining time" data-ui-copy>00:00 / 00:00</div>
           </div>
         </div>
 
-        <div class="codeine-action-row" aria-label="Playback controls">
+        <div class="codeine-action-row" aria-label="Playback controls" data-ui-copy>
           <div class="codeine-controls-left">
-            <button class="codeine-control-btn codeine-play-btn" id="codeineToggle" data-command="toggle" aria-label="Play" data-shortcut="Space K">
+            <button class="codeine-control-btn codeine-play-btn" id="codeineToggle" data-command="toggle" aria-label="Play" data-shortcut="Space K" data-ui-copy>
               <svg><use id="codeineToggleIcon" href="#icon-play"></use></svg>
             </button>
-            <button class="codeine-control-btn codeine-action-btn optional" id="codeineNextEpisodeButton" data-command="playNextEpisode" aria-label="Next episode" data-shortcut="N" hidden>
+            <button class="codeine-control-btn codeine-action-btn optional" id="codeineNextEpisodeButton" data-command="playNextEpisode" aria-label="Next episode" data-shortcut="N" hidden data-ui-copy>
               <svg><use href="#icon-codeine-next"></use></svg>
             </button>
-            <div class="volume-control codeine-volume-control" id="codeineVolumeControl" aria-label="Volume">
-              <button class="volume-button codeine-volume-btn" id="codeineVolumeButton" aria-label="Mute" data-shortcut="M" type="button">
+            <div class="volume-control codeine-volume-control" id="codeineVolumeControl" aria-label="Volume" data-ui-copy>
+              <button class="volume-button codeine-volume-btn" id="codeineVolumeButton" aria-label="Mute" data-shortcut="M" type="button" data-ui-copy>
                 <svg><use id="codeineVolumeIcon" href="#icon-volume-compact"></use></svg>
               </button>
-              <input id="codeineVolumeSlider" class="volume-slider codeine-volume-slider" type="range" min="0" max="200" value="100" aria-label="Volume">
+              <input id="codeineVolumeSlider" class="volume-slider codeine-volume-slider" type="range" min="0" max="200" value="100" aria-label="Volume" data-ui-copy>
             </div>
-            <button class="codeine-chapter-title" id="codeineChapterTitle" type="button" data-command="chapters" data-tooltip="Chapters" data-shortcut="C" hidden></button>
-            <button class="live-chip codeine-live-chip" id="codeineLiveChip" type="button" data-command="goToLive" aria-label="LIVE" hidden><span class="live-chip-dot" aria-hidden="true"></span><span class="live-chip-label">LIVE</span><span class="live-chip-behind"></span></button>
+            <button class="codeine-chapter-title" id="codeineChapterTitle" type="button" data-command="chapters" data-tooltip="Chapters" data-shortcut="C" hidden data-ui-copy></button>
+            <button class="live-chip codeine-live-chip" id="codeineLiveChip" type="button" data-command="goToLive" aria-label="LIVE" hidden data-ui-copy><span class="live-chip-dot" aria-hidden="true"></span><span class="live-chip-label" data-ui-copy>LIVE</span><span class="live-chip-behind"></span></button>
             <div class="codeine-time-label" id="codeineTimeLabel">0:00 / 0:00</div>
           </div>
           <div class="codeine-controls-right">
-            <button class="codeine-control-btn codeine-action-btn optional" id="codeineQualityButton" data-command="quality" aria-label="Quality" data-shortcut="D" hidden>
+            <button class="codeine-control-btn codeine-action-btn optional" id="codeineQualityButton" data-command="quality" aria-label="Quality" data-shortcut="D" hidden data-ui-copy>
               <i class="quality-icon"><svg><use href="#icon-settings"></use></svg><sup class="quality-badge" hidden></sup></i>
             </button>
-            <button class="codeine-control-btn codeine-action-btn optional" id="codeineEpisodesButton" data-command="episodes" aria-label="Episodes" data-shortcut="E">
+            <button class="codeine-control-btn codeine-action-btn optional" id="codeineEpisodesButton" data-command="episodes" aria-label="Episodes" data-shortcut="E" data-ui-copy>
               <svg><use href="#icon-episodes"></use></svg>
             </button>
-            <button class="codeine-control-btn codeine-action-btn optional" id="codeineSourcesButton" data-command="sources" aria-label="Sources" data-shortcut="Q">
+            <button class="codeine-control-btn codeine-action-btn optional" id="codeineSourcesButton" data-command="sources" aria-label="Sources" data-shortcut="Q" data-ui-copy>
               <svg><use href="#icon-source"></use></svg>
             </button>
-            <button class="codeine-control-btn codeine-action-btn" id="codeineSubtitlesButton" data-command="subtitles" aria-label="Subtitles" data-shortcut="S">
+            <button class="codeine-control-btn codeine-action-btn" id="codeineSubtitlesButton" data-command="subtitles" aria-label="Subtitles" data-shortcut="S" data-ui-copy>
               <svg><use href="#icon-subs"></use></svg>
             </button>
-            <button class="codeine-control-btn codeine-action-btn" id="codeineAudioButton" data-command="audio" aria-label="Audio" data-shortcut="A">
+            <button class="codeine-control-btn codeine-action-btn" id="codeineAudioButton" data-command="audio" aria-label="Audio" data-shortcut="A" data-ui-copy>
               <svg><use href="#icon-audio"></use></svg>
             </button>
-            <button class="codeine-control-btn codeine-action-btn" id="codeineShadersButton" data-command="shaders" aria-label="Enhancements" data-shortcut="U">
+            <button class="codeine-control-btn codeine-action-btn" id="codeineShadersButton" data-command="shaders" aria-label="Enhancements" data-shortcut="U" data-ui-copy>
               <svg><use href="#icon-wand"></use></svg>
             </button>
             <div class="codeine-quick-menu" id="codeineQuickDrawer">
-              <button class="codeine-control-btn codeine-action-btn" id="codeineDrawerButton" type="button" aria-label="More playback controls" aria-expanded="false" aria-controls="codeineDrawerItems">
+              <button class="codeine-control-btn codeine-action-btn" id="codeineDrawerButton" type="button" aria-label="More playback controls" aria-expanded="false" aria-controls="codeineDrawerItems" data-ui-copy>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
               </button>
-              <div class="codeine-menu-items" id="codeineDrawerItems" role="group" aria-label="More playback controls" aria-hidden="true" inert>
-                <button class="codeine-menu-action" id="codeineSpeedButton" data-command="speed" type="button" aria-label="Playback speed">
-                  <svg><use href="#icon-speed"></use></svg><span>Playback speed</span><span class="codeine-menu-keys"><kbd class="kbd-badge">`</kbd></span>
+              <div class="codeine-menu-items" id="codeineDrawerItems" role="group" aria-label="More playback controls" aria-hidden="true" inert data-ui-copy>
+                <button class="codeine-menu-action" id="codeineSpeedButton" data-command="speed" type="button" aria-label="Playback speed" data-ui-copy>
+                  <svg><use href="#icon-speed"></use></svg><span data-ui-copy>Playback speed</span><span class="codeine-menu-keys"><kbd class="kbd-badge">`</kbd></span>
                 </button>
-                <button class="codeine-menu-action" id="codeineResizeButton" data-command="resize" type="button" aria-label="Aspect ratio">
-                  <svg><use href="#icon-aspect"></use></svg><span>Aspect ratio</span><span class="codeine-menu-keys"><kbd class="kbd-badge">R</kbd></span>
+                <button class="codeine-menu-action" id="codeineResizeButton" data-command="resize" type="button" aria-label="Aspect ratio" data-ui-copy>
+                  <svg><use href="#icon-aspect"></use></svg><span data-ui-copy>Aspect ratio</span><span class="codeine-menu-keys"><kbd class="kbd-badge">R</kbd></span>
                 </button>
-                <button class="codeine-menu-action" id="codeinePipButton" data-command="pictureInPicture" type="button" aria-label="Picture in Picture">
-                  <svg><use href="#icon-pip"></use></svg><span id="codeinePipLabel">Picture in Picture</span><span class="codeine-menu-keys"><kbd class="kbd-badge">P</kbd></span>
+                <button class="codeine-menu-action" id="codeinePipButton" data-command="pictureInPicture" type="button" aria-label="Picture in Picture" data-ui-copy>
+                  <svg><use href="#icon-pip"></use></svg><span id="codeinePipLabel" data-ui-copy>Picture in Picture</span><span class="codeine-menu-keys"><kbd class="kbd-badge">P</kbd></span>
                 </button>
-                <button class="codeine-menu-action" id="codeineMiniPlayerButton" data-command="minimize" type="button" aria-label="Mini player">
-                  <svg><use href="#icon-miniplayer"></use></svg><span id="codeineMiniPlayerLabel">Mini player</span><span class="codeine-menu-keys"><kbd class="kbd-badge">Y</kbd></span>
+                <button class="codeine-menu-action" id="codeineMiniPlayerButton" data-command="minimize" type="button" aria-label="Mini player" data-ui-copy>
+                  <svg><use href="#icon-miniplayer"></use></svg><span id="codeineMiniPlayerLabel" data-ui-copy>Mini player</span><span class="codeine-menu-keys"><kbd class="kbd-badge">Y</kbd></span>
                 </button>
-                <button class="codeine-menu-action" id="codeinePartyButton" data-command="party" type="button" aria-label="Watch party">
-                  <svg><use href="#icon-party"></use></svg><span>Watch party</span><span class="codeine-menu-keys"><kbd class="kbd-badge">W</kbd></span>
+                <button class="codeine-menu-action" id="codeinePartyButton" data-command="party" type="button" aria-label="Watch party" data-ui-copy>
+                  <svg><use href="#icon-party"></use></svg><span data-ui-copy>Watch party</span><span class="codeine-menu-keys"><kbd class="kbd-badge">W</kbd></span>
                 </button>
-                <button class="codeine-menu-action codeine-stats-btn" id="codeineStatsButton" type="button" aria-label="Playback statistics">
-                  <svg><use href="#icon-info-circle"></use></svg><span>Playback statistics</span><span class="codeine-menu-keys"><kbd class="kbd-badge">I</kbd></span>
+                <button class="codeine-menu-action codeine-stats-btn" id="codeineStatsButton" type="button" aria-label="Playback statistics" data-ui-copy>
+                  <svg><use href="#icon-info-circle"></use></svg><span data-ui-copy>Playback statistics</span><span class="codeine-menu-keys"><kbd class="kbd-badge">I</kbd></span>
                 </button>
-                <button class="codeine-menu-action" id="codeineEyeFilterButton" data-command="eyeFilter" type="button" aria-label="Eye filter">
-                  <svg><use href="#icon-eye"></use></svg><span>Eye filter</span><span class="codeine-menu-keys"><kbd class="kbd-badge">=</kbd></span>
+                <button class="codeine-menu-action" id="codeineEyeFilterButton" data-command="eyeFilter" type="button" aria-label="Eye filter" data-ui-copy>
+                  <svg><use href="#icon-eye"></use></svg><span data-ui-copy>Eye filter</span><span class="codeine-menu-keys"><kbd class="kbd-badge">=</kbd></span>
                 </button>
-                <button class="codeine-menu-action" id="codeineChaptersButton" data-command="chapters" type="button" aria-label="Chapters" hidden>
-                  <svg><use href="#icon-chapters"></use></svg><span>Chapters</span><span class="codeine-menu-keys"><kbd class="kbd-badge">C</kbd></span>
+                <button class="codeine-menu-action" id="codeineChaptersButton" data-command="chapters" type="button" aria-label="Chapters" hidden data-ui-copy>
+                  <svg><use href="#icon-chapters"></use></svg><span data-ui-copy>Chapters</span><span class="codeine-menu-keys"><kbd class="kbd-badge">C</kbd></span>
                 </button>
               </div>
             </div>
-            <button class="codeine-control-btn codeine-action-btn" id="codeineFullscreenButton" data-command="toggleFullscreen" aria-label="Toggle fullscreen" data-shortcut="F">
+            <button class="codeine-control-btn codeine-action-btn" id="codeineFullscreenButton" data-command="toggleFullscreen" aria-label="Toggle fullscreen" data-shortcut="F" data-ui-copy>
               <svg><use id="codeineFullscreenIcon" href="#icon-fullscreen"></use></svg>
             </button>
           </div>
@@ -652,64 +652,64 @@
         <svg class="player-toast-icon" id="playerToastIcon" aria-hidden="true" hidden><use id="playerToastIconUse" href="#icon-speed"></use></svg>
         <span class="player-toast-text" id="playerToastText"></span>
       </section>
-      <section class="modal-layer player-rail-modal" id="speedModal" aria-label="Playback speed" hidden>
+      <section class="modal-layer player-rail-modal" id="speedModal" aria-label="Playback speed" hidden data-ui-copy>
         <div class="track-panel audio-rail-panel">
           <div class="track-header-row">
-            <div class="track-title track-header" id="speedPanelTitle">Playback Speed</div>
+            <div class="track-title track-header" id="speedPanelTitle" data-ui-copy>Playback Speed</div>
             <div class="panel-actions">
-              <button class="panel-button" id="speedCloseButton" type="button">Close</button>
+              <button class="panel-button" id="speedCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="track-list" id="speedOptionList"></div>
         </div>
       </section>
-      <section class="modal-layer player-rail-modal" id="aspectModal" aria-label="Aspect ratio" hidden>
+      <section class="modal-layer player-rail-modal" id="aspectModal" aria-label="Aspect ratio" hidden data-ui-copy>
         <div class="track-panel audio-rail-panel">
           <div class="track-header-row">
-            <div class="track-title track-header" id="aspectPanelTitle">Aspect ratio</div>
+            <div class="track-title track-header" id="aspectPanelTitle" data-ui-copy>Aspect ratio</div>
             <div class="panel-actions">
-              <button class="panel-button" id="aspectCloseButton" type="button">Close</button>
+              <button class="panel-button" id="aspectCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="track-list" id="aspectOptionList"></div>
         </div>
       </section>
-      <section class="modal-layer player-rail-modal" id="qualityModal" aria-label="Quality" hidden>
+      <section class="modal-layer player-rail-modal" id="qualityModal" aria-label="Quality" hidden data-ui-copy>
         <div class="track-panel audio-rail-panel">
           <div class="track-header-row">
-            <div class="track-title track-header" id="qualityPanelTitle">Quality</div>
+            <div class="track-title track-header" id="qualityPanelTitle" data-ui-copy>Quality</div>
             <div class="panel-actions">
-              <button class="panel-button" id="qualityCloseButton" type="button">Close</button>
+              <button class="panel-button" id="qualityCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="track-list" id="qualityOptionList"></div>
         </div>
       </section>
-      <section class="modal-layer player-rail-modal" id="shaderModal" aria-label="Enhancements" hidden>
+      <section class="modal-layer player-rail-modal" id="shaderModal" aria-label="Enhancements" hidden data-ui-copy>
         <div class="track-panel audio-rail-panel">
           <div class="track-header-row">
-            <div class="track-title track-header" id="shaderPanelTitle">Enhancements</div>
+            <div class="track-title track-header" id="shaderPanelTitle" data-ui-copy>Enhancements</div>
             <div class="panel-actions">
-              <button class="panel-button" id="shaderCloseButton" type="button">Close</button>
+              <button class="panel-button" id="shaderCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="track-list" id="shaderOptionList"></div>
         </div>
       </section>
-      <section class="modal-layer player-rail-modal" id="eyeFilterModal" aria-label="Eye filter" hidden>
+      <section class="modal-layer player-rail-modal" id="eyeFilterModal" aria-label="Eye filter" hidden data-ui-copy>
         <div class="track-panel audio-rail-panel eye-filter-panel">
           <div class="track-header-row">
-            <div class="track-title track-header" id="eyeFilterPanelTitle">Eye Filter</div>
+            <div class="track-title track-header" id="eyeFilterPanelTitle" data-ui-copy>Eye Filter</div>
             <div class="panel-actions">
-              <button class="panel-button" id="eyeFilterCloseButton" type="button">Close</button>
+              <button class="panel-button" id="eyeFilterCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="track-list eye-filter-track-list">
             <div class="style-section eye-filter-toggle-card">
               <div class="eye-filter-toggle-row">
                 <div class="eye-filter-toggle-info">
-                  <span class="eye-filter-toggle-title">Eye Filter <kbd class="kbd-badge">0</kbd></span>
-                  <span class="eye-filter-toggle-desc">Warm tint or screen dimmer to reduce eye strain</span>
+                  <span class="eye-filter-toggle-title" data-ui-copy>Eye Filter <kbd class="kbd-badge">0</kbd></span>
+                  <span class="eye-filter-toggle-desc" data-ui-copy>Warm tint or screen dimmer to reduce eye strain</span>
                 </div>
                 <button class="filter-switch" id="eyeFilterToggleSwitch" type="button" role="switch" aria-checked="false">
                   <span class="filter-switch-thumb"></span>
@@ -719,27 +719,27 @@
 
             <div class="style-section eye-filter-opacity-card" id="eyeFilterOpacityCard">
               <div class="slider-header eye-filter-slider-header">
-                <span class="style-label">Opacity</span>
+                <span class="style-label" data-ui-copy>Opacity</span>
                 <span class="eye-filter-opacity-val" id="eyeFilterOpacityValue">35%</span>
               </div>
-              <input type="range" min="10" max="80" value="35" class="color-slider eye-filter-slider" id="eyeFilterOpacitySlider" aria-label="Opacity" />
+              <input type="range" min="10" max="80" value="35" class="color-slider eye-filter-slider" id="eyeFilterOpacitySlider" aria-label="Opacity"  data-ui-copy/>
             </div>
 
             <div class="style-section eye-filter-color-card" id="eyeFilterColorCard">
               <div class="style-header-row">
-                <span class="style-label">Color</span>
-                <button class="panel-button small" id="eyeFilterCustomToggle" type="button">Custom</button>
+                <span class="style-label" data-ui-copy>Color</span>
+                <button class="panel-button small" id="eyeFilterCustomToggle" type="button" data-ui-copy>Custom</button>
               </div>
               <div class="eye-filter-presets">
                 <button class="preset-chip selected" id="eyeFilterPresetBlack" type="button" data-color="#000000">
                   <span class="preset-chip-color" style="background:#000000; border: 1px solid rgba(255,255,255,0.3);"></span>
-                  <span>Black</span>
+                  <span data-ui-copy>Black</span>
                 </button>
                 <button class="preset-chip" id="eyeFilterPresetNavy" type="button" data-color="#0F172A">
                   <span class="preset-chip-color" style="background:#0F172A; border: 1px solid rgba(255,255,255,0.3);"></span>
-                  <span>Deep Navy</span>
+                  <span data-ui-copy>Deep Navy</span>
                 </button>
-                <button class="preset-chip" id="eyeFilterPresetBw" type="button" data-color="BW" title="Black and white monochrome filter">
+                <button class="preset-chip" id="eyeFilterPresetBw" type="button" data-color="BW" title="Black and white monochrome filter" data-ui-copy>
                   <span class="preset-chip-color" style="background: linear-gradient(135deg, #ffffff 50%, #000000 50%); border: 1px solid rgba(255,255,255,0.3);"></span>
                   <span>B&W</span>
                 </button>
@@ -747,27 +747,27 @@
               <div class="custom-color-picker" id="eyeFilterCustomPicker" hidden>
                 <div class="slider-row">
                   <div class="slider-header">
-                    <span>Hue</span>
+                    <span data-ui-copy>Hue</span>
                     <span id="eyeFilterHueValue">0°</span>
                   </div>
                   <input type="range" min="0" max="359" value="0" class="color-slider hue-slider" id="eyeFilterHueSlider" />
                 </div>
                 <div class="slider-row">
                   <div class="slider-header">
-                    <span>Saturation</span>
+                    <span data-ui-copy>Saturation</span>
                     <span id="eyeFilterSatValue">0%</span>
                   </div>
                   <input type="range" min="0" max="100" value="0" class="color-slider sat-slider" id="eyeFilterSatSlider" />
                 </div>
                 <div class="slider-row">
                   <div class="slider-header">
-                    <span>Brightness</span>
+                    <span data-ui-copy>Brightness</span>
                     <span id="eyeFilterBriValue">0%</span>
                   </div>
                   <input type="range" min="0" max="100" value="0" class="color-slider bri-slider" id="eyeFilterBriSlider" />
                 </div>
                 <div class="hex-row">
-                  <span>Hex</span>
+                  <span data-ui-copy>Hex</span>
                   <input type="text" class="color-hex-input" id="eyeFilterHexInput" placeholder="#000000" maxlength="7" />
                 </div>
               </div>
@@ -776,8 +776,8 @@
             <div class="style-section eye-filter-grain-card" id="eyeFilterGrainCard">
               <div class="eye-filter-toggle-row">
                 <div class="eye-filter-toggle-info">
-                  <span class="eye-filter-toggle-title">Frosted Matte Filter <kbd class="kbd-badge">9</kbd></span>
-                  <span class="eye-filter-toggle-desc">Static frosted veil for hemophobia protection</span>
+                  <span class="eye-filter-toggle-title" data-ui-copy>Frosted Matte Filter <kbd class="kbd-badge">9</kbd></span>
+                  <span class="eye-filter-toggle-desc" data-ui-copy>Static frosted veil for hemophobia protection</span>
                 </div>
                 <button class="filter-switch" id="grainFilterToggleSwitch" type="button" role="switch" aria-checked="false">
                   <span class="filter-switch-thumb"></span>
@@ -787,72 +787,72 @@
           </div>
         </div>
       </section>
-      <section class="modal-layer player-rail-modal" id="audioModal" aria-label="Audio tracks" hidden>
+      <section class="modal-layer player-rail-modal" id="audioModal" aria-label="Audio tracks" hidden data-ui-copy>
         <div class="track-panel audio-rail-panel">
           <div class="track-header-row">
-            <div class="track-title track-header" id="audioPanelTitle">Audio tracks</div>
+            <div class="track-title track-header" id="audioPanelTitle" data-ui-copy>Audio tracks</div>
             <div class="panel-actions">
-              <button class="panel-button" id="audioCloseButton" type="button">Close</button>
+              <button class="panel-button" id="audioCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="track-list" id="audioTrackList"></div>
           <div class="audio-panel-extras" id="audioPanelExtras">
             <div class="audio-extra-row">
               <div class="audio-extra-info">
-                <span class="audio-extra-title">Night Mode</span>
-                <span class="audio-extra-desc">Lift dialogue and quiet sounds</span>
+                <span class="audio-extra-title" data-ui-copy>Night Mode</span>
+                <span class="audio-extra-desc" data-ui-copy>Lift dialogue and quiet sounds</span>
               </div>
-              <button class="panel-button" id="audioNightModeToggle" type="button" aria-pressed="false">Off</button>
+              <button class="panel-button" id="audioNightModeToggle" type="button" aria-pressed="false" data-ui-copy>Off</button>
             </div>
           </div>
         </div>
       </section>
-      <section class="modal-layer player-rail-modal" id="subtitleModal" aria-label="Subtitles" hidden>
+      <section class="modal-layer player-rail-modal" id="subtitleModal" aria-label="Subtitles" hidden data-ui-copy>
         <div class="track-panel subtitle-rail-panel">
           <div class="track-header-row">
-            <div class="track-title track-header" id="subtitlePanelTitle">Subtitles</div>
+            <div class="track-title track-header" id="subtitlePanelTitle" data-ui-copy>Subtitles</div>
             <div class="panel-actions">
-              <button class="panel-button" id="subtitleCloseButton" type="button">Close</button>
+              <button class="panel-button" id="subtitleCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="filter-row" id="subtitleSlotTabs" role="tablist" hidden>
-            <button class="filter-chip selected" id="subtitlePrimaryTab" role="tab" aria-selected="true" type="button">Primary</button>
-            <button class="filter-chip" id="subtitleSecondaryTab" role="tab" aria-selected="false" type="button">Secondary</button>
+            <button class="filter-chip selected" id="subtitlePrimaryTab" role="tab" aria-selected="true" type="button" data-ui-copy>Primary</button>
+            <button class="filter-chip" id="subtitleSecondaryTab" role="tab" aria-selected="false" type="button" data-ui-copy>Secondary</button>
           </div>
           <div class="filter-row subtitle-tab-filter" id="subtitleTabFilter">
-            <button class="filter-chip selected" id="subtitleTabSubtitlesBtn" type="button">Subtitles</button>
-            <button class="filter-chip" id="subtitleTabCustomizationBtn" type="button">Customization</button>
-            <button class="filter-chip subtitle-import-btn" id="subtitleImportBtn" type="button">Import</button>
+            <button class="filter-chip selected" id="subtitleTabSubtitlesBtn" type="button" data-ui-copy>Subtitles</button>
+            <button class="filter-chip" id="subtitleTabCustomizationBtn" type="button" data-ui-copy>Customization</button>
+            <button class="filter-chip subtitle-import-btn" id="subtitleImportBtn" type="button" data-ui-copy>Import</button>
           </div>
           <div class="subtitle-rails">
             <section class="subtitle-rail subtitle-language-rail">
-              <div class="subtitle-rail-title" id="subtitleLanguageRailTitle">Languages</div>
+              <div class="subtitle-rail-title" id="subtitleLanguageRailTitle" data-ui-copy>Languages</div>
               <div class="track-list" id="subtitleTrackList"></div>
             </section>
             <section class="subtitle-rail subtitle-options-rail">
               <div class="subtitle-rail-header">
-                <div class="subtitle-rail-title" id="subtitleOptionsRailTitle">Subtitles</div>
-                <button class="panel-button subtitle-import-btn-official" id="subtitleImportBtnOfficial" type="button">Import</button>
+                <div class="subtitle-rail-title" id="subtitleOptionsRailTitle" data-ui-copy>Subtitles</div>
+                <button class="panel-button subtitle-import-btn-official" id="subtitleImportBtnOfficial" type="button" data-ui-copy>Import</button>
               </div>
               <div class="track-list" id="addonSubtitleList"></div>
             </section>
             <section class="subtitle-rail subtitle-style-rail" id="subtitleStyleRail" hidden>
-              <div class="subtitle-rail-title" id="subtitleStyleRailTitle">Style</div>
+              <div class="subtitle-rail-title" id="subtitleStyleRailTitle" data-ui-copy>Style</div>
               <div class="style-panel" id="subtitleStylePanel">
                 <div class="style-card">
                   <div class="style-section">
-                    <span class="style-label" id="subtitleDelayLabel">Subtitle Delay</span>
+                    <span class="style-label" id="subtitleDelayLabel" data-ui-copy>Subtitle Delay</span>
                     <div class="style-control-row">
                       <div class="stepper">
                         <button class="round-step" id="subtitleDelayMinus" type="button">-</button>
                         <span class="stepper-value" id="subtitleDelayValue">+0.000s</span>
                         <button class="round-step" id="subtitleDelayPlus" type="button">+</button>
                       </div>
-                      <button class="panel-button" id="subtitleDelayReset" type="button">Reset</button>
+                      <button class="panel-button" id="subtitleDelayReset" type="button" data-ui-copy>Reset</button>
                     </div>
                   </div>
                   <div class="style-section">
-                    <span class="style-label" id="fontSizeLabel">Font Size</span>
+                    <span class="style-label" id="fontSizeLabel" data-ui-copy>Font Size</span>
                     <div class="stepper">
                       <button class="round-step" id="fontSizeMinus" type="button">-</button>
                       <span class="stepper-value" id="fontSizeValue">10sp</span>
@@ -860,7 +860,7 @@
                     </div>
                   </div>
                   <div class="style-section">
-                    <span class="style-label" id="bottomOffsetLabel">Bottom Offset</span>
+                    <span class="style-label" id="bottomOffsetLabel" data-ui-copy>Bottom Offset</span>
                     <div class="stepper">
                       <button class="round-step" id="bottomOffsetMinus" type="button">-</button>
                       <span class="stepper-value" id="bottomOffsetValue">20</span>
@@ -868,59 +868,59 @@
                     </div>
                   </div>
                   <div class="style-section style-toggle-section">
-                    <span class="style-label" id="customSubtitleStyleLabel">Use custom styling</span>
-                    <button class="panel-button" id="customSubtitleStyleToggle" type="button" aria-pressed="true">On</button>
+                    <span class="style-label" id="customSubtitleStyleLabel" data-ui-copy>Use custom styling</span>
+                    <button class="panel-button" id="customSubtitleStyleToggle" type="button" aria-pressed="true" data-ui-copy>On</button>
                   </div>
                   <div class="custom-subtitle-style-controls" id="customSubtitleStyleControls">
                     <div class="style-section">
-                      <span class="style-label" id="fontLabel">Font</span>
+                      <span class="style-label" id="fontLabel" data-ui-copy>Font</span>
                       <div class="stepper">
                         <button class="round-step" id="fontMinus" type="button">-</button>
                         <button class="panel-button stepper-value wide" id="fontValue" type="button">Arial</button>
                         <button class="round-step" id="fontPlus" type="button">+</button>
                       </div>
-                      <button class="panel-button subtitle-font-manager-button" id="subtitleFontManager" type="button">Import font</button>
+                      <button class="panel-button subtitle-font-manager-button" id="subtitleFontManager" type="button" data-ui-copy>Import font</button>
                     </div>
                     <div class="style-section">
-                      <span class="style-label" id="boldLabel">Bold</span>
-                      <button class="panel-button" id="boldToggle" type="button">Off</button>
+                      <span class="style-label" id="boldLabel" data-ui-copy>Bold</span>
+                      <button class="panel-button" id="boldToggle" type="button" data-ui-copy>Off</button>
                     </div>
                     <div class="style-section">
                       <div class="style-header-row">
-                        <span class="style-label" id="subtitleColorLabel">Color</span>
-                        <button class="panel-button small" id="subtitleColorCustomToggle" type="button">Custom</button>
+                        <span class="style-label" id="subtitleColorLabel" data-ui-copy>Color</span>
+                        <button class="panel-button small" id="subtitleColorCustomToggle" type="button" data-ui-copy>Custom</button>
                       </div>
                       <div class="swatch-row" id="subtitleColorSwatches"></div>
                       <div class="custom-color-picker" id="subtitleTextColorPicker" hidden>
                         <div class="slider-row">
                           <div class="slider-header">
-                            <span>Hue</span>
+                            <span data-ui-copy>Hue</span>
                             <span id="subtitleTextHueValue">0°</span>
                           </div>
                           <input type="range" min="0" max="359" value="0" class="color-slider hue-slider" id="subtitleTextHueSlider" />
                         </div>
                         <div class="slider-row">
                           <div class="slider-header">
-                            <span>Saturation</span>
+                            <span data-ui-copy>Saturation</span>
                             <span id="subtitleTextSatValue">100%</span>
                           </div>
                           <input type="range" min="0" max="100" value="100" class="color-slider sat-slider" id="subtitleTextSatSlider" />
                         </div>
                         <div class="slider-row">
                           <div class="slider-header">
-                            <span>Brightness</span>
+                            <span data-ui-copy>Brightness</span>
                             <span id="subtitleTextBriValue">100%</span>
                           </div>
                           <input type="range" min="0" max="100" value="100" class="color-slider bri-slider" id="subtitleTextBriSlider" />
                         </div>
                         <div class="hex-row">
-                          <span>Hex</span>
+                          <span data-ui-copy>Hex</span>
                           <input type="text" class="color-hex-input" id="subtitleTextHexInput" placeholder="#FFFFFF" maxlength="7" />
                         </div>
                       </div>
                     </div>
                     <div class="style-section">
-                      <span class="style-label" id="textOpacityLabel">Text Opacity</span>
+                      <span class="style-label" id="textOpacityLabel" data-ui-copy>Text Opacity</span>
                       <div class="stepper">
                         <button class="round-step" id="textOpacityMinus" type="button">-</button>
                         <span class="stepper-value" id="textOpacityValue">100%</span>
@@ -928,49 +928,49 @@
                       </div>
                     </div>
                     <div class="style-section">
-                      <span class="style-label" id="outlineEffectLabel">Outline Style</span>
+                      <span class="style-label" id="outlineEffectLabel" data-ui-copy>Outline Style</span>
                       <div class="stepper">
                         <button class="round-step" id="outlineEffectMinus" type="button">-</button>
-                        <span class="stepper-value extra-wide" id="outlineEffectValue">Classic Outline</span>
+                        <span class="stepper-value extra-wide" id="outlineEffectValue" data-ui-copy>Classic Outline</span>
                         <button class="round-step" id="outlineEffectPlus" type="button">+</button>
                       </div>
                     </div>
                     <div class="style-section" id="outlineColorSection">
                       <div class="style-header-row">
-                        <span class="style-label" id="outlineColorLabel">Outline Color</span>
-                        <button class="panel-button small" id="subtitleOutlineCustomToggle" type="button">Custom</button>
+                        <span class="style-label" id="outlineColorLabel" data-ui-copy>Outline Color</span>
+                        <button class="panel-button small" id="subtitleOutlineCustomToggle" type="button" data-ui-copy>Custom</button>
                       </div>
                       <div class="swatch-row" id="outlineColorSwatches"></div>
                       <div class="custom-color-picker" id="subtitleOutlineColorPicker" hidden>
                         <div class="slider-row">
                           <div class="slider-header">
-                            <span>Hue</span>
+                            <span data-ui-copy>Hue</span>
                             <span id="subtitleOutlineHueValue">0°</span>
                           </div>
                           <input type="range" min="0" max="359" value="0" class="color-slider hue-slider" id="subtitleOutlineHueSlider" />
                         </div>
                         <div class="slider-row">
                           <div class="slider-header">
-                            <span>Saturation</span>
+                            <span data-ui-copy>Saturation</span>
                             <span id="subtitleOutlineSatValue">0%</span>
                           </div>
                           <input type="range" min="0" max="100" value="0" class="color-slider sat-slider" id="subtitleOutlineSatSlider" />
                         </div>
                         <div class="slider-row">
                           <div class="slider-header">
-                            <span>Brightness</span>
+                            <span data-ui-copy>Brightness</span>
                             <span id="subtitleOutlineBriValue">0%</span>
                           </div>
                           <input type="range" min="0" max="100" value="0" class="color-slider bri-slider" id="subtitleOutlineBriSlider" />
                         </div>
                         <div class="hex-row">
-                          <span>Hex</span>
+                          <span data-ui-copy>Hex</span>
                           <input type="text" class="color-hex-input" id="subtitleOutlineHexInput" placeholder="#000000" maxlength="7" />
                         </div>
                       </div>
                     </div>
                     <div class="style-section" id="outlineOpacitySection">
-                      <span class="style-label" id="outlineOpacityLabel">Outline Opacity</span>
+                      <span class="style-label" id="outlineOpacityLabel" data-ui-copy>Outline Opacity</span>
                       <div class="stepper">
                         <button class="round-step" id="outlineOpacityMinus" type="button">-</button>
                         <span class="stepper-value" id="outlineOpacityValue">100%</span>
@@ -978,7 +978,7 @@
                       </div>
                     </div>
                     <div class="style-section" id="outlineThicknessSection">
-                      <span class="style-label" id="outlineThicknessLabel">Outline Thickness</span>
+                      <span class="style-label" id="outlineThicknessLabel" data-ui-copy>Outline Thickness</span>
                       <div class="stepper">
                         <button class="round-step" id="outlineThicknessMinus" type="button">-</button>
                         <span class="stepper-value" id="outlineThicknessValue">1</span>
@@ -987,16 +987,16 @@
                     </div>
                   </div>
                   <div class="style-section">
-                    <span class="style-label" id="autoSyncLabel">Auto Sync</span>
+                    <span class="style-label" id="autoSyncLabel" data-ui-copy>Auto Sync</span>
                     <div class="style-control-row">
-                      <button class="panel-button" id="autoSyncReload" type="button">Reload</button>
-                      <button class="panel-button" id="autoSyncCapture" type="button">Capture</button>
+                      <button class="panel-button" id="autoSyncReload" type="button" data-ui-copy>Reload</button>
+                      <button class="panel-button" id="autoSyncCapture" type="button" data-ui-copy>Capture</button>
                     </div>
                     <div class="stream-subtitle" id="autoSyncStatus"></div>
                     <div id="autoSyncCueList"></div>
                   </div>
                   <div class="style-section">
-                    <button class="panel-button" id="subtitleStyleReset" type="button">Reset Defaults</button>
+                    <button class="panel-button" id="subtitleStyleReset" type="button" data-ui-copy>Reset Defaults</button>
                   </div>
                 </div>
               </div>
@@ -1005,13 +1005,13 @@
         </div>
         <div class="subtitle-sync-status" id="subtitleSyncStatus" hidden></div>
       </section>
-      <section class="modal-layer player-side-modal" id="sourceModal" aria-label="Sources" hidden>
+      <section class="modal-layer player-side-modal" id="sourceModal" aria-label="Sources" hidden data-ui-copy>
         <div class="track-panel player-side-panel">
           <div class="track-header-row">
-            <div class="track-title" id="sourcePanelTitle">Sources</div>
+            <div class="track-title" id="sourcePanelTitle" data-ui-copy>Sources</div>
             <div class="panel-actions">
-              <button class="panel-button" id="sourceReloadButton" type="button">Reload</button>
-              <button class="panel-button" id="sourceCloseButton" type="button">Close</button>
+              <button class="panel-button" id="sourceReloadButton" type="button" data-ui-copy>Reload</button>
+              <button class="panel-button" id="sourceCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="panel-context-column">
@@ -1022,24 +1022,24 @@
           <div class="track-list" id="sourceList"></div>
         </div>
       </section>
-      <section class="modal-layer player-side-modal" id="chaptersModal" aria-label="Chapters" hidden>
+      <section class="modal-layer player-side-modal" id="chaptersModal" aria-label="Chapters" hidden data-ui-copy>
         <div class="track-panel player-side-panel">
           <div class="track-header-row">
-            <div class="track-title" id="chaptersPanelTitle">Chapters</div>
+            <div class="track-title" id="chaptersPanelTitle" data-ui-copy>Chapters</div>
             <div class="panel-actions">
-              <button class="panel-button" id="chaptersCloseButton" type="button">Close</button>
+              <button class="panel-button" id="chaptersCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="track-list" id="chapterList"></div>
         </div>
       </section>
-      <section class="modal-layer player-side-modal" id="episodesModal" aria-label="Episodes" hidden>
+      <section class="modal-layer player-side-modal" id="episodesModal" aria-label="Episodes" hidden data-ui-copy>
         <div class="track-panel player-side-panel">
           <div id="episodeListView">
             <div class="track-header-row">
-              <div class="track-title" id="episodesPanelTitle">Episodes</div>
+              <div class="track-title" id="episodesPanelTitle" data-ui-copy>Episodes</div>
               <div class="panel-actions">
-                <button class="panel-button" id="episodesCloseButton" type="button">Close</button>
+                <button class="panel-button" id="episodesCloseButton" type="button" data-ui-copy>Close</button>
               </div>
             </div>
             <div class="filter-row" id="seasonFilterList"></div>
@@ -1047,14 +1047,14 @@
           </div>
           <div id="episodeStreamsView" hidden>
             <div class="track-header-row">
-              <div class="track-title" id="streamsPanelTitle">Streams</div>
+              <div class="track-title" id="streamsPanelTitle" data-ui-copy>Streams</div>
               <div class="panel-actions">
-                <button class="panel-button" id="episodeStreamsCloseButton" type="button">Close</button>
+                <button class="panel-button" id="episodeStreamsCloseButton" type="button" data-ui-copy>Close</button>
               </div>
             </div>
             <div class="episode-stream-toolbar">
-              <button class="panel-button" id="episodeBackButton" type="button">Back</button>
-              <button class="panel-button" id="episodeReloadButton" type="button">Reload</button>
+              <button class="panel-button" id="episodeBackButton" type="button" data-ui-copy>Back</button>
+              <button class="panel-button" id="episodeReloadButton" type="button" data-ui-copy>Reload</button>
               <div class="panel-context-column">
                 <div class="panel-context" id="episodeStreamContextLabel"></div>
                 <div class="episode-meta-row" id="episodeStreamMetaRow" hidden></div>
@@ -1065,51 +1065,51 @@
           </div>
         </div>
       </section>
-      <section class="modal-layer" id="submitIntroModal" aria-label="Submit timestamps" hidden>
+      <section class="modal-layer" id="submitIntroModal" aria-label="Submit timestamps" hidden data-ui-copy>
         <div class="track-panel submit">
           <div class="track-header-row">
-            <div class="track-title" id="submitIntroPanelTitle">Submit Timestamps</div>
+            <div class="track-title" id="submitIntroPanelTitle" data-ui-copy>Submit Timestamps</div>
             <div class="panel-actions">
-              <button class="panel-button" id="submitIntroCloseButton" type="button">Close</button>
+              <button class="panel-button" id="submitIntroCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="intro-form">
             <div class="time-field-wrap">
-              <div class="form-label" id="segmentTypeLabel">SEGMENT TYPE</div>
+              <div class="form-label" id="segmentTypeLabel" data-ui-copy>SEGMENT TYPE</div>
               <div class="segment-row">
-                <button class="segment-button selected" id="segmentIntroButton" type="button" data-segment="intro">Intro</button>
-                <button class="segment-button" id="segmentRecapButton" type="button" data-segment="recap">Recap</button>
-                <button class="segment-button" id="segmentOutroButton" type="button" data-segment="outro">Outro</button>
+                <button class="segment-button selected" id="segmentIntroButton" type="button" data-segment="intro" data-ui-copy>Intro</button>
+                <button class="segment-button" id="segmentRecapButton" type="button" data-segment="recap" data-ui-copy>Recap</button>
+                <button class="segment-button" id="segmentOutroButton" type="button" data-segment="outro" data-ui-copy>Outro</button>
               </div>
             </div>
             <div class="time-field-row">
               <label class="time-field-wrap">
-                <span class="form-label" id="startTimeLabel">START TIME (MM:SS)</span>
+                <span class="form-label" id="startTimeLabel" data-ui-copy>START TIME (MM:SS)</span>
                 <input class="time-input" id="submitIntroStartInput" value="00:00" inputmode="decimal">
               </label>
-              <button class="capture-button" id="captureStartButton" type="button">Capture</button>
+              <button class="capture-button" id="captureStartButton" type="button" data-ui-copy>Capture</button>
             </div>
             <div class="time-field-row">
               <label class="time-field-wrap">
-                <span class="form-label" id="endTimeLabel">END TIME (MM:SS)</span>
+                <span class="form-label" id="endTimeLabel" data-ui-copy>END TIME (MM:SS)</span>
                 <input class="time-input" id="submitIntroEndInput" value="00:00" inputmode="decimal">
               </label>
-              <button class="capture-button" id="captureEndButton" type="button">Capture</button>
+              <button class="capture-button" id="captureEndButton" type="button" data-ui-copy>Capture</button>
             </div>
             <div class="submit-status" id="submitIntroStatus"></div>
             <div class="modal-actions">
-              <button class="panel-button" id="submitIntroCancelButton" type="button">Cancel</button>
-              <button class="panel-button primary" id="submitIntroSubmitButton" type="button">Submit</button>
+              <button class="panel-button" id="submitIntroCancelButton" type="button" data-ui-copy>Cancel</button>
+              <button class="panel-button primary" id="submitIntroSubmitButton" type="button" data-ui-copy>Submit</button>
             </div>
           </div>
         </div>
       </section>
-      <section class="modal-layer player-side-modal" id="partyModal" aria-label="Watch party" hidden>
+      <section class="modal-layer player-side-modal" id="partyModal" aria-label="Watch party" hidden data-ui-copy>
         <div class="track-panel player-side-panel party-panel">
           <div class="track-header-row">
-            <div class="track-title" id="partyPanelTitle">Watch party</div>
+            <div class="track-title" id="partyPanelTitle" data-ui-copy>Watch party</div>
             <div class="panel-actions">
-              <button class="panel-button" id="partyCloseButton" type="button">Close</button>
+              <button class="panel-button" id="partyCloseButton" type="button" data-ui-copy>Close</button>
             </div>
           </div>
           <div class="party-tabs" id="partyTabs" hidden>
@@ -1139,38 +1139,38 @@
             <div class="party-confirm-title" id="partyConfirmTitle"></div>
             <div class="party-confirm-message" id="partyConfirmMessage"></div>
             <div class="party-confirm-actions">
-              <button class="party-button" id="partyConfirmCancel" type="button">Cancel</button>
+              <button class="party-button" id="partyConfirmCancel" type="button" data-ui-copy>Cancel</button>
               <button class="party-button danger" id="partyConfirmAccept" type="button"></button>
             </div>
           </div>
         </div>
       </section>
-      <section class="modal-layer" id="subtitleFontModal" aria-label="Font" hidden>
+      <section class="modal-layer" id="subtitleFontModal" aria-label="Font" hidden data-ui-copy>
         <div class="track-panel font-picker-panel">
           <div class="track-header-row">
-            <div class="track-title" id="subtitleFontModalTitle">Font</div>
+            <div class="track-title" id="subtitleFontModalTitle" data-ui-copy>Font</div>
           </div>
           <div class="track-list" id="subtitleFontList"></div>
           <div class="stream-subtitle" id="subtitleFontHint"></div>
           <div class="stream-subtitle font-picker-error" id="subtitleFontError" hidden></div>
           <div class="panel-actions font-picker-actions">
-            <button class="panel-button" id="subtitleFontImport" type="button">Import font</button>
-            <button class="panel-button primary" id="subtitleFontDone" type="button">Done</button>
+            <button class="panel-button" id="subtitleFontImport" type="button" data-ui-copy>Import font</button>
+            <button class="panel-button primary" id="subtitleFontDone" type="button" data-ui-copy>Done</button>
           </div>
         </div>
       </section>
-      <section class="modal-layer" id="p2pConsentModal" aria-label="P2P streaming consent" hidden>
+      <section class="modal-layer" id="p2pConsentModal" aria-label="P2P streaming consent" hidden data-ui-copy>
         <div class="track-panel submit">
           <div class="track-header-row">
-            <div class="track-title" id="p2pConsentTitle">P2P Streaming</div>
+            <div class="track-title" id="p2pConsentTitle" data-ui-copy>P2P Streaming</div>
             <div class="panel-actions">
-              <button class="panel-button" id="p2pConsentCloseButton" type="button">Cancel</button>
+              <button class="panel-button" id="p2pConsentCloseButton" type="button" data-ui-copy>Cancel</button>
             </div>
           </div>
           <div class="consent-body" id="p2pConsentBody"></div>
           <div class="modal-actions">
-            <button class="panel-button" id="p2pConsentCancelButton" type="button">Cancel</button>
-            <button class="panel-button primary" id="p2pConsentEnableButton" type="button">Enable P2P</button>
+            <button class="panel-button" id="p2pConsentCancelButton" type="button" data-ui-copy>Cancel</button>
+            <button class="panel-button primary" id="p2pConsentEnableButton" type="button" data-ui-copy>Enable P2P</button>
           </div>
         </div>
       </section>
@@ -1179,7 +1179,8 @@
 
   <div class="debug-log-pill" id="debugLogPill" hidden><span class="debug-log-dot"></span>Logging</div>
 
-  <script src="loading-indicator.js"></script>
+  <script>/* __NUVIO_UI_COPY__ */</script>
+<script src="loading-indicator.js"></script>
   <script src="party.js"></script>
   <script src="controls.js"></script>
 </body>

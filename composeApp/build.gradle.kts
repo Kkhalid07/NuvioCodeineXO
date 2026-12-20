@@ -38,6 +38,9 @@ abstract class GenerateRuntimeConfigsTask : DefaultTask() {
     abstract val localPropertiesFile: RegularFileProperty
 
     @get:Input
+    abstract val isolatedWindows: Property<Boolean>
+
+    @get:Input
     abstract val appVersionName: Property<String>
 
     @get:Input
@@ -222,6 +225,7 @@ abstract class GenerateRuntimeConfigsTask : DefaultTask() {
                 |package com.nuvio.app.core.build
                 |
                 |object AppVersionConfig {
+                |    const val ISOLATED_WINDOWS = ${isolatedWindows.get()}
                 |    const val VERSION_NAME = "${appVersionName.get()}"
                 |    const val VERSION_CODE = ${appVersionCode.get()}
                 |    const val DESKTOP_VERSION_NAME = "${desktopAppVersionName.get()}"
@@ -558,9 +562,13 @@ fun runtimeConfigBoolean(key: String, default: Boolean): Boolean =
         else -> default
     }
 
+val isolatedWindowsBuild = System.getProperty("os.name").startsWith("Windows") &&
+    providers.gradleProperty("nuvio.arabicSettings").orNull == "true"
+
 val generateRuntimeConfigs = tasks.register<GenerateRuntimeConfigsTask>("generateRuntimeConfigs") {
     outputDir.set(generatedRuntimeConfigDir)
     localPropertiesFile.set(rootProject.layout.projectDirectory.file("local.properties"))
+    isolatedWindows.set(isolatedWindowsBuild)
     appVersionName.set(releaseAppVersionName)
     appVersionCode.set(releaseAppVersionCode)
     desktopAppVersionName.set(desktopReleaseVersionName)
@@ -823,6 +831,7 @@ val windowsPlayerBridgeCommand = if (missingWindowsPlayerBridgeInputs.isNotEmpty
         "/EHsc",
         "/std:c++17",
         "/LD",
+        if (isolatedWindowsBuild) "/DNUVIO_ISOLATED" else "/UNUVIO_ISOLATED",
         "/DUNICODE",
         "/D_UNICODE",
         "/DNOMINMAX",
@@ -891,6 +900,7 @@ val windowsPlayerBridgeCommand = if (missingWindowsPlayerBridgeInputs.isNotEmpty
 val buildWindowsPlayerBridge = tasks.register<Exec>("buildWindowsPlayerBridge") {
     notCompatibleWithConfigurationCache("Builds a host-local player bridge against WebView2 and libmpv for Windows.")
     enabled = isWindowsHost
+    inputs.property("isolatedWindows", isolatedWindowsBuild)
     inputs.file(windowsPlayerBridgeSource)
     inputs.file(layout.projectDirectory.file("src/desktopMain/native/windows/playback_buffer.h"))
     if (windowsWebView2IncludeDir.exists()) {
@@ -1336,6 +1346,7 @@ kotlin {
             )
             resources.srcDir(desktopSentryResourceDir)
             dependencies {
+                implementation("com.russhwolf:multiplatform-settings:1.3.0")
                 implementation(compose.desktop.currentOs)
                 if (!isWindowsHost) {
                     implementation(project(":composeMediaPlayer"))
@@ -1476,6 +1487,9 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage)
+            if (isolatedWindowsBuild) {
+                outputBaseDir.set(layout.buildDirectory.dir("compose/arabic"))
+            }
             packageName = "NuvioCodeineXO"
             packageVersion = desktopReleasePackageVersion
             vendor = "codeineXO"

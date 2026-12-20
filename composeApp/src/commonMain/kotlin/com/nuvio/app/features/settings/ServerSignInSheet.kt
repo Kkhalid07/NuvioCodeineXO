@@ -144,6 +144,7 @@ internal fun ServerSignInSheet(
             Spacer(modifier = Modifier.height(NuvioTokens.Space.s20))
             Column(verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s12)) {
                 OutlinedTextField(
+                    textStyle = technicalTextStyle(),
                     value = address,
                     onValueChange = {
                         address = it

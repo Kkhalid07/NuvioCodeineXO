@@ -69,6 +69,11 @@ private const val MacosDarkAquaAppearance = "NSAppearanceNameDarkAqua"
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main(args: Array<String>) {
+    if (com.nuvio.app.core.build.AppVersionConfig.ISOLATED_WINDOWS) {
+        val temp = com.nuvio.app.core.storage.DesktopStorage.cacheDir.resolve("Temp")
+        java.nio.file.Files.createDirectories(temp)
+        System.setProperty("java.io.tmpdir", temp.toString())
+    }
     if (!DesktopSingleInstanceController.startOrForward(args)) {
         return
     }

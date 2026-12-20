@@ -52,6 +52,7 @@ import com.nuvio.app.core.ui.NuvioToastController
 import com.nuvio.app.features.plugins.runtime.PluginRuntime
 import kotlinx.coroutines.launch
 import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.settings_local_provider_settings
 import nuvio.composeapp.generated.resources.action_refresh_all
 import nuvio.composeapp.generated.resources.addons_manifest_url_copied
 import nuvio.composeapp.generated.resources.plugins_badge_disabled
@@ -505,7 +506,7 @@ fun PluginsSettingsPageContent(
                                 }, modifier = Modifier.remoteNavigationTarget(shape = androidx.compose.foundation.shape.CircleShape)) {
                                     Icon(
                                         imageVector = Icons.Rounded.Settings,
-                                        contentDescription = "Provider settings",
+                                        contentDescription = stringResource(Res.string.settings_local_provider_settings),
                                         tint = MaterialTheme.colorScheme.primary,
                                     )
                                 }

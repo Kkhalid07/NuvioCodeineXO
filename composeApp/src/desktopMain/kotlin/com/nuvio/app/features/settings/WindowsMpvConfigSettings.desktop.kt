@@ -84,7 +84,7 @@ private fun WindowsMpvConfigEditor(title: String, onClose: () -> Unit) {
                 runtimeError = false
             },
             modifier = Modifier.fillMaxWidth().remoteTextInputGuard(),
-            textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+            textStyle = technicalTextStyle(MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)),
             enabled = !validating,
             isError = issues.isNotEmpty() || runtimeError,
             minLines = 4,

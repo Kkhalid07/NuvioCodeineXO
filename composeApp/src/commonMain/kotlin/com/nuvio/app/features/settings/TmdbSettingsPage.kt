@@ -294,6 +294,7 @@ private fun TmdbLanguageRow(
         }
 
         OutlinedTextField(
+            textStyle = technicalTextStyle(),
             value = draft,
             onValueChange = {
                 draft = it

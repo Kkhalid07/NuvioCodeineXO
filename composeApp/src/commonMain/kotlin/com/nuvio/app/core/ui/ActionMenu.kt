@@ -277,6 +277,7 @@ internal fun NuvioActionMenu(
                 val position = actionMenuPosition(
                     IntSize(constraints.maxWidth, constraints.maxHeight),
                     IntSize(panel.width, panel.height), margin, pointer, bounds,
+                    rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl,
                 )
                 layout(constraints.maxWidth, constraints.maxHeight) { panel.place(position) }
             }
@@ -302,10 +303,14 @@ internal fun actionMenuRowShape(index: Int, count: Int): Shape = RoundedCornerSh
 
 internal fun actionMenuPosition(
     window: IntSize, panel: IntSize, margin: Int, pointer: Offset?, card: Rect?,
+    rtl: Boolean = false,
 ): IntOffset {
     fun clamp(value: Float, extent: Int, viewport: Int) = value.roundToInt()
         .coerceIn(margin, (viewport - extent - margin).coerceAtLeast(margin))
     val x = when {
+        rtl && pointer != null -> if (pointer.x - panel.width >= margin) pointer.x - panel.width else pointer.x
+        rtl && card != null -> if (card.left - margin - panel.width >= margin) card.left - margin - panel.width
+            else card.right + margin
         pointer != null -> if (pointer.x + panel.width <= window.width - margin) pointer.x else pointer.x - panel.width
         card != null -> if (card.right + margin + panel.width <= window.width - margin) card.right + margin
             else card.left - margin - panel.width

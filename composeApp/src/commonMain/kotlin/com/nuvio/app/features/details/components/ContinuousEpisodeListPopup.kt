@@ -210,6 +210,9 @@ internal fun ContinuousEpisodeListPopup(
         properties = PopupProperties(focusable = true, dismissOnBackPress = true, dismissOnClickOutside = true),
     ) {
         BoxWithConstraints {
+            val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+            val towardEpisodes = if (rtl) Key.DirectionLeft else Key.DirectionRight
+            val towardSeasons = if (rtl) Key.DirectionRight else Key.DirectionLeft
             Row(
                 modifier = Modifier
                     .width(minOf(960.dp, (maxWidth - 32.dp).coerceAtLeast(0.dp)))
@@ -243,7 +246,7 @@ internal fun ContinuousEpisodeListPopup(
                                     })
                                     return@onPreviewKeyEvent true
                                 }
-                                Key.DirectionRight -> {
+                                towardEpisodes -> {
                                     if (event.type == KeyEventType.KeyDown) {
                                         val target = state.focusedIndex.takeIf { it in episodeIndices }
                                             ?: episodeIndices.firstOrNull()
@@ -251,16 +254,16 @@ internal fun ContinuousEpisodeListPopup(
                                     }
                                     return@onPreviewKeyEvent true
                                 }
-                                Key.DirectionLeft -> return@onPreviewKeyEvent true
+                                towardSeasons -> return@onPreviewKeyEvent true
                                 else -> return@onPreviewKeyEvent false
                             }
                         }
-                        if (event.key == Key.DirectionLeft) {
+                        if (event.key == towardSeasons) {
                             if (event.type == KeyEventType.KeyDown) focusSeason(seasons.indexOf(
                                 entries.getOrNull(state.focusedIndex)?.season ?: activeSeason).coerceAtLeast(0))
                             return@onPreviewKeyEvent true
                         }
-                        if (event.key == Key.DirectionRight) return@onPreviewKeyEvent true
+                        if (event.key == towardEpisodes) return@onPreviewKeyEvent true
                         if (episodeIndices.isEmpty()) return@onPreviewKeyEvent false
                         val ordinal = episodeIndices.indexOf(state.focusedIndex).coerceAtLeast(0)
                         val pageSize = state.scroll.layoutInfo.visibleItemsInfo.count { it.index in episodeIndices }.coerceAtLeast(1)

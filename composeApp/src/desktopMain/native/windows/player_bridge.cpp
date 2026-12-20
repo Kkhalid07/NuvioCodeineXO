@@ -558,6 +558,14 @@ std::string hresultMessage(const char *operation, HRESULT hr) {
     return builder.str();
 }
 
+#ifdef NUVIO_ISOLATED
+#define NUVIO_DATA_SUBDIR L"\\NuvioCodeineXO-Arabic\\"
+#define NUVIO_TEMP_PREFIX L"NuvioCodeineXO-Arabic_"
+#else
+#define NUVIO_DATA_SUBDIR L"\\NuvioCodeineXO\\"
+#define NUVIO_TEMP_PREFIX L"nuvio_"
+#endif
+
 std::wstring localAppDataDirectory(const wchar_t *name) {
     PWSTR localAppData = nullptr;
     HRESULT result = SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_CREATE, nullptr, &localAppData);
@@ -567,7 +575,7 @@ std::wstring localAppDataDirectory(const wchar_t *name) {
     }
     std::wstring directory(localAppData);
     CoTaskMemFree(localAppData);
-    directory += L"\\NuvioCodeineXO\\";
+    directory += NUVIO_DATA_SUBDIR;
     directory += name;
     int createResult = SHCreateDirectoryExW(nullptr, directory.c_str(), nullptr);
     if (createResult != ERROR_SUCCESS && createResult != ERROR_ALREADY_EXISTS && createResult != ERROR_FILE_EXISTS) {
@@ -670,7 +678,9 @@ struct MpvApi {
             candidates.push_back(moduleDir + L"\\libmpv-2.dll");
         }
         candidates.push_back(L"libmpv-2.dll");
+#ifndef NUVIO_ISOLATED
         candidates.push_back(L"C:\\Program Files (x86)\\NuvioCodeineXO\\app\\native\\libmpv-2.dll");
+#endif
         candidates.push_back(L"C:\\msys64\\ucrt64\\bin\\libmpv-2.dll");
 
         for (const std::wstring &candidate : candidates) {
@@ -875,7 +885,7 @@ static bool ensureVapourSynthLoaded() {
 static void logSvpEvent(const char *msg) {
     wchar_t appPath[MAX_PATH] = {0};
     if (SUCCEEDED(SHGetFolderPathW(NULL, CSIDL_APPDATA, NULL, 0, appPath))) {
-        std::wstring logFile = std::wstring(appPath) + L"\\NuvioCodeineXO\\svp.log";
+        std::wstring logFile = std::wstring(appPath) + NUVIO_DATA_SUBDIR L"svp.log";
         FILE *f = _wfopen(logFile.c_str(), L"a, ccs=UTF-8");
         if (f) {
             fwprintf(f, L"%S\n", msg);
@@ -3300,7 +3310,7 @@ private:
         OutputDebugStringA(("Nuvio player controls: " + diagnostic + "\n").c_str());
         wchar_t appPath[MAX_PATH] = {};
         if (SUCCEEDED(SHGetFolderPathW(nullptr, CSIDL_APPDATA, nullptr, 0, appPath))) {
-            const std::wstring path = std::wstring(appPath) + L"\\NuvioCodeineXO\\player-controls.log";
+            const std::wstring path = std::wstring(appPath) + NUVIO_DATA_SUBDIR L"player-controls.log";
             FILE *file = _wfopen(path.c_str(), L"a, ccs=UTF-8");
             if (file) {
                 SYSTEMTIME time = {};
@@ -4051,7 +4061,7 @@ private:
                 wchar_t tempPath[MAX_PATH];
                 if (GetTempPathW(MAX_PATH, tempPath)) {
                     std::wstring wideName = toWide(name.empty() ? "imported.srt" : name);
-                    std::wstring fullTempFile = std::wstring(tempPath) + L"nuvio_" + wideName;
+                    std::wstring fullTempFile = std::wstring(tempPath) + NUVIO_TEMP_PREFIX + wideName;
                     FILE *fp = _wfopen(fullTempFile.c_str(), L"wb");
                     if (fp) {
                         fwrite(content.data(), 1, content.size(), fp);

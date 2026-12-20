@@ -764,7 +764,7 @@ internal fun settingsSearchEntries(
                             "custom-mpv-config",
                             stringResource(Res.string.settings_playback_mpv_config),
                             stringResource(Res.string.settings_playback_mpv_config_description),
-                            sectionOverride = "Video Enhancements",
+                            sectionOverride = stringResource(Res.string.settings_local_enhancements),
                         ),
                     )
                 }
@@ -1201,8 +1201,8 @@ internal fun settingsSearchEntries(
         row(SettingsPage.PlaybackVideo, "rtx-hdr", stringResource(Res.string.settings_playback_nvidia_rtx_hdr), rtxSection)
     }
     if (RemoteServer.platform != null) {
-        listOf("remote-phone" to "Phone Remote", "remote-port" to "Remote Port", "remote-qr" to stringResource(Res.string.compose_settings_remote_generate_qr_code))
-            .forEach { (key, title) -> row(SettingsPage.Remote, key, title, "Remote") }
+        listOf("remote-phone" to stringResource(Res.string.settings_local_phone), "remote-port" to stringResource(Res.string.settings_local_remote_port), "remote-qr" to stringResource(Res.string.compose_settings_remote_generate_qr_code))
+            .forEach { (key, title) -> row(SettingsPage.Remote, key, title, stringResource(Res.string.compose_settings_page_remote)) }
     }
 
     // Discord Rich Presence lives on Advanced (and the CodeineXO page on desktop).

@@ -1,5 +1,14 @@
 package com.nuvio.app.features.player.desktop
 
+import nuvio.composeapp.generated.resources.ui_player_closing
+import nuvio.composeapp.generated.resources.ui_player_starting
+import nuvio.composeapp.generated.resources.ui_player_controls
+import nuvio.composeapp.generated.resources.ui_player_svp_unavailable
+import nuvio.composeapp.generated.resources.ui_player_svp_required
+import nuvio.composeapp.generated.resources.ui_player_svp_failed
+import nuvio.composeapp.generated.resources.ui_player_shutdown
+import nuvio.composeapp.generated.resources.ui_player_shutdown_failure
+import nuvio.composeapp.generated.resources.ui_player_shutdown_timeout
 import androidx.compose.ui.graphics.Color
 import co.touchlab.kermit.Logger
 import com.nuvio.app.features.player.AnimeShaderProvider
@@ -559,7 +568,7 @@ internal class NativePlayerController(
                         } else {
                             log.w { "attach aborted because previous native teardown exceeded ${TEARDOWN_WAIT_MS}ms" }
                             if (!releaseRequested && pendingSource === pending) {
-                                pending.onError("Previous player is still shutting down. Please try again.")
+                                pending.onError(com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_closing))
                             }
                         }
                     }
@@ -614,7 +623,7 @@ internal class NativePlayerController(
                     current == null -> Unit
                     !capturedCreatesRemain -> attachPending()
                     current !== pendingAtWaitStart -> attachPending()
-                    else -> current.onError("Previous player is still starting. Please try again.")
+                    else -> current.onError(com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_starting))
                 }
             }
         }, "nuvio-player-create-wait").apply { isDaemon = true }
@@ -1495,7 +1504,7 @@ internal class NativePlayerController(
 
     private fun takeScreenshot() {
         val current = handle
-        val directory = java.io.File(PicturesFolder.directory, "NuvioCodeineXO")
+        val directory = java.io.File(PicturesFolder.directory, com.nuvio.app.core.storage.DesktopStorage.APP_DIR_NAME)
         val safeTitle = controlsState.title.replace(Regex("[\\\\/:*?\"<>|]"), "").trim().take(60).ifEmpty { "screenshot" }
         val stamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
         val file = java.io.File(directory, "$safeTitle-$stamp.png")
@@ -1526,14 +1535,14 @@ internal class NativePlayerController(
             }
             "controlsUnavailable" -> {
                 log.e { "Player controls initialization failed HRESULT=${value.toLong()} handle=$handle" }
-                pendingSource?.onError("Player controls could not be loaded. Please reopen the player.")
+                pendingSource?.onError(com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_controls))
             }
             "svp_unavailable" -> {
                 log.w { "SVP unavailable: VapourSynth runtime is missing." }
                 controlsState = controlsState.copy(
                     notificationMessage = if (DesktopHostOs.current == DesktopHostOs.WINDOWS)
-                        "Motion smoothing is unavailable. Check its status in Settings."
-                    else "Motion Smoothing requires VapourSynth or SVP 4 to be installed.",
+                        com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_svp_unavailable)
+                    else com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_svp_required),
                     notificationToken = System.currentTimeMillis()
                 )
                 overrideSvpProfile = "off"
@@ -1545,7 +1554,7 @@ internal class NativePlayerController(
             "svp_error" -> {
                 log.w { "SVP error occurred during script execution." }
                 controlsState = controlsState.copy(
-                    notificationMessage = "Motion Smoothing error occurred. Disabled SVP.",
+                    notificationMessage = com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_svp_failed),
                     notificationToken = System.currentTimeMillis()
                 )
                 overrideSvpProfile = "off"
@@ -1667,8 +1676,8 @@ internal class NativePlayerController(
                 if (mode != 0 && !runCatching { NativePlayerBridge.isSvpAvailable() }.getOrDefault(false)) {
                     controlsState = controlsState.copy(
                         notificationMessage = if (DesktopHostOs.current == DesktopHostOs.WINDOWS)
-                            "Motion smoothing is unavailable. Check its status in Settings."
-                        else "Motion Smoothing requires VapourSynth or SVP 4 to be installed.",
+                            com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_svp_unavailable)
+                        else com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_svp_required),
                         notificationToken = System.currentTimeMillis()
                     )
                     overrideSvpProfile = "off"
@@ -2137,7 +2146,7 @@ internal class NativePlayerController(
                     active ?: Thread.currentThread()
                 }
                 active != null && releaseTimedOut -> {
-                    immediateFailure = "Native player is still shutting down. Please retry or quit Nuvio."
+                    immediateFailure = com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_shutdown)
                     active
                 }
                 else -> {
@@ -2159,7 +2168,7 @@ internal class NativePlayerController(
                         runCatching { nativeDispose(current) }
                             .onSuccess { log.d { "pre-navigation dispose completed handle=$current" } }
                             .onFailure { error ->
-                                failureMessage = "Native player shutdown failed. Quit Nuvio before removing the player."
+                                failureMessage = com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_shutdown_failure)
                                 log.w(error) { "pre-navigation dispose failed handle=$current" }
                             }
                         releaseParallelProxy(current)
@@ -2220,7 +2229,7 @@ internal class NativePlayerController(
             SwingUtilities.invokeLater {
                 callbacks.forEach { pending ->
                     runCatching {
-                        pending.onFailed("Native player shutdown timed out. Please retry or quit Nuvio.")
+                        pending.onFailed(com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_shutdown_timeout))
                     }.onFailure { error -> log.w(error) { "release timeout callback failed" } }
                 }
             }
@@ -2337,7 +2346,7 @@ internal class NativePlayerController(
 
     private fun recordTerminalDisposeFailure(error: Throwable, operation: String, nativeHandle: Long) {
         synchronized(lifecycleLock) {
-            terminalReleaseFailure = "Native player shutdown failed. Quit Nuvio before removing the player."
+            terminalReleaseFailure = com.nuvio.app.core.i18n.playerMessage(nuvio.composeapp.generated.resources.Res.string.ui_player_shutdown_failure)
         }
         log.w(error) { "$operation dispose failed handle=$nativeHandle" }
     }

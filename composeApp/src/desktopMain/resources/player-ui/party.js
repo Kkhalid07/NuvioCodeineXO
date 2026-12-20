@@ -192,7 +192,7 @@ const updatePartyBadge = (badge, count) => {
 
 const renderPartyChrome = () => {
   const party = currentParty();
-  const title = partyLabel("title", "Watch party");
+  const title = partyLabel("title", uiCopy["Watch party"]);
   partyButton.hidden = !party.available;
   partyButton.classList.toggle("party-active", Boolean(party.active));
   partyButton.setAttribute("aria-label", title);
@@ -253,7 +253,7 @@ const showPartyConfirm = ({ title, message, confirmLabel, danger, onConfirm }) =
   partyConfirmTitle.textContent = title || "";
   partyConfirmMessage.textContent = message || "";
   partyConfirmMessage.hidden = !message;
-  partyConfirmCancel.textContent = partyLabel("cancel", "Cancel");
+  partyConfirmCancel.textContent = partyLabel("cancel", uiCopy["Cancel"]);
   partyConfirmAccept.textContent = confirmLabel || "";
   partyConfirmAccept.classList.toggle("danger", Boolean(danger));
   partyConfirmAccept.classList.toggle("primary", !danger);
@@ -655,10 +655,10 @@ const sendPartyChatMessage = () => {
 };
 
 const renderPartyChat = visible => {
-  partyChatInput.placeholder = partyLabel("chatPlaceholder", "Message");
-  partyChatSend.setAttribute("aria-label", partyLabel("chatSend", "Send"));
-  partyChatSend.title = partyLabel("chatSend", "Send");
-  partyChatNewLabel.textContent = partyLabel("chatNewMessages", "New messages");
+  partyChatInput.placeholder = partyLabel("chatPlaceholder", uiCopy["Message"]);
+  partyChatSend.setAttribute("aria-label", partyLabel("chatSend", uiCopy["Send"]));
+  partyChatSend.title = partyLabel("chatSend", uiCopy["Send"]);
+  partyChatNewLabel.textContent = partyLabel("chatNewMessages", uiCopy["New messages"]);
   partyChatEmptyTitle.textContent = partyLabel("chatEmptyTitle");
   partyChatEmptyMessage.textContent = partyLabel("chatEmptyMessage");
   const chat = currentPartyChat();
@@ -688,8 +688,8 @@ const renderPartyTabs = () => {
     return;
   }
   const chat = partyTab === "chat";
-  partyTabParty.firstElementChild.textContent = partyLabel("tabParty", "Party");
-  partyTabChat.firstElementChild.textContent = partyLabel("tabChat", "Chat");
+  partyTabParty.firstElementChild.textContent = partyLabel("tabParty", uiCopy["Party"]);
+  partyTabChat.firstElementChild.textContent = partyLabel("tabChat", uiCopy["Chat"]);
   partyTabParty.classList.toggle("selected", !chat);
   partyTabChat.classList.toggle("selected", chat);
   partyTabParty.setAttribute("aria-selected", String(!chat));
@@ -721,8 +721,8 @@ const partyPanelSignature = party => JSON.stringify({
 });
 
 const renderPartyModal = () => {
-  partyPanelTitle.textContent = partyLabel("title", "Watch party");
-  partyCloseButton.textContent = partyLabel("close", "Close");
+  partyPanelTitle.textContent = partyLabel("title", uiCopy["Watch party"]);
+  partyCloseButton.textContent = partyLabel("close", uiCopy["Close"]);
   const party = currentParty();
   renderPartyTabs();
   const chatTab = Boolean(party.active) && partyTab === "chat";

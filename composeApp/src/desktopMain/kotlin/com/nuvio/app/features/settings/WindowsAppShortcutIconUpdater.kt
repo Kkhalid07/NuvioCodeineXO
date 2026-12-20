@@ -1,5 +1,6 @@
 package com.nuvio.app.features.settings
 
+import com.nuvio.app.core.storage.DesktopStorage.APP_DIR_NAME
 import com.nuvio.app.features.player.desktop.DesktopHostOs
 import java.nio.file.Files
 import java.nio.file.Path
@@ -22,7 +23,7 @@ internal object WindowsAppShortcutIconUpdater {
         runCatching {
             val resource = "icons/app-icon-${icon.key}-transparent.ico"
             val localAppData = knownFolder("LocalApplicationData") ?: return@runCatching
-            val iconDirectory = localAppData.resolve("NuvioCodeineXO/icons")
+            val iconDirectory = localAppData.resolve("${APP_DIR_NAME}/icons")
             Files.createDirectories(iconDirectory)
             val iconFile = iconDirectory.resolve("app-icon-${icon.key}-transparent.ico")
             Thread.currentThread().contextClassLoader.getResourceAsStream(resource)?.use { input ->
@@ -50,21 +51,21 @@ internal object WindowsAppShortcutIconUpdater {
         val commonPrograms = knownFolder("CommonPrograms")
 
         desktop?.let {
-            yield(it.resolve("NuvioCodeineXO.lnk"))
+            yield(it.resolve("${APP_DIR_NAME}.lnk"))
         }
         programs?.let {
-            yield(it.resolve("NuvioCodeineXO.lnk"))
-            yield(it.resolve("NuvioCodeineXO/NuvioCodeineXO.lnk"))
+            yield(it.resolve("${APP_DIR_NAME}.lnk"))
+            yield(it.resolve("${APP_DIR_NAME}/${APP_DIR_NAME}.lnk"))
         }
         applicationData?.let {
-            yield(it.resolve("Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/NuvioCodeineXO.lnk"))
+            yield(it.resolve("Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/${APP_DIR_NAME}.lnk"))
         }
         commonDesktop?.let {
-            yield(it.resolve("NuvioCodeineXO.lnk"))
+            yield(it.resolve("${APP_DIR_NAME}.lnk"))
         }
         commonPrograms?.let {
-            yield(it.resolve("NuvioCodeineXO/NuvioCodeineXO.lnk"))
-            yield(it.resolve("NuvioCodeineXO.lnk"))
+            yield(it.resolve("${APP_DIR_NAME}/${APP_DIR_NAME}.lnk"))
+            yield(it.resolve("${APP_DIR_NAME}.lnk"))
         }
     }
 

@@ -1,5 +1,7 @@
 package com.nuvio.app.features.player
 
+import nuvio.composeapp.generated.resources.ui_player_opacity
+import nuvio.composeapp.generated.resources.ui_player_sample
 import com.nuvio.app.core.ui.remoteNavigationTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -215,7 +217,7 @@ fun SubtitleCustomColorPicker(
 
         if (showAlpha) {
             ColorChannelSlider(
-                title = "Opacity",
+                title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.ui_player_opacity),
                 enabled = enabled,
                 value = selectedColor.alpha,
                 valueLabel = "${(selectedColor.alpha * 100).roundToInt()}%",
@@ -330,7 +332,7 @@ private fun SubtitleLivePreviewCard(
             if (showShadow) {
                 val shadowOffset = (outlineWidth + 1).dp
                 Text(
-                    text = "Sample Subtitle Text 123",
+                    text = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.ui_player_sample),
                     fontSize = 18.sp,
                     fontFamily = fontFamily,
                     fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
@@ -345,7 +347,7 @@ private fun SubtitleLivePreviewCard(
                 val strokeWidth = (outlineWidth * 2.5f).coerceAtLeast(4f)
                 Box(modifier = Modifier.blur(radius = glowBlur)) {
                     Text(
-                        text = "Sample Subtitle Text 123",
+                        text = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.ui_player_sample),
                         fontSize = 18.sp,
                         fontFamily = fontFamily,
                         fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
@@ -359,7 +361,7 @@ private fun SubtitleLivePreviewCard(
             // Classic outline stroke layer
             if (showOutline) {
                 Text(
-                    text = "Sample Subtitle Text 123",
+                    text = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.ui_player_sample),
                     fontSize = 18.sp,
                     fontFamily = fontFamily,
                     fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
@@ -371,7 +373,7 @@ private fun SubtitleLivePreviewCard(
             }
             // Foreground text layer
             Text(
-                text = "Sample Subtitle Text 123",
+                text = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.ui_player_sample),
                 fontSize = 18.sp,
                 fontFamily = fontFamily,
                 fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,

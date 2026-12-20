@@ -2393,3 +2393,18 @@
 .player.ui-codeinexo .playback-status .live-chip {
   display: none !important;
 }
+
+html:lang(ar) .player.ui-codeinexo .codeine-menu-action { text-align: start; }
+html:lang(ar) .player.ui-codeinexo .codeine-menu-keys { margin-left: 0; margin-right: auto; }
+html:lang(ar) .player.ui-codeinexo #subtitleModal {
+  --cx-panel-width: clamp(520px, 42vw, 640px);
+  --cx-subtitle-language-col: min(42%, clamp(176px, 15vw, 224px));
+}
+html:lang(ar) .player.ui-codeinexo #subtitleModal .subtitle-tab-filter .subtitle-import-btn {
+  margin-left: 0;
+  margin-inline-start: auto;
+}
+html:lang(ar) .player.ui-codeinexo #subtitleModal .subtitle-sync-status :is(.subtitle-sync-status-title, .subtitle-sync-status-label) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

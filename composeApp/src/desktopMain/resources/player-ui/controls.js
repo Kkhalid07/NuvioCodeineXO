@@ -1,3 +1,10 @@
+// Keep the player surface and transport in physical order.
+const rtlMenus = document.documentElement.lang === "ar";
+if (rtlMenus) {
+  document.querySelectorAll(".track-panel, .party-confirm-card, .codeine-menu-items, .playback-stats-overlay, .next-episode-card")
+    .forEach(panel => { panel.dir = "rtl"; });
+}
+
 const root = document.getElementById("playerRoot");
 const seek = document.getElementById("seek");
 const positionLabel = document.getElementById("position");
@@ -392,12 +399,12 @@ let state = {
   streamTitle: "",
   providerName: "",
   pauseOverlayEnabled: true,
-  pauseOverlayWatchingLabel: "You're watching",
+  pauseOverlayWatchingLabel: uiCopy["You're watching"],
   pauseOverlayLogo: "",
   pauseOverlayEpisodeInfo: "",
   pauseOverlayEpisodeTitle: "",
   pauseOverlayDescription: "",
-  resizeModeLabel: "Fit",
+  resizeModeLabel: uiCopy["Fit"],
   playbackSpeedLabel: "1x",
   animeUpscalerEnabled: false,
   animeUpscalerModeIndex: 0,
@@ -409,89 +416,89 @@ let state = {
   isFullscreen: false,
   volumeLevel: null,
   maxVolumeLevel: 2,
-  subtitlesLabel: "Subs",
-  audioLabel: "Audio",
-  sourcesLabel: "Sources",
-  episodesLabel: "Episodes",
-  externalPlayerLabel: "External",
-  playLabel: "Play",
-  pauseLabel: "Pause",
-  toastPlayingLabel: "Playing",
-  toastPausedLabel: "Paused",
-  toastOnLabel: "On",
-  toastOffLabel: "Off",
-  toastAudioLabel: "Audio",
-  toastSubtitlesLabel: "Subtitles",
-  toastNoAudioTracksLabel: "No audio tracks available",
-  toastNoSubtitlesLabel: "No subtitles available",
-  closeLabel: "Close player",
-  lockLabel: "Lock player controls",
-  muteLabel: "Mute",
-  unmuteLabel: "Unmute",
-  showRemainingTimeLabel: "Show remaining time",
-  showElapsedTimeLabel: "Show elapsed time",
-  unlockLabel: "Unlock player controls",
-  submitIntroLabel: "Submit Intro",
-  videoSettingsLabel: "Video settings",
-  playbackErrorTitle: "Playback error",
+  subtitlesLabel: uiCopy["Subs"],
+  audioLabel: uiCopy["Audio"],
+  sourcesLabel: uiCopy["Sources"],
+  episodesLabel: uiCopy["Episodes"],
+  externalPlayerLabel: uiCopy["External"],
+  playLabel: uiCopy["Play"],
+  pauseLabel: uiCopy["Pause"],
+  toastPlayingLabel: uiCopy["Playing"],
+  toastPausedLabel: uiCopy["Paused"],
+  toastOnLabel: uiCopy["On"],
+  toastOffLabel: uiCopy["Off"],
+  toastAudioLabel: uiCopy["Audio"],
+  toastSubtitlesLabel: uiCopy["Subtitles"],
+  toastNoAudioTracksLabel: uiCopy["No audio tracks available"],
+  toastNoSubtitlesLabel: uiCopy["No subtitles available"],
+  closeLabel: uiCopy["Close player"],
+  lockLabel: uiCopy["Lock player controls"],
+  muteLabel: uiCopy["Mute"],
+  unmuteLabel: uiCopy["Unmute"],
+  showRemainingTimeLabel: uiCopy["Show remaining time"],
+  showElapsedTimeLabel: uiCopy["Show elapsed time"],
+  unlockLabel: uiCopy["Unlock player controls"],
+  submitIntroLabel: uiCopy["Submit Intro"],
+  videoSettingsLabel: uiCopy["Video settings"],
+  playbackErrorTitle: uiCopy["Playback error"],
   playbackErrorMessage: "",
-  playbackErrorActionLabel: "Go back",
-  sourcesPanelTitle: "Sources",
-  episodesPanelTitle: "Episodes",
-  streamsPanelTitle: "Streams",
-  allFilterLabel: "All",
-  reloadLabel: "Reload",
-  backLabel: "Back",
-  panelCloseLabel: "Close",
-  cancelLabel: "Cancel",
-  playingLabel: "Playing",
-  noStreamsLabel: "No streams found",
-  noEpisodesLabel: "No episodes available",
-  submitIntroPanelTitle: "Submit Timestamps",
-  submitIntroSegmentTypeLabel: "SEGMENT TYPE",
-  submitIntroSegmentIntroLabel: "Intro",
-  submitIntroSegmentRecapLabel: "Recap",
-  submitIntroSegmentOutroLabel: "Outro",
-  submitIntroStartTimeLabel: "START TIME (MM:SS)",
-  submitIntroEndTimeLabel: "END TIME (MM:SS)",
-  submitIntroCaptureLabel: "Capture",
-  submitIntroSubmitLabel: "Submit",
-  p2pConsentTitle: "P2P Streaming",
+  playbackErrorActionLabel: uiCopy["Go back"],
+  sourcesPanelTitle: uiCopy["Sources"],
+  episodesPanelTitle: uiCopy["Episodes"],
+  streamsPanelTitle: uiCopy["Streams"],
+  allFilterLabel: uiCopy["All"],
+  reloadLabel: uiCopy["Reload"],
+  backLabel: uiCopy["Back"],
+  panelCloseLabel: uiCopy["Close"],
+  cancelLabel: uiCopy["Cancel"],
+  playingLabel: uiCopy["Playing"],
+  noStreamsLabel: uiCopy["No streams found"],
+  noEpisodesLabel: uiCopy["No episodes available"],
+  submitIntroPanelTitle: uiCopy["Submit Timestamps"],
+  submitIntroSegmentTypeLabel: uiCopy["SEGMENT TYPE"],
+  submitIntroSegmentIntroLabel: uiCopy["Intro"],
+  submitIntroSegmentRecapLabel: uiCopy["Recap"],
+  submitIntroSegmentOutroLabel: uiCopy["Outro"],
+  submitIntroStartTimeLabel: uiCopy["START TIME (MM:SS)"],
+  submitIntroEndTimeLabel: uiCopy["END TIME (MM:SS)"],
+  submitIntroCaptureLabel: uiCopy["Capture"],
+  submitIntroSubmitLabel: uiCopy["Submit"],
+  p2pConsentTitle: uiCopy["P2P Streaming"],
   p2pConsentBody: "",
-  p2pConsentEnableLabel: "Enable P2P",
-  p2pConsentCancelLabel: "Cancel",
-  audioTracksPanelTitle: "Audio Tracks",
-  noAudioTracksLabel: "No audio tracks available",
-  subtitlesPanelTitle: "Subtitles",
-  subtitleLanguagesLabel: "Languages",
-  subtitleBuiltInTabLabel: "Built-in",
-  subtitleAddonsTabLabel: "Addons",
-  subtitleStyleTabLabel: "Style",
-  customSubtitleStyleLabel: "Use custom styling",
-  forcedLabel: "Forced",
-  noneLabel: "None",
-  fetchSubtitlesLabel: "Tap to fetch subtitles",
-  subtitleDelayLabel: "Subtitle Delay",
-  resetLabel: "Reset",
-  autoSyncLabel: "Auto Sync",
-  reloadSmallLabel: "Reload",
-  captureLineLabel: "Capture",
-  selectAddonSubtitleFirstLabel: "Select an addon subtitle first",
-  loadingSubtitleLinesLabel: "Loading subtitle lines...",
-  fontSizeLabel: "Font Size",
-  fontLabel: "Font",
-  outlineEffectLabel: "Outline Style",
-  outlineLabel: "Outline",
-  outlineThicknessLabel: "Outline Thickness",
-  boldLabel: "Bold",
-  bottomOffsetLabel: "Bottom Offset",
-  colorLabel: "Color",
-  textOpacityLabel: "Text Opacity",
-  outlineColorLabel: "Outline Color",
-  noSubtitleLinesFoundLabel: "No subtitle lines found",
-  resetDefaultsLabel: "Reset Defaults",
-  onLabel: "On",
-  offLabel: "Off",
+  p2pConsentEnableLabel: uiCopy["Enable P2P"],
+  p2pConsentCancelLabel: uiCopy["Cancel"],
+  audioTracksPanelTitle: uiCopy["Audio Tracks"],
+  noAudioTracksLabel: uiCopy["No audio tracks available"],
+  subtitlesPanelTitle: uiCopy["Subtitles"],
+  subtitleLanguagesLabel: uiCopy["Languages"],
+  subtitleBuiltInTabLabel: uiCopy["Built-in"],
+  subtitleAddonsTabLabel: uiCopy["Addons"],
+  subtitleStyleTabLabel: uiCopy["Style"],
+  customSubtitleStyleLabel: uiCopy["Use custom styling"],
+  forcedLabel: uiCopy["Forced"],
+  noneLabel: uiCopy["None"],
+  fetchSubtitlesLabel: uiCopy["Tap to fetch subtitles"],
+  subtitleDelayLabel: uiCopy["Subtitle Delay"],
+  resetLabel: uiCopy["Reset"],
+  autoSyncLabel: uiCopy["Auto Sync"],
+  reloadSmallLabel: uiCopy["Reload"],
+  captureLineLabel: uiCopy["Capture"],
+  selectAddonSubtitleFirstLabel: uiCopy["Select an addon subtitle first"],
+  loadingSubtitleLinesLabel: uiCopy["Loading subtitle lines..."],
+  fontSizeLabel: uiCopy["Font Size"],
+  fontLabel: uiCopy["Font"],
+  outlineEffectLabel: uiCopy["Outline Style"],
+  outlineLabel: uiCopy["Outline"],
+  outlineThicknessLabel: uiCopy["Outline Thickness"],
+  boldLabel: uiCopy["Bold"],
+  bottomOffsetLabel: uiCopy["Bottom Offset"],
+  colorLabel: uiCopy["Color"],
+  textOpacityLabel: uiCopy["Text Opacity"],
+  outlineColorLabel: uiCopy["Outline Color"],
+  noSubtitleLinesFoundLabel: uiCopy["No subtitle lines found"],
+  resetDefaultsLabel: uiCopy["Reset Defaults"],
+  onLabel: uiCopy["On"],
+  offLabel: uiCopy["Off"],
   themeAccentColor: "#2f6fed",
   themeAccentGradientColors: [],
   themeAccentStrongColor: "#3c7bff",
@@ -525,17 +532,17 @@ let state = {
   openingMessage: "",
   openingProgress: null,
   skipPromptVisible: false,
-  skipPromptLabel: "Skip",
+  skipPromptLabel: uiCopy["Skip"],
   skipPromptStartMs: 0,
   skipPromptEndMs: 0,
   skipPromptDismissed: false,
   nextEpisodeVisible: false,
-  nextEpisodeHeaderLabel: "Next episode",
+  nextEpisodeHeaderLabel: uiCopy["Next episode"],
   nextEpisodeTitle: "",
   nextEpisodeThumbnail: "",
   nextEpisodeThumbnailBlurred: false,
   nextEpisodeStatus: "",
-  nextEpisodeActionLabel: "Play",
+  nextEpisodeActionLabel: uiCopy["Play"],
   nextEpisodePlayable: false,
   nextEpisodeIsFiller: false,
   nextEpisodeIsMixed: false,
@@ -645,11 +652,11 @@ const SubtitleFontOptions = [
   "Consolas"
 ];
 const SubtitleOutlineEffects = [
-  { id: "outline", label: "Classic Outline" },
-  { id: "soft_glow", label: "Glow" },
-  { id: "outline_shadow", label: "Halo" },
-  { id: "background_box", label: "Background Box" },
-  { id: "none", label: "None" }
+  { id: "outline", label: uiCopy["Classic Outline"] },
+  { id: "soft_glow", label: uiCopy["Glow"] },
+  { id: "outline_shadow", label: uiCopy["Halo"] },
+  { id: "background_box", label: uiCopy["Background Box"] },
+  { id: "none", label: uiCopy["None"] }
 ];
 let isScrubbing = false;
 let scrubPositionMs = 0;
@@ -765,8 +772,8 @@ let isPipLocked = false;
 const pipLockButton = document.getElementById("pipLockButton");
 const pipLockOverlay = document.getElementById("pipLockOverlay");
 const pipLockBadge = document.getElementById("pipLockBadge");
-const pipLockLabel = () => String(state.lockLabel || "Lock player controls").trim();
-const pipUnlockLabel = () => String(state.unlockLabel || "Unlock player controls").trim();
+const pipLockLabel = () => String(state.lockLabel || uiCopy["Lock player controls"]).trim();
+const pipUnlockLabel = () => String(state.unlockLabel || uiCopy["Unlock player controls"]).trim();
 const setTextContent = (element, text) => {
   const value = String(text ?? "");
   const only = element.firstChild;
@@ -851,7 +858,7 @@ const chromeInteractionSelector = [
 const toastLabel = (key, fallback) => String(state[key] || "").trim() || fallback;
 
 const NIGHT_MODE_LEVELS = ["off", "light", "medium", "strong"];
-const NIGHT_MODE_FALLBACK_LABELS = ["Off", "Light", "Medium", "Strong"];
+const NIGHT_MODE_FALLBACK_LABELS = [uiCopy["Off"], uiCopy["Light"], uiCopy["Medium"], uiCopy["Strong"]];
 const nightModeLevelLabel = index =>
   (state.audioNightModeLabels && state.audioNightModeLabels[index]) || NIGHT_MODE_FALLBACK_LABELS[index];
 
@@ -961,7 +968,7 @@ const send = (type, value = 0) => {
 const syncFullscreenButtons = () => {
   const isFullscreen = Boolean(state.isFullscreen);
   const icon = isFullscreen ? "#icon-fullscreen-exit" : "#icon-fullscreen";
-  const label = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
+  const label = isFullscreen ? uiCopy["Exit fullscreen"] : uiCopy["Enter fullscreen"];
   if (fullscreenIcon) setAttr(fullscreenIcon, "href", icon);
   if (openingFullscreenIcon) setAttr(openingFullscreenIcon, "href", icon);
   if (codeineFullscreenIcon) setAttr(codeineFullscreenIcon, "href", icon);
@@ -1009,7 +1016,7 @@ const showPlayerToast = (message, { durationMs = playerToastDurationMs, icon = n
 };
 
 const settingToastLabel = command => {
-  if (command === "resize") return state.resizeModeLabel || "Fit";
+  if (command === "resize") return state.resizeModeLabel || uiCopy["Fit"];
   if (command === "speed") return state.playbackSpeedLabel || "1x";
   return "";
 };
@@ -1046,14 +1053,14 @@ const syncVolumeControl = () => {
   const volumeFormat = state.volumeLevelLabelFormat || "";
   const label = percent === 0 ? mutedStr : volumeFormat.replace("%s", `${percent}%`).replace("%1$s", `${percent}%`);
   const iconHref = percent === 0 ? "#icon-volume-muted" : "#icon-volume";
-  const btnLabel = percent === 0 ? (state.unmuteLabel || "Unmute") : (state.muteLabel || "Mute");
+  const btnLabel = percent === 0 ? (state.unmuteLabel || uiCopy["Unmute"]) : (state.muteLabel || uiCopy["Mute"]);
 
   if (volumeControl && volumeSlider && volumeIcon) {
     volumeControl.style.setProperty("--volume-position", `${sliderPosition}%`);
     if (volumeSlider.max !== sliderMax) volumeSlider.max = sliderMax;
     volumeSlider.value = String(percent);
     volumeSlider.setAttribute("aria-label", label);
-    volumeSlider.setAttribute("aria-valuetext", percent > 100 ? `${percent}%, boosted` : `${percent}%`);
+    volumeSlider.setAttribute("aria-valuetext", percent > 100 ? `${percent}%, ${uiCopy["boosted"]}` : `${percent}%`);
     volumeIcon.setAttribute("href", iconHref);
     if (volumeButton) {
       volumeButton.setAttribute("aria-label", btnLabel);
@@ -1065,7 +1072,7 @@ const syncVolumeControl = () => {
     if (codeineVolumeSlider.max !== sliderMax) codeineVolumeSlider.max = sliderMax;
     codeineVolumeSlider.value = String(percent);
     codeineVolumeSlider.setAttribute("aria-label", label);
-    codeineVolumeSlider.setAttribute("aria-valuetext", percent > 100 ? `${percent}%, boosted` : `${percent}%`);
+    codeineVolumeSlider.setAttribute("aria-valuetext", percent > 100 ? `${percent}%, ${uiCopy["boosted"]}` : `${percent}%`);
     codeineVolumeIcon.setAttribute("href", percent === 0 ? "#icon-volume-muted-compact" : "#icon-volume-compact");
     if (codeineVolumeButton) {
       codeineVolumeButton.setAttribute("aria-label", btnLabel);
@@ -1321,7 +1328,7 @@ const formatWallClock = () => {
     const now = new Date();
     let h = now.getHours();
     const m = String(now.getMinutes()).padStart(2, '0');
-    const ampm = h >= 12 ? 'PM' : 'AM';
+    const ampm = h >= 12 ? uiCopy.PM : uiCopy.AM;
     h = h % 12 || 12;
     return `${h}:${m} ${ampm}`;
   }
@@ -1340,9 +1347,9 @@ const computeEndsAt = () => {
   const endsAt = new Date(Date.now() + wallRemainingMs);
   let h = endsAt.getHours();
   const m = String(endsAt.getMinutes()).padStart(2, '0');
-  const ampm = h >= 12 ? 'PM' : 'AM';
+  const ampm = h >= 12 ? uiCopy.PM : uiCopy.AM;
   h = h % 12 || 12;
-  return `Ends at ${h}:${m} ${ampm}`;
+  return `${uiCopy["Ends at"]} ${h}:${m} ${ampm}`;
 };
 
 const updateStatsTimeRow = () => {
@@ -1476,7 +1483,7 @@ const formatHdr = (stats) => {
   return (stats.videoPrimaries || "").toLowerCase() === "bt.2020" ? "SDR (BT.2020)" : "SDR";
 };
 
-const AO_LABELS = { wasapi: "WASAPI", openal: "OpenAL", sdl: "SDL", null: "None" };
+const AO_LABELS = { wasapi: "WASAPI", openal: "OpenAL", sdl: "SDL", null: uiCopy["None"] };
 
 // mpv tags bitstream passthrough output as "spdif-<codec>" (e.g. spdif-eac3, spdif-truehd).
 const formatAudioOutput = (stats) => {
@@ -1511,7 +1518,7 @@ const renderPlaybackStats = () => {
   // Video
   setText(statVideoFormat, formatFileFormat(stats.fileFormat));
   setText(statVideoCodec, stats.videoCodec ? stats.videoCodec.toUpperCase() : "-");
-  setText(statVideoDecoder, stats.videoDecoder ? `${stats.videoDecoder} (Hardware)` : "Software / Auto");
+  setText(statVideoDecoder, stats.videoDecoder ? `${stats.videoDecoder} (Hardware)` : uiCopy["Software / Auto"]);
   setText(statVideoResolution, stats.videoResolution || "-");
   const fileSize = Number(stats.fileSizeBytes) || 0;
   document.getElementById("statFileSizeRow").hidden = fileSize <= 0;
@@ -1520,7 +1527,7 @@ const renderPlaybackStats = () => {
   setText(document.getElementById("statVideoHdr"), formatHdr(stats));
 
   const statText = (id, value) => setText(document.getElementById(id), value);
-  const frequency = (value, unit) => value > 0 ? `${Number(value).toFixed(2)} ${unit}` : "Unavailable";
+  const frequency = (value, unit) => value > 0 ? `${Number(value).toFixed(2)} ${unit}` : uiCopy["Unavailable"];
   setText(statVideoFps, frequency(stats.containerFps, "fps"));
   statText("statFilteredFps", frequency(stats.outputFps, "fps"));
   document.getElementById("statFilteredFpsSvp").hidden = !svpAttached;
@@ -1531,7 +1538,7 @@ const renderPlaybackStats = () => {
   setText(statVideoBitrate, vBitrate > 0 ? `${vBitrate.toLocaleString()} kbps` : "-");
 
   // Dropped Frames
-  const dropCount = value => Number.isFinite(value) ? value.toLocaleString() : "Unavailable";
+  const dropCount = value => Number.isFinite(value) ? value.toLocaleString() : uiCopy["Unavailable"];
   setText(statVideoDropped, dropCount(stats.droppedFrames));
   statText("statRendererDropped", dropCount(stats.voDroppedFrames));
 
@@ -1547,75 +1554,75 @@ const renderPlaybackStats = () => {
   setText(statAudioBitrate, aBitrate > 0 ? `${aBitrate.toLocaleString()} kbps` : "-");
   setText(document.getElementById("statAudioOutput"), formatAudioOutput(stats));
   const selectedAudio = (state.audioTracks || []).find(t => t.selected);
-  setText(statAudioTrack, selectedAudio ? (selectedAudio.title || selectedAudio.language || selectedAudio.label || "Track") : "-");
+  setText(statAudioTrack, selectedAudio ? (selectedAudio.title || selectedAudio.language || selectedAudio.label || uiCopy["Track"]) : "-");
 
   // Subtitles
   const selectedSub = (state.subtitleTracks || []).find(t => t.selected);
-  setText(statSubtitleTrack, selectedSub ? (selectedSub.title || selectedSub.language || selectedSub.label || "Track") : "None");
+  setText(statSubtitleTrack, selectedSub ? (selectedSub.title || selectedSub.language || selectedSub.label || uiCopy["Track"]) : uiCopy["None"]);
   const subDelay = Number(state.subtitleDelayMs) || 0;
   setText(statSubtitleDelay, `${subDelay >= 0 ? "+" : ""}${subDelay} ms`);
 
   // Enhancements
   const readySvp = state.svpMode && state.svpMode !== "off"
-    ? (state.svpAvailable === false ? "Unavailable" : `Ready (${state.svpMode})`)
-    : "Off";
+    ? (state.svpAvailable === false ? uiCopy["Unavailable"] : `${uiCopy["Ready"]} (${state.svpMode})`)
+    : uiCopy["Off"];
   const svpProfile = mpv?.svpProfile || state.svpProfile;
-  const attachedSvp = svpProfile ? `Attached (${svpProfile})` : "Attached";
-  const attachmentLabels = { attached: "Attached", failed: "Failed", unavailable: "Unavailable", off: "Off" };
+  const attachedSvp = svpProfile ? `${uiCopy["Attached"]} (${svpProfile})` : uiCopy["Attached"];
+  const attachmentLabels = { attached: uiCopy["Attached"], failed: uiCopy["Failed"], unavailable: uiCopy["Unavailable"], off: uiCopy["Off"] };
   const svp = mpv ? ({
-    attached: attachedSvp, unavailable: "Unavailable", failed: "Failed", off: readySvp,
-  }[mpv.svp] || "Unavailable") : (svpAttached ? attachedSvp : readySvp);
+    attached: attachedSvp, unavailable: uiCopy["Unavailable"], failed: uiCopy["Failed"], off: readySvp,
+  }[mpv.svp] || uiCopy["Unavailable"]) : (svpAttached ? attachedSvp : readySvp);
   setText(statEnhancementSvp, svp);
-  setText(statEnhancementUpscaler, state.animeUpscalerActive ? "Active" : (state.animeUpscalerOption || "Off"));
-  setText(statEnhancementNightMode, mpv && mpv.nightMode !== "attached" ? (attachmentLabels[mpv.nightMode] || "Unavailable") : nightModeLevelLabel(Math.max(0, NIGHT_MODE_LEVELS.indexOf(state.audioNightMode))));
+  setText(statEnhancementUpscaler, state.animeUpscalerActive ? uiCopy["Active"] : (state.animeUpscalerOption || uiCopy["Off"]));
+  setText(statEnhancementNightMode, mpv && mpv.nightMode !== "attached" ? (attachmentLabels[mpv.nightMode] || uiCopy["Unavailable"]) : nightModeLevelLabel(Math.max(0, NIGHT_MODE_LEVELS.indexOf(state.audioNightMode))));
   document.getElementById("statRtxRow").hidden = !mpv;
-  statText("statEnhancementRtx", mpv?.rtx === "suspended" ? "Suspended while SVP is attached" : (attachmentLabels[mpv?.rtx] || "Unavailable"));
+  statText("statEnhancementRtx", mpv?.rtx === "suspended" ? uiCopy["Suspended while SVP is attached"] : (attachmentLabels[mpv?.rtx] || uiCopy["Unavailable"]));
   const tintColor = state.eyeFilterColor || "#000000";
   const tint = /^(#)?bw$/i.test(tintColor) ? "#000000" : tintColor;
   const tintOpacity = Math.round(Math.max(0.10, Math.min(0.80, state.eyeFilterOpacity ?? 0.35)) * 100);
-  statText("statEnhancementTint", state.eyeFilterEnabled ? `${tint} · ${tintOpacity}% opacity` : "Off");
+  statText("statEnhancementTint", state.eyeFilterEnabled ? `${tint} · ${tintOpacity}% ${uiCopy["opacity"]}` : uiCopy["Off"]);
   setText(statEnhancementSpeed, state.playbackSpeedLabel || "1x");
-  setText(statEnhancementAspect, state.resizeModeLabel || "Fit");
+  setText(statEnhancementAspect, state.resizeModeLabel || uiCopy["Fit"]);
 
   document.getElementById("statsSectionMpv").hidden = !mpv;
   syncPlaybackStatsTabs();
   if (mpv) {
     const configStatus = {
-      off: "Custom config off",
-      empty: "No custom options",
-      loaded: "Custom config loaded",
-      fallback: "Defaults after config error",
-    }[stats.mpvConfigStatus] || "Unavailable";
-    statText("statMpvConfig", stats.mpvConfigReopen ? `${configStatus}\nReopen to apply` : configStatus);
-    statText("statMpvCustomOptions", mpv.customOptions?.length ? mpv.customOptions.join(", ") : "None");
+      off: uiCopy["Custom config off"],
+      empty: uiCopy["No custom options"],
+      loaded: uiCopy["Custom config loaded"],
+      fallback: uiCopy["Defaults after config error"],
+    }[stats.mpvConfigStatus] || uiCopy["Unavailable"];
+    statText("statMpvConfig", stats.mpvConfigReopen ? `${configStatus}\n${uiCopy["Reopen to apply"]}` : configStatus);
+    statText("statMpvCustomOptions", mpv.customOptions?.length ? mpv.customOptions.join(", ") : uiCopy["None"]);
     const renderer = [mpv.currentVo, mpv.currentGpuContext || mpv["gpu-api"]].filter(Boolean).join(" · ");
-    statText("statMpvRenderer", renderer || "Unavailable");
-    statText("statMpvScaling", `Luma: ${mpv.scale || "Default"} · Chroma: ${mpv.cscale || "Default"} · Downscale: ${mpv.dscale || "Default"}`);
-    const flag = value => value === "yes" ? "on" : value === "no" ? "off" : (value || "?");
-    statText("statMpvScalingOptions", `Linear downscaling: ${flag(mpv["linear-downscaling"])} · Correct downscaling: ${flag(mpv["correct-downscaling"])} · Sigmoid: ${flag(mpv["sigmoid-upscaling"])}`);
+    statText("statMpvRenderer", renderer || uiCopy["Unavailable"]);
+    statText("statMpvScaling", `${uiCopy["Luma"]}: ${mpv.scale || uiCopy.Default} · ${uiCopy["Chroma"]}: ${mpv.cscale || uiCopy.Default} · ${uiCopy["Downscale"]}: ${mpv.dscale || uiCopy.Default}`);
+    const flag = value => value === "yes" ? uiCopy.On : value === "no" ? uiCopy.Off : (value || "?");
+    statText("statMpvScalingOptions", `${uiCopy["Linear downscaling"]}: ${flag(mpv["linear-downscaling"])} · ${uiCopy["Correct downscaling"]}: ${flag(mpv["correct-downscaling"])} · ${uiCopy["Sigmoid"]}: ${flag(mpv["sigmoid-upscaling"])}`);
     const targetPeak = mpv["target-peak"];
-    statText("statMpvHdr", `Peak detection: ${flag(mpv["hdr-compute-peak"])} · Gamut: ${mpv["gamut-mapping-mode"] || "Default"} · Target peak: ${targetPeak && targetPeak !== "auto" ? `${targetPeak} nits` : "auto"}`);
-    statText("statMpvDeband", mpv.deband || "Unavailable");
-    statText("statMpvDither", mpv["dither-depth"] || "Unavailable");
-    statText("statMpvToneMap", mpv["tone-mapping"] || "Unavailable");
-    const displaySyncStatus = mpv.displaySyncActive === true ? "Active"
-      : mpv.displaySyncActive === false ? "Inactive" : "Status unavailable";
+    statText("statMpvHdr", `${uiCopy["Peak detection"]}: ${flag(mpv["hdr-compute-peak"])} · ${uiCopy["Gamut"]}: ${mpv["gamut-mapping-mode"] || uiCopy.Default} · ${uiCopy["Target peak"]}: ${targetPeak && targetPeak !== "auto" ? `${targetPeak} nits` : "auto"}`);
+    statText("statMpvDeband", mpv.deband || uiCopy["Unavailable"]);
+    statText("statMpvDither", mpv["dither-depth"] || uiCopy["Unavailable"]);
+    statText("statMpvToneMap", mpv["tone-mapping"] || uiCopy["Unavailable"]);
+    const displaySyncStatus = mpv.displaySyncActive === true ? uiCopy["Active"]
+      : mpv.displaySyncActive === false ? uiCopy["Inactive"] : uiCopy["Status unavailable"];
     statText("statMpvDisplaySync", mpv.videoSync ? `${mpv.videoSync} · ${displaySyncStatus}` : displaySyncStatus);
-    const interpolationStatus = mpv.displaySyncActive === false ? "Enabled · display sync inactive"
-      : "Enabled";
+    const interpolationStatus = mpv.displaySyncActive === false ? uiCopy["Enabled · display sync inactive"]
+      : uiCopy["Enabled"];
     statText("statMpvInterpolation", mpv.interpolation === "yes"
       ? `${interpolationStatus} · ${mpv.tscale || "default"}`
-      : mpv.interpolation === "no" ? "Off" : "Unavailable");
+      : mpv.interpolation === "no" ? uiCopy["Off"] : uiCopy["Unavailable"]);
     const timingCount = value => Number.isFinite(value) ? value.toLocaleString() : "?";
     const speed = Number(mpv.speedCorrection);
-    const speedText = speed > 0 && mpv.displaySyncActive ? ` · Speed: ${speed >= 1 ? "+" : ""}${((speed - 1) * 100).toFixed(3)}%` : "";
-    statText("statMpvTiming", `Mistimed: ${timingCount(mpv.mistimedFrames)} · Delayed: ${timingCount(mpv.delayedFrames)}${speedText}`);
-    statText("statMpvShaders", mpv.shaders?.length ? mpv.shaders.join("\n") : "None");
+    const speedText = speed > 0 && mpv.displaySyncActive ? ` · ${uiCopy["Speed"]}: ${speed >= 1 ? "+" : ""}${((speed - 1) * 100).toFixed(3)}%` : "";
+    statText("statMpvTiming", `${uiCopy["Mistimed"]}: ${timingCount(mpv.mistimedFrames)} · ${uiCopy["Delayed"]}: ${timingCount(mpv.delayedFrames)}${speedText}`);
+    statText("statMpvShaders", mpv.shaders?.length ? mpv.shaders.join("\n") : uiCopy["None"]);
     document.getElementById("statMpvShaderErrorRow").hidden = !mpv.shaderError;
     statText("statMpvShaderError", mpv.shaderError || "");
-    const filterChain = filters => filters == null ? "Unavailable" : (filters.map(filter =>
+    const filterChain = filters => filters == null ? uiCopy["Unavailable"] : (filters.map(filter =>
       `${filter.label ? `@${filter.label}: ` : ""}${filter.name}${filter.enabled ? "" : " (disabled)"}`
-    ).join(" → ") || "None");
+    ).join(" → ") || uiCopy["None"]);
     statText("statMpvVf", filterChain(mpv.vf));
     statText("statMpvAf", filterChain(mpv.af));
   }
@@ -1648,7 +1655,7 @@ const renderPlaybackStats = () => {
       const rate = Number(stats.parallelBytesPerSecond) || 0;
       const rateText = rate >= 1024 * 1024 ? `${(rate / (1024 * 1024)).toFixed(2)} MB/s` : `${(rate / 1024).toFixed(0)} KB/s`;
       setText(document.getElementById("statParallelText"),
-        `${active} / ${limit} active · ${rateText}${stats.parallelDegraded ? " · limited by host" : ""}`);
+        `${active} / ${limit} ${uiCopy.active} · ${rateText}${stats.parallelDegraded ? " · " + uiCopy["limited by host"] : ""}`);
     }
   }
   if (statP2pRow && statP2pText) {
@@ -1798,8 +1805,8 @@ const renderLiveTime = (timePositionMs, durationMs) => {
     ? Math.max(0, durationMs - timePositionMs)
     : liveTimeline.behindMs;
   const atLive = behindMs < LIVE_EDGE_TOLERANCE_MS;
-  const liveLabel = state.liveLabel || "LIVE";
-  const goToLiveLabel = state.goToLiveLabel || "Go to live";
+  const liveLabel = state.liveLabel || uiCopy["LIVE"];
+  const goToLiveLabel = state.goToLiveLabel || uiCopy["Go to live"];
   for (const chip of [liveChip, codeineLiveChip]) {
     if (!chip) continue;
     chip.classList.toggle("behind", !atLive);
@@ -2263,7 +2270,7 @@ const renderSpeedOptionList = () => {
   if (!speedOptionList) return;
   speedOptionList.textContent = "";
   if (speedPanelTitle) {
-    speedPanelTitle.textContent = state.speedPanelTitle || "Playback Speed";
+    speedPanelTitle.textContent = state.speedPanelTitle || uiCopy["Playback Speed"];
   }
 
   const currentSpeedStr = String(state.playbackSpeedLabel || "1x");
@@ -2293,7 +2300,7 @@ const renderSpeedOptionList = () => {
 const renderAspectOptionList = () => {
   if (!aspectOptionList) return;
   aspectOptionList.textContent = "";
-  if (aspectPanelTitle) aspectPanelTitle.textContent = state.resizeModePanelTitle || "Aspect ratio";
+  if (aspectPanelTitle) aspectPanelTitle.textContent = state.resizeModePanelTitle || uiCopy["Aspect ratio"];
   (state.resizeModeOptions || []).forEach(opt => {
     const isSelected = opt.value === state.resizeModeValue;
     const row = document.createElement("button");
@@ -2348,7 +2355,7 @@ const renderQualityOptionList = () => {
   if (!qualityOptionList) return;
   qualityOptionList.textContent = "";
   if (qualityPanelTitle) {
-    qualityPanelTitle.textContent = state.qualityPanelTitle || "Quality";
+    qualityPanelTitle.textContent = state.qualityPanelTitle || uiCopy["Quality"];
   }
   const options = Array.isArray(state.hlsQualityOptions) ? state.hlsQualityOptions : [];
   const switching = Boolean(state.hlsQualitySwitching);
@@ -2375,20 +2382,20 @@ const renderQualityOptionList = () => {
 };
 
 const animeUpscalerProfiles = [
-  { mode: "fast", modeIndex: 0, label: "Fast", description: "Low-end PCs & laptops" },
-  { mode: "soft", modeIndex: 1, label: "Soft & Clear", description: "Smooth lines & balanced detail" },
-  { mode: "sharp", modeIndex: 2, label: "Sharp & Detailed", description: "Maximum clarity & fine lines" },
+  { mode: "fast", modeIndex: 0, label: uiCopy["Fast"], description: uiCopy["Low-end PCs & laptops"] },
+  { mode: "soft", modeIndex: 1, label: uiCopy["Soft & Clear"], description: uiCopy["Smooth lines & balanced detail"] },
+  { mode: "sharp", modeIndex: 2, label: uiCopy["Sharp & Detailed"], description: uiCopy["Maximum clarity & fine lines"] },
 ];
 
 const animeUpscalerToggleOptions = [
-  { key: "off", label: "Off", value: 0 },
-  { key: "auto", label: "Anime Only", value: 1 },
-  { key: "always_on", label: "All Media", value: 2 },
+  { key: "off", label: uiCopy["Off"], value: 0 },
+  { key: "auto", label: uiCopy["Anime Only"], value: 1 },
+  { key: "always_on", label: uiCopy["All Media"], value: 2 },
 ];
 
 const svpOptions = [
-  { mode: "auto", modeValue: 1, label: "Anime Only", description: "60 FPS for Anime and Cartoons only" },
-  { mode: "global", modeValue: 2, label: "All Media", description: "60 FPS for all contents" },
+  { mode: "auto", modeValue: 1, label: uiCopy["Anime Only"], description: uiCopy["60 FPS for Anime and Cartoons only"] },
+  { mode: "global", modeValue: 2, label: uiCopy["All Media"], description: uiCopy["60 FPS for all contents"] },
 ];
 
 let lastEnabledSvpMode = "auto";
@@ -2431,13 +2438,13 @@ const renderShaderOptionListContent = () => {
   if (!shaderOptionList) return;
   shaderOptionList.textContent = "";
   if (shaderPanelTitle) {
-    shaderPanelTitle.textContent = "Enhancements";
+    shaderPanelTitle.textContent = uiCopy["Enhancements"];
   }
 
   // ─── Section 1: Anime Upscaler ───
   const upscalerHeader = document.createElement("div");
   upscalerHeader.className = "enhancement-section-title";
-  upscalerHeader.textContent = "Anime Upscaler";
+  upscalerHeader.textContent = uiCopy["Anime Upscaler"];
   shaderOptionList.appendChild(upscalerHeader);
 
   const currentModeIndex = Number(state.animeUpscalerModeIndex) || 0;
@@ -2477,7 +2484,7 @@ const renderShaderOptionListContent = () => {
   minusBtn.className = "round-step";
   minusBtn.type = "button";
   minusBtn.textContent = "-";
-  minusBtn.setAttribute("aria-label", "Previous mode");
+  minusBtn.setAttribute("aria-label", uiCopy["Previous mode"]);
   minusBtn.addEventListener("click", event => {
     event.stopPropagation();
     const nextIndex = (currentToggleIndex - 1 + animeUpscalerToggleOptions.length) % animeUpscalerToggleOptions.length;
@@ -2492,7 +2499,7 @@ const renderShaderOptionListContent = () => {
   plusBtn.className = "round-step";
   plusBtn.type = "button";
   plusBtn.textContent = "+";
-  plusBtn.setAttribute("aria-label", "Next mode");
+  plusBtn.setAttribute("aria-label", uiCopy["Next mode"]);
   plusBtn.addEventListener("click", event => {
     event.stopPropagation();
     const nextIndex = (currentToggleIndex + 1) % animeUpscalerToggleOptions.length;
@@ -2547,7 +2554,7 @@ const renderShaderOptionListContent = () => {
   // ─── Section 2: Motion Smoothing (SVP) ───
   const svpHeader = document.createElement("div");
   svpHeader.className = "enhancement-section-title";
-  svpHeader.textContent = "Motion Smoothing (SVP)";
+  svpHeader.textContent = uiCopy["Motion Smoothing (SVP)"];
   shaderOptionList.appendChild(svpHeader);
 
 
@@ -2556,8 +2563,8 @@ const renderShaderOptionListContent = () => {
     const svpWarn = document.createElement("div");
     svpWarn.className = "enhancement-warning-note";
     svpWarn.textContent = state.svpRuntimeBundled
-      ? "Motion smoothing runtime is unavailable. Check its status in Settings."
-      : "Requires VapourSynth or SVP 4 to be installed.";
+      ? uiCopy["Motion smoothing runtime is unavailable. Check its status in Settings."]
+      : uiCopy["Requires VapourSynth or SVP 4 to be installed."];
     shaderOptionList.appendChild(svpWarn);
   }
 
@@ -2573,8 +2580,8 @@ const renderShaderOptionListContent = () => {
     event.stopPropagation();
     if (!svpAvailable) {
       showPlayerToast(state.svpRuntimeBundled
-        ? "Motion smoothing is unavailable. Open Settings to retry preparation."
-        : "Motion Smoothing requires VapourSynth or SVP 4 installation.");
+        ? uiCopy["Motion smoothing is unavailable. Open Settings to retry preparation."]
+        : uiCopy["Motion Smoothing requires VapourSynth or SVP 4 installation."]);
       return;
     }
     const mode = svpOff ? lastEnabledSvpMode : "off";
@@ -2588,13 +2595,13 @@ const renderShaderOptionListContent = () => {
     button.type = "button";
     button.className = "round-step";
     button.textContent = text;
-    button.setAttribute("aria-label", "Toggle motion smoothing");
+    button.setAttribute("aria-label", uiCopy["Toggle motion smoothing"]);
     button.addEventListener("click", toggleSvp);
     return button;
   };
   const svpValue = document.createElement("span");
   svpValue.className = "stepper-value wide";
-  svpValue.textContent = svpOff ? "Off" : "On";
+  svpValue.textContent = svpOff ? uiCopy["Off"] : uiCopy["On"];
   svpStepper.append(buildSvpStep("-"), svpValue, buildSvpStep("+"));
   svpStepperCard.appendChild(svpStepper);
   shaderOptionList.appendChild(svpStepperCard);
@@ -2637,13 +2644,13 @@ const renderShaderOptionListContent = () => {
 
   const detectedCard = document.createElement("div");
   detectedCard.className = "enhancement-detected-card";
-  const contentLabels = { anime: "Anime", cartoon: "Cartoon", live_action: "Live Action" };
+  const contentLabels = { anime: uiCopy["Anime"], cartoon: uiCopy["Cartoon"], live_action: uiCopy["Live Action"] };
   const detectedLabel = document.createElement("span");
   detectedLabel.className = "enhancement-detected-label";
-  detectedLabel.textContent = "Detected Content:";
+  detectedLabel.textContent = uiCopy["Detected Content:"];
   const detectedValue = document.createElement("span");
   detectedValue.className = "enhancement-detected-value";
-  detectedValue.textContent = contentLabels[state.mediaContentType] || "Unknown";
+  detectedValue.textContent = contentLabels[state.mediaContentType] || uiCopy["Unknown"];
   detectedCard.appendChild(detectedLabel);
   detectedCard.appendChild(detectedValue);
   shaderOptionList.appendChild(detectedCard);
@@ -2858,7 +2865,7 @@ const initEyeFilterListeners = () => {
       syncEyeFilterOverlay();
       renderEyeFilterModal();
       send("setEyeFilterEnabled", next ? 1 : 0);
-      showPlayerToast(`Eye filter: ${next ? toastLabel("toastOnLabel", "On") : toastLabel("toastOffLabel", "Off")}`);
+      showPlayerToast(`${uiCopy["Eye filter:"]} ${next ? toastLabel("toastOnLabel", uiCopy.On) : toastLabel("toastOffLabel", uiCopy.Off)}`);
     });
   }
   if (eyeFilterOpacitySlider) {
@@ -2893,7 +2900,7 @@ const initEyeFilterListeners = () => {
     setLocalState("grainFilterEnabled", next);
     renderEyeFilterModal();
     send("setGrainFilterEnabled", next ? 1 : 0);
-    showPlayerToast(`Frosted matte filter: ${next ? toastLabel("toastOnLabel", "On") : toastLabel("toastOffLabel", "Off")}`);
+    showPlayerToast(`${uiCopy["Frosted matte filter:"]} ${next ? toastLabel("toastOnLabel", uiCopy.On) : toastLabel("toastOffLabel", uiCopy.Off)}`);
   };
   if (eyeFilterPresetGrain) {
     eyeFilterPresetGrain.addEventListener("click", event => {
@@ -2952,11 +2959,11 @@ const initEyeFilterListeners = () => {
 };
 
 const renderAudioTrackList = () => {
-  audioPanelTitle.textContent = state.audioTracksPanelTitle || "Audio Tracks";
+  audioPanelTitle.textContent = state.audioTracksPanelTitle || uiCopy["Audio Tracks"];
   audioTrackList.textContent = "";
   const tracks = normalizeTracks(state.audioTracks);
   if (tracks.length === 0) {
-    appendEmptyTrackState(audioTrackList, state.noAudioTracksLabel || "No audio tracks available");
+    appendEmptyTrackState(audioTrackList, state.noAudioTracksLabel || uiCopy["No audio tracks available"]);
     lastRenderedModal = "audio";
     lastRenderedModalSignature = getAudioModalSignature();
     return;
@@ -2974,7 +2981,7 @@ const renderAudioTrackList = () => {
     copy.className = "audio-track-copy";
     const name = document.createElement("span");
     name.className = "audio-track-name";
-    name.textContent = track.label || displayLanguageName(track.language) || `Track ${Number(track.index || 0) + 1}`;
+    name.textContent = track.label || displayLanguageName(track.language) || `${uiCopy["Track"]} ${Number(track.index || 0) + 1}`;
     copy.appendChild(name);
     const language = normalizedLanguageCode(track.language);
     if (language && language !== "und") {
@@ -3015,7 +3022,7 @@ const normalizedLanguageCode = value => String(value || "")
 
 const displayLanguageName = (language, fallback = "") => {
   const normalized = normalizedLanguageCode(language);
-  if (!normalized || normalized === "__unknown__" || normalized === "und") return fallback || "Unknown";
+  if (!normalized || normalized === "__unknown__" || normalized === "und") return fallback || uiCopy["Unknown"];
   try {
     const locale = document.documentElement.lang || navigator.language || "en";
     const displayNames = new Intl.DisplayNames([locale], { type: "language" });
@@ -3041,7 +3048,7 @@ const subtitleSelectionOptions = () => normalizeItems(state.subtitleOptionItems)
 const subtitleLanguages = () => normalizeItems(state.subtitleLanguageItems).map(item => ({
   key: String(item.key || "__unknown__"),
   count: Math.max(0, Number(item.count) || 0),
-  label: String(item.label || (item.key === "__imported__" ? (state.importedLabel || "Imported") : "")),
+  label: String(item.label || (item.key === "__imported__" ? (state.importedLabel || uiCopy["Imported"]) : "")),
   selected: Boolean(item.isSelected),
 }));
 
@@ -3124,7 +3131,7 @@ const appendSubtitleOptionRow = option => {
     chip.className = "autosynced-chip";
     chip.innerHTML = '<svg aria-hidden="true"><use href="#icon-sync"></use></svg>';
     const text = document.createElement("span");
-    text.textContent = state.autoSyncedLabel || "Auto synced";
+    text.textContent = state.autoSyncedLabel || uiCopy["Auto synced"];
     chip.appendChild(text);
     sourceRow.appendChild(chip);
   }
@@ -3184,9 +3191,9 @@ const renderSubtitleSelectionRails = () => {
     key => key === activeSubtitleLanguageKey,
   );
   const activeOptions = options.filter(option => option.languageKey === activeSubtitleLanguageKey);
-  const emptyLabel = activeSubtitleLanguageKey === "__off__" ? (state.noneLabel || "None")
-    : state.isLoadingAddonSubtitles ? (state.loadingSubtitleLinesLabel || "Loading subtitles...")
-    : (state.fetchSubtitlesLabel || "Tap to fetch subtitles");
+  const emptyLabel = activeSubtitleLanguageKey === "__off__" ? (state.noneLabel || uiCopy["None"])
+    : state.isLoadingAddonSubtitles ? (state.loadingSubtitleLinesLabel || uiCopy["Loading subtitles..."])
+    : (state.fetchSubtitlesLabel || uiCopy["Tap to fetch subtitles"]);
   const canFetch = activeSubtitleLanguageKey !== "__off__" && !state.isLoadingAddonSubtitles;
   updateSubtitleRailRows(
     addonSubtitleList,
@@ -3336,15 +3343,15 @@ const renderAutoSyncCues = () => {
   autoSyncReload.disabled = !state.hasSelectedAddonSubtitle;
   autoSyncCapture.disabled = !state.hasSelectedAddonSubtitle;
   if (!state.hasSelectedAddonSubtitle) {
-    autoSyncStatus.textContent = state.selectAddonSubtitleFirstLabel || "Select an addon subtitle first";
+    autoSyncStatus.textContent = state.selectAddonSubtitleFirstLabel || uiCopy["Select an addon subtitle first"];
     return;
   }
   if (state.subtitleAutoSyncIsLoading) {
-    autoSyncStatus.textContent = state.loadingSubtitleLinesLabel || "Loading subtitle lines...";
+    autoSyncStatus.textContent = state.loadingSubtitleLinesLabel || uiCopy["Loading subtitle lines..."];
   } else if (state.subtitleAutoSyncErrorMessage) {
     autoSyncStatus.textContent = state.subtitleAutoSyncErrorMessage;
   } else if (Number(state.subtitleAutoSyncCapturedPositionMs) >= 0 && normalizeItems(state.subtitleAutoSyncCues).length === 0) {
-    autoSyncStatus.textContent = state.noSubtitleLinesFoundLabel || "No subtitle lines found";
+    autoSyncStatus.textContent = state.noSubtitleLinesFoundLabel || uiCopy["No subtitle lines found"];
   } else {
     autoSyncStatus.textContent = "";
   }
@@ -3372,9 +3379,9 @@ const isBuiltInFont = id => !String(id).startsWith("custom-");
 const fontSampleFamily = id => ({ sans: "sans-serif", serif: "serif", mono: "monospace" })[id] || "inherit";
 
 const renderFontPicker = () => {
-  subtitleFontModalTitle.textContent = state.fontLabel || "Font";
-  subtitleFontImport.textContent = state.fontImportLabel || "Import font";
-  subtitleFontDone.textContent = state.doneLabel || "Done";
+  subtitleFontModalTitle.textContent = state.fontLabel || uiCopy["Font"];
+  subtitleFontImport.textContent = state.fontImportLabel || uiCopy["Import font"];
+  subtitleFontDone.textContent = state.doneLabel || uiCopy["Done"];
   subtitleFontHint.textContent = state.fontImportHint || "";
   subtitleFontError.textContent = state.fontImportError || "";
   subtitleFontError.hidden = !state.subtitleFontImportFailed;
@@ -3407,7 +3414,7 @@ const renderFontPicker = () => {
       remove.type = "button";
       remove.className = "panel-button";
       remove.textContent = "×";
-      remove.setAttribute("aria-label", (state.fontRemoveLabel || "Remove {name}").replace("{name}", font.label));
+      remove.setAttribute("aria-label", (state.fontRemoveLabel || uiCopy["Remove {name}"]).replace("{name}", font.label));
       remove.addEventListener("click", event => {
         event.stopPropagation();
         send("subtitleFontRemove", index);
@@ -3444,7 +3451,7 @@ const handleFontPickerKey = event => {
     event.preventDefault();
     const buttons = Array.from(subtitleFontModal.querySelectorAll("button:not([disabled])"));
     const current = buttons.indexOf(document.activeElement);
-    const delta = ["ArrowUp", "ArrowLeft"].includes(event.key) || (event.key === "Tab" && event.shiftKey) ? -1 : 1;
+    const delta = ["ArrowUp", rtlMenus ? "ArrowRight" : "ArrowLeft"].includes(event.key) || (event.key === "Tab" && event.shiftKey) ? -1 : 1;
     if (buttons.length) buttons[(Math.max(0, current) + delta + buttons.length) % buttons.length].focus();
   }
   event.stopPropagation();
@@ -3454,7 +3461,7 @@ const handleFontPickerKey = event => {
 const subtitleEffectColor = style => style.outlineEffect === "background_box" ? style.backgroundColor : style.outlineColor;
 
 const renderSubtitleStylePanel = () => {
-  subtitleFontManager.textContent = state.fontImportLabel || "Import font";
+  subtitleFontManager.textContent = state.fontImportLabel || uiCopy["Import font"];
   const style = state.subtitleStyle || {};
   const isBackgroundBox = style.outlineEffect === "background_box";
   const effectColor = subtitleEffectColor(style);
@@ -3464,28 +3471,28 @@ const renderSubtitleStylePanel = () => {
     window.clearTimeout(pendingCustomSubtitleStylingTimer);
   }
   const customStylingEnabled = pendingCustomSubtitleStyling ?? storedCustomStyling;
-  customSubtitleStyleLabel.textContent = state.customSubtitleStyleLabel || "Use custom styling";
-  customSubtitleStyleToggle.textContent = customStylingEnabled ? (state.onLabel || "On") : (state.offLabel || "Off");
+  customSubtitleStyleLabel.textContent = state.customSubtitleStyleLabel || uiCopy["Use custom styling"];
+  customSubtitleStyleToggle.textContent = customStylingEnabled ? (state.onLabel || uiCopy["On"]) : (state.offLabel || uiCopy["Off"]);
   customSubtitleStyleToggle.classList.toggle("primary", customStylingEnabled);
   customSubtitleStyleToggle.setAttribute("aria-pressed", String(customStylingEnabled));
   customSubtitleStyleControls.classList.toggle("disabled", !customStylingEnabled);
   customSubtitleStyleControls.setAttribute("aria-disabled", String(!customStylingEnabled));
-  subtitleDelayLabel.textContent = state.subtitleDelayLabel || "Subtitle Delay";
+  subtitleDelayLabel.textContent = state.subtitleDelayLabel || uiCopy["Subtitle Delay"];
   subtitleDelayValue.textContent = formatDelay(state.subtitleDelayMs);
-  subtitleDelayReset.textContent = state.resetLabel || "Reset";
-  autoSyncLabel.textContent = state.autoSyncLabel || "Auto Sync";
-  autoSyncReload.textContent = state.reloadSmallLabel || "Reload";
-  autoSyncCapture.textContent = state.captureLineLabel || "Capture";
-  fontSizeLabel.textContent = state.fontSizeLabel || "Font Size";
+  subtitleDelayReset.textContent = state.resetLabel || uiCopy["Reset"];
+  autoSyncLabel.textContent = state.autoSyncLabel || uiCopy["Auto Sync"];
+  autoSyncReload.textContent = state.reloadSmallLabel || uiCopy["Reload"];
+  autoSyncCapture.textContent = state.captureLineLabel || uiCopy["Capture"];
+  fontSizeLabel.textContent = state.fontSizeLabel || uiCopy["Font Size"];
   fontSizeValue.textContent = `${Number(style.fontSizeSp) || 10}sp`;
-  if (fontLabel) fontLabel.textContent = state.fontLabel || "Font";
+  if (fontLabel) fontLabel.textContent = state.fontLabel || uiCopy["Font"];
   if (fontValue) {
     const font = (state.subtitleFonts || []).find(item => item.id === style.fontId)?.label || style.fontName || "Arial";
     fontValue.textContent = font;
     fontValue.title = font;
     fontValue.style.fontFamily = `"${font}", sans-serif`;
   }
-  if (outlineEffectLabel) outlineEffectLabel.textContent = state.outlineEffectLabel || "Outline Style";
+  if (outlineEffectLabel) outlineEffectLabel.textContent = state.outlineEffectLabel || uiCopy["Outline Style"];
   if (outlineEffectValue) {
     const rawEffect = String(style.outlineEffect || "outline_shadow").toLowerCase();
     const effect = SubtitleOutlineEffects.find(e => e.id === rawEffect || e.id === rawEffect.replace("_", "")) ||
@@ -3498,7 +3505,7 @@ const renderSubtitleStylePanel = () => {
       section.setAttribute("aria-disabled", String(!customStylingEnabled || isNone));
       section.inert = !customStylingEnabled || isNone;
     }
-    if (outlineThicknessLabel) outlineThicknessLabel.textContent = state.outlineThicknessLabel || "Outline Thickness";
+    if (outlineThicknessLabel) outlineThicknessLabel.textContent = state.outlineThicknessLabel || uiCopy["Outline Thickness"];
     if (outlineThicknessSection) {
       outlineThicknessSection.hidden = false;
       outlineThicknessSection.setAttribute("aria-disabled", String(!customStylingEnabled || isBackgroundBox || isNone));
@@ -3510,19 +3517,19 @@ const renderSubtitleStylePanel = () => {
     const outlineWidth = Number(style.outlineWidth);
     outlineThicknessValue.textContent = String(Number.isFinite(outlineWidth) && outlineWidth > 0 ? outlineWidth : 1);
   }
-  boldLabel.textContent = state.boldLabel || "Bold";
-  boldToggle.textContent = style.bold ? (state.onLabel || "On") : (state.offLabel || "Off");
+  boldLabel.textContent = state.boldLabel || uiCopy["Bold"];
+  boldToggle.textContent = style.bold ? (state.onLabel || uiCopy["On"]) : (state.offLabel || uiCopy["Off"]);
   boldToggle.classList.toggle("primary", Boolean(style.bold));
-  bottomOffsetLabel.textContent = state.bottomOffsetLabel || "Bottom Offset";
+  bottomOffsetLabel.textContent = state.bottomOffsetLabel || uiCopy["Bottom Offset"];
   bottomOffsetValue.textContent = String(Number(style.bottomOffset) || 0);
-  subtitleColorLabel.textContent = state.colorLabel || "Color";
-  textOpacityLabel.textContent = state.textOpacityLabel || "Text Opacity";
+  subtitleColorLabel.textContent = state.colorLabel || uiCopy["Color"];
+  textOpacityLabel.textContent = state.textOpacityLabel || uiCopy["Text Opacity"];
   const textAlpha = Math.round((parseArgb(style.textColor).alpha / 255) * 100);
   textOpacityValue.textContent = `${textAlpha}%`;
-  outlineColorLabel.textContent = isBackgroundBox ? "Box Color" : (state.outlineColorLabel || "Outline Color");
-  outlineOpacityLabel.textContent = isBackgroundBox ? "Box Opacity" : (state.outlineOpacityLabel || "Outline Opacity");
+  outlineColorLabel.textContent = isBackgroundBox ? uiCopy["Box Color"] : (state.outlineColorLabel || uiCopy["Outline Color"]);
+  outlineOpacityLabel.textContent = isBackgroundBox ? uiCopy["Box Opacity"] : (state.outlineOpacityLabel || uiCopy["Outline Opacity"]);
   outlineOpacityValue.textContent = `${Math.round((parseArgb(effectColor).alpha / 255) * 100)}%`;
-  subtitleStyleReset.textContent = state.resetDefaultsLabel || "Reset Defaults";
+  subtitleStyleReset.textContent = state.resetDefaultsLabel || uiCopy["Reset Defaults"];
   renderSwatches(subtitleColorSwatches, state.subtitleColorSwatches, style.textColor, "subtitleTextColor");
   renderSwatches(outlineColorSwatches, state.subtitleOutlineColorSwatches, effectColor, "subtitleOutlineColor");
   syncColorPickerUi("subtitleText", style.textColor);
@@ -3584,7 +3591,7 @@ const renderSubtitleSyncStatus = () => {
   const syncStatusHost = codeine ? subtitleModal.querySelector(".subtitle-language-rail") : subtitleModal;
   if (syncStatusHost && subtitleSyncStatus.parentElement !== syncStatusHost) syncStatusHost.appendChild(subtitleSyncStatus);
   const syncState = state.subtitleSyncState || "";
-  const titleText = state.subtitleSyncStatusTitle || "Auto sync status";
+  const titleText = state.subtitleSyncStatusTitle || uiCopy["Auto sync status"];
   const labelText = state.subtitleSyncStateLabel || "";
   subtitleSyncStatus.hidden = !syncState;
   subtitleModal.classList.toggle("has-sync-status", Boolean(syncState));
@@ -3610,8 +3617,8 @@ const renderSubtitleSyncStatus = () => {
 
 const renderSubtitleModal = () => {
   subtitleSlotTabs.hidden = !state.secondarySubtitleSupported;
-  subtitlePrimaryTab.textContent = state.primarySubtitleLabel || "Primary";
-  subtitleSecondaryTab.textContent = state.secondarySubtitleLabel || "Secondary";
+  subtitlePrimaryTab.textContent = state.primarySubtitleLabel || uiCopy["Primary"];
+  subtitleSecondaryTab.textContent = state.secondarySubtitleLabel || uiCopy["Secondary"];
   for (const [tab, selected] of [
     [subtitlePrimaryTab, !state.secondarySubtitleMenu],
     [subtitleSecondaryTab, Boolean(state.secondarySubtitleMenu)],
@@ -3619,15 +3626,15 @@ const renderSubtitleModal = () => {
     tab.classList.toggle("selected", selected);
     tab.setAttribute("aria-selected", String(selected));
   }
-  subtitlePanelTitle.textContent = state.subtitlesPanelTitle || "Subtitles";
-  subtitleLanguageRailTitle.textContent = state.subtitleLanguagesLabel || "Languages";
-  subtitleOptionsRailTitle.textContent = state.subtitlesPanelTitle || "Subtitles";
-  subtitleStyleRailTitle.textContent = state.subtitleStyleTabLabel || "Style";
+  subtitlePanelTitle.textContent = state.subtitlesPanelTitle || uiCopy["Subtitles"];
+  subtitleLanguageRailTitle.textContent = state.subtitleLanguagesLabel || uiCopy["Languages"];
+  subtitleOptionsRailTitle.textContent = state.subtitlesPanelTitle || uiCopy["Subtitles"];
+  subtitleStyleRailTitle.textContent = state.subtitleStyleTabLabel || uiCopy["Style"];
   if (subtitleTabSubtitlesBtn) {
-    subtitleTabSubtitlesBtn.textContent = state.subtitlesPanelTitle || "Subtitles";
+    subtitleTabSubtitlesBtn.textContent = state.subtitlesPanelTitle || uiCopy["Subtitles"];
   }
   if (subtitleTabCustomizationBtn) {
-    subtitleTabCustomizationBtn.textContent = state.subtitleCustomizationTabLabel || "Customization";
+    subtitleTabCustomizationBtn.textContent = state.subtitleCustomizationTabLabel || uiCopy["Customization"];
   }
   renderSubtitleSelectionRails();
   renderSubtitleSyncStatus();
@@ -3770,7 +3777,7 @@ const enableHorizontalDragScroll = container => {
     "wheel",
     event => {
       if (event.deltaX === 0 && event.deltaY !== 0) {
-        container.scrollLeft += event.deltaY;
+        container.scrollLeft += getComputedStyle(container).direction === "rtl" ? -event.deltaY : event.deltaY;
         event.preventDefault();
       }
     },
@@ -3795,7 +3802,9 @@ const updateFilterChip = (chip, selected, onSelect, isLoading, hasError) => {
 const scrollChildIntoContainer = (container, child, axis = "x", behavior = "instant", blockAlign = "start") => {
   if (!container || !child) return;
   if (axis === "x") {
-    const left = Math.max(0, child.offsetLeft - container.offsetLeft);
+    const left = getComputedStyle(container).direction === "rtl"
+      ? Math.min(0, container.scrollLeft + child.getBoundingClientRect().right - container.getBoundingClientRect().right)
+      : Math.max(0, child.offsetLeft - container.offsetLeft);
     if (behavior === "smooth" && typeof container.scrollTo === "function") {
       container.scrollTo({ left, behavior: "smooth" });
     } else {
@@ -3831,7 +3840,7 @@ const renderFilterRow = (container, filters, selectedId, onSelect) => {
   enableHorizontalDragScroll(container);
   const list = normalizeItems(filters);
   container.hidden = list.length === 0;
-  const labels = list.map(filter => filter.label || state.allFilterLabel || "All");
+  const labels = list.map(filter => filter.label || state.allFilterLabel || uiCopy["All"]);
   const keys = list.map((filter, index) => `${filter.id ?? ""}\u0001${labels[index]}`);
   const chips = Array.from(container.children);
   const reusable = chips.length === list.length &&
@@ -3928,12 +3937,12 @@ const buildSourceRow = (item, onSelect) => {
   top.className = "track-row-top";
   const name = document.createElement("span");
   name.className = "stream-name";
-  name.textContent = item.label || "Stream";
+  name.textContent = item.label || uiCopy["Stream"];
   top.appendChild(name);
   if (item.isCurrent) {
     const chip = document.createElement("span");
     chip.className = "status-chip";
-    chip.textContent = state.playingLabel || "Playing";
+    chip.textContent = state.playingLabel || uiCopy["Playing"];
     top.appendChild(chip);
   }
 
@@ -4132,7 +4141,7 @@ const renderMetaRow = (container, released, rating, isFiller, isMixed) => {
     fillerDot.className = "episode-filler-dot";
     const fillerText = document.createElement("span");
     fillerText.className = "episode-filler-text";
-    fillerText.textContent = "FILLER";
+    fillerText.textContent = uiCopy["FILLER"];
     fillerBadge.appendChild(fillerDot);
     fillerBadge.appendChild(fillerText);
     container.appendChild(fillerBadge);
@@ -4143,7 +4152,7 @@ const renderMetaRow = (container, released, rating, isFiller, isMixed) => {
     mixedDot.className = "episode-mixed-dot";
     const mixedText = document.createElement("span");
     mixedText.className = "episode-mixed-text";
-    mixedText.textContent = "MIXED";
+    mixedText.textContent = uiCopy["MIXED"];
     mixedBadge.appendChild(mixedDot);
     mixedBadge.appendChild(mixedText);
     container.appendChild(mixedBadge);
@@ -4151,9 +4160,9 @@ const renderMetaRow = (container, released, rating, isFiller, isMixed) => {
 };
 
 const renderSourceModal = (modalOpened = false) => {
-  sourcePanelTitle.textContent = state.sourcesPanelTitle || "Sources";
-  sourceReloadButton.textContent = state.reloadLabel || "Reload";
-  sourceCloseButton.textContent = state.panelCloseLabel || "Close";
+  sourcePanelTitle.textContent = state.sourcesPanelTitle || uiCopy["Sources"];
+  sourceReloadButton.textContent = state.reloadLabel || uiCopy["Reload"];
+  sourceCloseButton.textContent = state.panelCloseLabel || uiCopy["Close"];
   sourceContextLabel.textContent = state.episodeText || state.title || "";
   sourceContextLabel.hidden = !sourceContextLabel.textContent;
   renderMetaRow(
@@ -4199,7 +4208,7 @@ const renderSourceModal = (modalOpened = false) => {
     sourceRenderedRows = new Map();
     appendEmptyTrackState(
       sourceList,
-      state.sourceIsLoading ? "Loading streams..." : (state.noStreamsLabel || "No streams found"),
+      state.sourceIsLoading ? uiCopy["Loading streams..."] : (state.noStreamsLabel || uiCopy["No streams found"]),
     );
     lastRenderedModal = "sources";
     lastRenderedModalSignature = getSourcesModalSignature();
@@ -4270,7 +4279,7 @@ const appendEpisodeRow = (container, item) => {
   copy.className = "episode-copy";
   const name = document.createElement("span");
   name.className = "episode-name";
-  name.textContent = item.title || item.code || "Episode";
+  name.textContent = item.title || item.code || uiCopy["Episode"];
   copy.appendChild(name);
   if (item.released || item.rating || item.isFiller || item.isMixed) {
     const metaRow = document.createElement("span");
@@ -4307,7 +4316,7 @@ const appendEpisodeRow = (container, item) => {
       fillerDot.className = "episode-filler-dot";
       const fillerText = document.createElement("span");
       fillerText.className = "episode-filler-text";
-      fillerText.textContent = "FILLER";
+      fillerText.textContent = uiCopy["FILLER"];
       fillerBadge.appendChild(fillerDot);
       fillerBadge.appendChild(fillerText);
       metaRow.appendChild(fillerBadge);
@@ -4318,7 +4327,7 @@ const appendEpisodeRow = (container, item) => {
       mixedDot.className = "episode-mixed-dot";
       const mixedText = document.createElement("span");
       mixedText.className = "episode-mixed-text";
-      mixedText.textContent = "MIXED";
+      mixedText.textContent = uiCopy["MIXED"];
       mixedBadge.appendChild(mixedDot);
       mixedBadge.appendChild(mixedText);
       metaRow.appendChild(mixedBadge);
@@ -4359,8 +4368,8 @@ const compareArrays = (prevArray, currArray) => {
 };
 
 const renderEpisodeList = (modalOpened = false) => {
-  episodesPanelTitle.textContent = state.episodesPanelTitle || "Episodes";
-  episodesCloseButton.textContent = state.panelCloseLabel || "Close";
+  episodesPanelTitle.textContent = state.episodesPanelTitle || uiCopy["Episodes"];
+  episodesCloseButton.textContent = state.panelCloseLabel || uiCopy["Close"];
 
   const selectedSeason = ensureEpisodeSeason();
   const seasons = normalizeItems(state.episodeSeasons);
@@ -4387,7 +4396,7 @@ const renderEpisodeList = (modalOpened = false) => {
   }
   if (items.length === 0) {
     episodeList.textContent = "";
-    appendEmptyTrackState(episodeList, state.noEpisodesLabel || "No episodes available");
+    appendEmptyTrackState(episodeList, state.noEpisodesLabel || uiCopy["No episodes available"]);
     return;
   }
 
@@ -4408,10 +4417,10 @@ const renderEpisodeList = (modalOpened = false) => {
 };
 
 const renderEpisodeStreams = (modalOpened = false) => {
-  streamsPanelTitle.textContent = state.streamsPanelTitle || "Streams";
-  episodeBackButton.textContent = state.backLabel || "Back";
-  episodeReloadButton.textContent = state.reloadLabel || "Reload";
-  episodeStreamsCloseButton.textContent = state.panelCloseLabel || "Close";
+  streamsPanelTitle.textContent = state.streamsPanelTitle || uiCopy["Streams"];
+  episodeBackButton.textContent = state.backLabel || uiCopy["Back"];
+  episodeReloadButton.textContent = state.reloadLabel || uiCopy["Reload"];
+  episodeStreamsCloseButton.textContent = state.panelCloseLabel || uiCopy["Close"];
   episodeStreamContextLabel.textContent = state.selectedEpisodeLabel || "";
   episodeStreamContextLabel.hidden = !episodeStreamContextLabel.textContent;
   renderMetaRow(
@@ -4449,7 +4458,7 @@ const renderEpisodeStreams = (modalOpened = false) => {
     currentEpisodeStreamItems = [];
     appendEmptyTrackState(
       episodeStreamList,
-      state.episodeStreamsIsLoading ? "Loading streams..." : (state.noStreamsLabel || "No streams found"),
+      state.episodeStreamsIsLoading ? uiCopy["Loading streams..."] : (state.noStreamsLabel || uiCopy["No streams found"]),
     );
     return;
   }
@@ -4504,20 +4513,20 @@ const setInputValue = (input, value) => {
 };
 
 const renderSubmitIntroModal = () => {
-  submitIntroPanelTitle.textContent = state.submitIntroPanelTitle || "Submit Timestamps";
-  submitIntroCloseButton.textContent = state.panelCloseLabel || "Close";
-  segmentTypeLabel.textContent = state.submitIntroSegmentTypeLabel || "SEGMENT TYPE";
-  segmentIntroButton.textContent = state.submitIntroSegmentIntroLabel || "Intro";
-  segmentRecapButton.textContent = state.submitIntroSegmentRecapLabel || "Recap";
-  segmentOutroButton.textContent = state.submitIntroSegmentOutroLabel || "Outro";
-  startTimeLabel.textContent = state.submitIntroStartTimeLabel || "START TIME (MM:SS)";
-  endTimeLabel.textContent = state.submitIntroEndTimeLabel || "END TIME (MM:SS)";
-  captureStartButton.textContent = state.submitIntroCaptureLabel || "Capture";
-  captureEndButton.textContent = state.submitIntroCaptureLabel || "Capture";
-  submitIntroCancelButton.textContent = state.cancelLabel || "Cancel";
+  submitIntroPanelTitle.textContent = state.submitIntroPanelTitle || uiCopy["Submit Timestamps"];
+  submitIntroCloseButton.textContent = state.panelCloseLabel || uiCopy["Close"];
+  segmentTypeLabel.textContent = state.submitIntroSegmentTypeLabel || uiCopy["SEGMENT TYPE"];
+  segmentIntroButton.textContent = state.submitIntroSegmentIntroLabel || uiCopy["Intro"];
+  segmentRecapButton.textContent = state.submitIntroSegmentRecapLabel || uiCopy["Recap"];
+  segmentOutroButton.textContent = state.submitIntroSegmentOutroLabel || uiCopy["Outro"];
+  startTimeLabel.textContent = state.submitIntroStartTimeLabel || uiCopy["START TIME (MM:SS)"];
+  endTimeLabel.textContent = state.submitIntroEndTimeLabel || uiCopy["END TIME (MM:SS)"];
+  captureStartButton.textContent = state.submitIntroCaptureLabel || uiCopy["Capture"];
+  captureEndButton.textContent = state.submitIntroCaptureLabel || uiCopy["Capture"];
+  submitIntroCancelButton.textContent = state.cancelLabel || uiCopy["Cancel"];
   submitIntroSubmitButton.textContent = state.isSubmitIntroSubmitting
     ? `${state.submitIntroSubmitLabel || "Submit"}...`
-    : (state.submitIntroSubmitLabel || "Submit");
+    : (state.submitIntroSubmitLabel || uiCopy["Submit"]);
   submitIntroSubmitButton.disabled = Boolean(state.isSubmitIntroSubmitting);
 
   [segmentIntroButton, segmentRecapButton, segmentOutroButton].forEach(button => {
@@ -4532,11 +4541,11 @@ const renderSubmitIntroModal = () => {
 };
 
 const renderP2pConsentModal = () => {
-  p2pConsentTitle.textContent = state.p2pConsentTitle || "P2P Streaming";
+  p2pConsentTitle.textContent = state.p2pConsentTitle || uiCopy["P2P Streaming"];
   p2pConsentBody.textContent = state.p2pConsentBody || "";
-  p2pConsentCloseButton.textContent = state.p2pConsentCancelLabel || "Cancel";
-  p2pConsentCancelButton.textContent = state.p2pConsentCancelLabel || "Cancel";
-  p2pConsentEnableButton.textContent = state.p2pConsentEnableLabel || "Enable P2P";
+  p2pConsentCloseButton.textContent = state.p2pConsentCancelLabel || uiCopy["Cancel"];
+  p2pConsentCancelButton.textContent = state.p2pConsentCancelLabel || uiCopy["Cancel"];
+  p2pConsentEnableButton.textContent = state.p2pConsentEnableLabel || uiCopy["Enable P2P"];
 
   lastRenderedModal = "p2pConsent";
   lastRenderedModalSignature = getP2pConsentModalSignature();
@@ -4566,8 +4575,8 @@ const renderChaptersModal = (modalOpened = false) => {
   const chapters = Array.isArray(state.chapters) ? state.chapters : [];
   const durationMs = Math.max(0, Number(state.durationMs) || 0);
   const positionMs = Math.max(0, Number(state.positionMs) || 0);
-  chaptersPanelTitle.textContent = state.chaptersPanelTitle || "Chapters";
-  chaptersCloseButton.textContent = state.panelCloseLabel || "Close";
+  chaptersPanelTitle.textContent = state.chaptersPanelTitle || uiCopy["Chapters"];
+  chaptersCloseButton.textContent = state.panelCloseLabel || uiCopy["Close"];
   const signature = JSON.stringify(chapters);
   if (signature !== chapterListSignature) {
     chapterListSignature = signature;
@@ -4714,10 +4723,10 @@ const renderChapterControls = () => {
   const showChapters = hasChapters && !state.isInPip;
   setVisible(chaptersButton, showChapters);
   setVisible(codeineChaptersButton, showChapters);
-  codeineChaptersButton.querySelector("span").textContent = state.chaptersLabel || "Chapters";
-  setAttr(codeineChaptersButton, "aria-label", state.chaptersLabel || "Chapters");
-  setTextContent(chaptersLabel, state.chaptersLabel || "Chapters");
-  setActionButtonLabel("chapters", state.chaptersLabel || "Chapters");
+  codeineChaptersButton.querySelector("span").textContent = state.chaptersLabel || uiCopy["Chapters"];
+  setAttr(codeineChaptersButton, "aria-label", state.chaptersLabel || uiCopy["Chapters"]);
+  setTextContent(chaptersLabel, state.chaptersLabel || uiCopy["Chapters"]);
+  setActionButtonLabel("chapters", state.chaptersLabel || uiCopy["Chapters"]);
   renderChapterMarks();
   if (!showChapters && activeModal === "chapters") closePlayerModal(false);
   refreshSeekHover();
@@ -5018,7 +5027,7 @@ const renderOpeningOverlay = suppress => {
   openingOverlay.classList.toggle("has-artwork", Boolean(artworkUrl));
   openingOverlay.classList.toggle("has-progress", hasProgress);
   setAttr(openingOverlay, "aria-hidden", showOpening ? "false" : "true");
-  setAttr(openingBackButton, "aria-label", state.backLabel || "Go back");
+  setAttr(openingBackButton, "aria-label", state.backLabel || uiCopy["Go back"]);
   syncFullscreenButtons();
 
   openingLogoSlot.hidden = !logoUrl;
@@ -5040,19 +5049,19 @@ const renderOpeningOverlay = suppress => {
 const renderPlaybackError = () => {
   const messageText = playbackErrorText();
   const showError = Boolean(messageText);
-  const titleText = String(state.playbackErrorTitle || "Playback error").trim();
-  const actionText = String(state.playbackErrorActionLabel || "Go back").trim();
+  const titleText = String(state.playbackErrorTitle || uiCopy["Playback error"]).trim();
+  const actionText = String(state.playbackErrorActionLabel || uiCopy["Go back"]).trim();
 
   const wasShowingError = playbackError.classList.contains("visible");
   root.classList.toggle("error-active", showError);
   playbackError.classList.toggle("visible", showError);
   playbackError.setAttribute("aria-hidden", showError ? "false" : "true");
-  playbackError.setAttribute("aria-label", titleText || "Playback error");
-  playbackErrorTitle.textContent = titleText || "Playback error";
+  playbackError.setAttribute("aria-label", titleText || uiCopy["Playback error"]);
+  playbackErrorTitle.textContent = titleText || uiCopy["Playback error"];
   playbackErrorMessage.textContent = messageText;
-  playbackErrorActionLabel.textContent = actionText || "Go back";
-  playbackErrorAction.setAttribute("aria-label", actionText || "Go back");
-  setAttr(playbackErrorBackButton, "aria-label", state.backLabel || actionText || "Go back");
+  playbackErrorActionLabel.textContent = actionText || uiCopy["Go back"];
+  playbackErrorAction.setAttribute("aria-label", actionText || uiCopy["Go back"]);
+  setAttr(playbackErrorBackButton, "aria-label", state.backLabel || actionText || uiCopy["Go back"]);
 
   if (showError && !wasShowingError) {
     playbackErrorAction.focus({ preventScroll: true });
@@ -5172,8 +5181,8 @@ const renderNativePlaybackPrompts = () => {
   const showSkip = Boolean(shouldShowSkip && (!skipPromptAutoHidden || state.controlsVisible));
   const showSkipProgress = Boolean(showSkip && !state.controlsVisible && !skipPromptAutoHidden && !state.skipPromptDismissed);
   const skipPromptDisappeared = !showSkip && skipPrompt.classList.contains("visible");
-  skipPromptLabel.textContent = state.skipPromptLabel || "Skip";
-  skipPrompt.setAttribute("aria-label", state.skipPromptLabel || "Skip");
+  skipPromptLabel.textContent = state.skipPromptLabel || uiCopy["Skip"];
+  skipPrompt.setAttribute("aria-label", state.skipPromptLabel || uiCopy["Skip"]);
   skipPrompt.setAttribute("aria-hidden", showSkip ? "false" : "true");
   skipPrompt.classList.toggle("visible", showSkip);
   skipPrompt.classList.toggle("show-progress", showSkipProgress);
@@ -5202,7 +5211,7 @@ const renderNativePlaybackPrompts = () => {
   const showNextEpisode = Boolean(state.nextEpisodeVisible);
   const nextThumbUrl = setImageSource(nextEpisodeThumb, state.nextEpisodeThumbnail);
   const blurNextThumb = Boolean(nextThumbUrl) && Boolean(state.nextEpisodeThumbnailBlurred);
-  nextEpisodeHeader.textContent = state.nextEpisodeHeaderLabel || "Next episode";
+  nextEpisodeHeader.textContent = state.nextEpisodeHeaderLabel || uiCopy["Next episode"];
   const isFiller = Boolean(state.nextEpisodeIsFiller);
   const isMixed = Boolean(state.nextEpisodeIsMixed);
   if (nextEpisodeFillerBadge) nextEpisodeFillerBadge.hidden = !isFiller;
@@ -5210,7 +5219,7 @@ const renderNativePlaybackPrompts = () => {
   nextEpisodeTitle.textContent = state.nextEpisodeTitle || "";
   nextEpisodeStatus.textContent = state.nextEpisodeStatus || "";
   nextEpisodeStatus.hidden = !state.nextEpisodeStatus;
-  nextEpisodeAction.textContent = state.nextEpisodeActionLabel || "Play";
+  nextEpisodeAction.textContent = state.nextEpisodeActionLabel || uiCopy["Play"];
   nextEpisodeExitLabel.textContent = state.nextEpisodeExitLabel || "";
   nextEpisodeExit.hidden = !state.nextEpisodeExitLabel;
   nextEpisodeCard.setAttribute("aria-hidden", showNextEpisode ? "false" : "true");
@@ -5428,8 +5437,8 @@ const renderChrome = () => {
   root.classList.toggle("ui-official", !isCodeineXo);
   root.dataset.playerUi = isCodeineXo ? "codeinexo" : "official";
   const timeLabelAria = timeLabelShowRemaining
-    ? (state.showElapsedTimeLabel || "Show elapsed time")
-    : (state.showRemainingTimeLabel || "Show remaining time");
+    ? (state.showElapsedTimeLabel || uiCopy["Show elapsed time"])
+    : (state.showRemainingTimeLabel || uiCopy["Show remaining time"]);
   root.classList.toggle("pip-mode", Boolean(state.isInPip));
   root.classList.toggle("mini-player", Boolean(state.isInPip && state.isMiniPlayer));
   if ((!state.isInPip || state.isMiniPlayer) && isPipLocked) setPipLocked(false);
@@ -5458,38 +5467,38 @@ const renderChrome = () => {
     if (!button) return;
     setAttr(button, "aria-disabled", String(parentalGuideUnavailable));
     if (parentalGuideUnavailable) button.removeAttribute("data-tooltip");
-    else setAttr(button, "data-tooltip", "Show parental guide");
+    else setAttr(button, "data-tooltip", uiCopy["Show parental guide"]);
     button.inert = chromeHidden || showOpening || Boolean(state.isInPip) || (button === title ? isCodeineXo : !isCodeineXo);
   });
   setText(episode, state.episodeText);
   setText(streamTitle, state.streamTitle);
   setText(providerName, state.providerName);
   renderPlayerBadges();
-  setTextContent(resizeLabel, state.resizeModeLabel || "Fit");
+  setTextContent(resizeLabel, state.resizeModeLabel || uiCopy["Fit"]);
   setTextContent(speedLabel, state.playbackSpeedLabel || "1x");
-  setTextContent(subtitlesLabel, state.subtitlesLabel || "Subs");
-  setTextContent(audioLabel, state.audioLabel || "Audio");
-  setTextContent(sourcesLabel, state.sourcesLabel || "Sources");
-  setTextContent(episodesLabel, state.episodesLabel || "Episodes");
+  setTextContent(subtitlesLabel, state.subtitlesLabel || uiCopy["Subs"]);
+  setTextContent(audioLabel, state.audioLabel || uiCopy["Audio"]);
+  setTextContent(sourcesLabel, state.sourcesLabel || uiCopy["Sources"]);
+  setTextContent(episodesLabel, state.episodesLabel || uiCopy["Episodes"]);
   setAttr(timeLabel, "aria-label", timeLabelAria);
   setAttr(timeLabel, "data-tooltip", timeLabelAria);
-  setActionButtonLabel("resize", state.resizeModeLabel || "Fit");
+  setActionButtonLabel("resize", state.resizeModeLabel || uiCopy["Fit"]);
   setActionButtonLabel("speed", state.playbackSpeedLabel || "1x");
-  setActionButtonLabel("subtitles", state.subtitlesLabel || "Subs");
-  setActionButtonLabel("audio", state.audioLabel || "Audio");
-  setActionButtonLabel("sources", state.sourcesLabel || "Sources");
-  setActionButtonLabel("episodes", state.episodesLabel || "Episodes");
+  setActionButtonLabel("subtitles", state.subtitlesLabel || uiCopy["Subs"]);
+  setActionButtonLabel("audio", state.audioLabel || uiCopy["Audio"]);
+  setActionButtonLabel("sources", state.sourcesLabel || uiCopy["Sources"]);
+  setActionButtonLabel("episodes", state.episodesLabel || uiCopy["Episodes"]);
   if (pipButton) {
     const pipLabel = String(state.pipLabel || "").trim();
     setAttr(pipButton, "aria-label", pipLabel);
     pipButton.hidden = !pipLabel;
   }
-  const miniLabel = String(state.minimizeLabel || "Mini player").trim();
+  const miniLabel = String(state.minimizeLabel || uiCopy["Mini player"]).trim();
   if (miniPlayerButton) {
     setAttr(miniPlayerButton, "aria-label", miniLabel);
   }
   const isEnhancementActive = Boolean(state.animeUpscalerEnabled || (state.svpActive && state.svpAvailable !== false));
-  const enhancementsTitle = isEnhancementActive ? "Enhancements (Active)" : "Enhancements";
+  const enhancementsTitle = isEnhancementActive ? uiCopy["Enhancements (Active)"] : uiCopy["Enhancements"];
   const classicShadersButton = shadersButton || document.querySelector('.action[data-command="shaders"]');
   if (classicShadersButton) {
     classicShadersButton.classList.toggle("active", isEnhancementActive);
@@ -5540,26 +5549,26 @@ const renderChrome = () => {
   setVisible(sourcesButton, Boolean(state.showSources));
   setVisible(qualityButton, hasHlsQualityOptions());
   syncQualityTierIcons();
-  setActionButtonLabel("quality", state.qualityPanelTitle || "Quality");
+  setActionButtonLabel("quality", state.qualityPanelTitle || uiCopy["Quality"]);
   const qualityLabelElement = document.getElementById("qualityLabel");
-  if (qualityLabelElement) setTextContent(qualityLabelElement, state.qualityPanelTitle || "Quality");
+  if (qualityLabelElement) setTextContent(qualityLabelElement, state.qualityPanelTitle || uiCopy["Quality"]);
   setVisible(episodesButton, Boolean(state.showEpisodes));
   renderChapterControls();
   syncActionFocusState();
 
   const playPauseLabel = isPlaying ? state.pauseLabel : state.playLabel;
   if (toggle) {
-    setAttr(toggle, "aria-label", playPauseLabel || (isPlaying ? "Pause" : "Play"));
+    setAttr(toggle, "aria-label", playPauseLabel || (isPlaying ? uiCopy["Pause"] : uiCopy["Play"]));
   }
   if (toggleIcon) {
     setAttr(toggleIcon, "href", isPlaying ? "#icon-pause" : "#icon-play");
   }
   if (toggleLabel) {
-    setTextContent(toggleLabel, playPauseLabel || (isPlaying ? "Pause" : "Play"));
+    setTextContent(toggleLabel, playPauseLabel || (isPlaying ? uiCopy["Pause"] : uiCopy["Play"]));
   }
   if (nextEpisodeButton) {
     nextEpisodeButton.hidden = !state.nextEpisodePlayable;
-    const nextLabel = state.nextEpisodeHeaderLabel || "Next episode";
+    const nextLabel = state.nextEpisodeHeaderLabel || uiCopy["Next episode"];
     setAttr(nextEpisodeButton, "aria-label", nextLabel);
     if (nextEpisodeButtonLabel) setTextContent(nextEpisodeButtonLabel, nextLabel);
   }
@@ -5568,14 +5577,14 @@ const renderChrome = () => {
     if (codeineTitle) setTextContent(codeineTitle, state.title || "");
     if (codeineEpisode) setText(codeineEpisode, state.episodeText);
     if (codeineToggle) {
-      setAttr(codeineToggle, "aria-label", playPauseLabel || (isPlaying ? "Pause" : "Play"));
+      setAttr(codeineToggle, "aria-label", playPauseLabel || (isPlaying ? uiCopy["Pause"] : uiCopy["Play"]));
     }
     if (codeineToggleIcon) {
       setAttr(codeineToggleIcon, "href", isPlaying ? "#icon-pause" : "#icon-play");
     }
     if (codeineNextEpisodeButton) {
       codeineNextEpisodeButton.hidden = !state.nextEpisodePlayable;
-      const nextLabel = state.nextEpisodeHeaderLabel || "Next episode";
+      const nextLabel = state.nextEpisodeHeaderLabel || uiCopy["Next episode"];
       setAttr(codeineNextEpisodeButton, "aria-label", nextLabel);
     }
     if (codeinePipButton) {
@@ -5589,11 +5598,11 @@ const renderChrome = () => {
       document.getElementById("codeineMiniPlayerLabel").textContent = miniLabel;
     }
     if (codeineBackButton) {
-      setAttr(codeineBackButton, "aria-label", state.closeLabel || "Close player");
+      setAttr(codeineBackButton, "aria-label", state.closeLabel || uiCopy["Close player"]);
     }
     setVisible(codeineSourcesButton, Boolean(state.showSources));
     setVisible(codeineQualityButton, hasHlsQualityOptions());
-    if (codeineQualityButton) setAttr(codeineQualityButton, "aria-label", state.qualityPanelTitle || "Quality");
+    if (codeineQualityButton) setAttr(codeineQualityButton, "aria-label", state.qualityPanelTitle || uiCopy["Quality"]);
     setVisible(codeineEpisodesButton, Boolean(state.showEpisodes));
     if (codeineShadersButton) {
       codeineShadersButton.classList.toggle("active", isEnhancementActive);
@@ -5602,9 +5611,9 @@ const renderChrome = () => {
   }
 
   syncFullscreenButtons();
-  setAttr(backButton, "aria-label", state.closeLabel || "Close player");
-  setAttr(submitIntroButton, "aria-label", state.submitIntroLabel || "Submit Intro");
-  setAttr(videoSettingsButton, "aria-label", state.videoSettingsLabel || "Video settings");
+  setAttr(backButton, "aria-label", state.closeLabel || uiCopy["Close player"]);
+  setAttr(submitIntroButton, "aria-label", state.submitIntroLabel || uiCopy["Submit Intro"]);
+  setAttr(videoSettingsButton, "aria-label", state.videoSettingsLabel || uiCopy["Video settings"]);
   setProgress(positionMs, durationMs, bufferedPositionMs);
   if (showError) {
     skipPrompt.classList.remove("visible", "show-progress");
@@ -5797,7 +5806,7 @@ const requestPlaybackState = (eventType, revealControls) => {
   };
   renderChrome();
   send(eventType, nextIsPlaying ? 1 : 0);
-  showPlayerToast(nextIsPlaying ? toastLabel("toastPlayingLabel", "Playing") : toastLabel("toastPausedLabel", "Paused"));
+  showPlayerToast(nextIsPlaying ? toastLabel("toastPlayingLabel", uiCopy["Playing"]) : toastLabel("toastPausedLabel", uiCopy["Paused"]));
 
   window.clearTimeout(pendingPlaybackTimer);
   pendingPlaybackTimer = window.setTimeout(() => {
@@ -6004,7 +6013,7 @@ const fallbackCheatSheet = () => {
     return words.charAt(0).toUpperCase() + words.slice(1);
   };
   return {
-    title: "Keyboard shortcuts",
+    title: uiCopy["Keyboard shortcuts"],
     groups: [{
       title: "",
       items: actions.map(action => ({
@@ -6025,7 +6034,7 @@ const renderCheatSheet = () => {
   panel.className = "shortcut-sheet-panel";
   const heading = document.createElement("div");
   heading.className = "shortcut-sheet-title";
-  heading.textContent = sheet.title || "Keyboard shortcuts";
+  heading.textContent = sheet.title || uiCopy["Keyboard shortcuts"];
   panel.appendChild(heading);
   const columns = document.createElement("div");
   columns.className = "shortcut-sheet-columns";
@@ -6408,15 +6417,15 @@ window.addEventListener("blur", () => {
 const cycleAudioTrack = () => {
   const tracks = normalizeTracks(state.audioTracks);
   if (!tracks || tracks.length === 0) {
-    showPlayerToast(toastLabel("toastNoAudioTracksLabel", "No audio tracks available"));
+    showPlayerToast(toastLabel("toastNoAudioTracksLabel", uiCopy["No audio tracks available"]));
     return;
   }
   const currentIndex = tracks.findIndex(t => t.selected);
   const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % tracks.length : 0;
   const nextTrack = tracks[nextIndex];
   send("selectAudioTrack", trackIdValue(nextTrack));
-  const trackLabel = nextTrack.label || nextTrack.title || nextTrack.language || `Track ${nextIndex + 1}`;
-  showPlayerToast(`${toastLabel("toastAudioLabel", "Audio")}: ${trackLabel}`);
+  const trackLabel = nextTrack.label || nextTrack.title || nextTrack.language || `${uiCopy["Track"]} ${nextIndex + 1}`;
+  showPlayerToast(`${toastLabel("toastAudioLabel", uiCopy.Audio)}: ${trackLabel}`);
 };
 
 const cycleSubtitleTrack = () => {
@@ -6430,10 +6439,10 @@ const cycleSubtitleTrack = () => {
       } else {
         send("selectBuiltInSubtitleTrack", next.index);
       }
-      showPlayerToast(`${toastLabel("toastSubtitlesLabel", "Subtitles")}: ${next.title || next.sourceLabel || next.languageKey || "Track 1"}`);
+      showPlayerToast(`${toastLabel("toastSubtitlesLabel", uiCopy.Subtitles)}: ${next.title || next.sourceLabel || next.languageKey || uiCopy["Track 1"]}`);
     } else if (currentIndex >= options.length - 1) {
       send("selectBuiltInSubtitleTrack", -1);
-      showPlayerToast(`${toastLabel("toastSubtitlesLabel", "Subtitles")}: ${toastLabel("toastOffLabel", "Off")}`);
+      showPlayerToast(`${toastLabel("toastSubtitlesLabel", uiCopy.Subtitles)}: ${toastLabel("toastOffLabel", uiCopy.Off)}`);
     } else {
       const next = options[currentIndex + 1];
       if (next.kind === "addon") {
@@ -6441,7 +6450,7 @@ const cycleSubtitleTrack = () => {
       } else {
         send("selectBuiltInSubtitleTrack", next.index);
       }
-      showPlayerToast(`${toastLabel("toastSubtitlesLabel", "Subtitles")}: ${next.title || next.sourceLabel || next.languageKey || `Track ${currentIndex + 2}`}`);
+      showPlayerToast(`${toastLabel("toastSubtitlesLabel", uiCopy.Subtitles)}: ${next.title || next.sourceLabel || next.languageKey || `${uiCopy.Track} ${currentIndex + 2}`}`);
     }
     return;
   }
@@ -6452,19 +6461,19 @@ const cycleSubtitleTrack = () => {
     if (currentIndex === -1) {
       const next = tracks[0];
       send("selectBuiltInSubtitleTrack", next.index);
-      showPlayerToast(`${toastLabel("toastSubtitlesLabel", "Subtitles")}: ${next.label || next.title || next.language || "Track 1"}`);
+      showPlayerToast(`${toastLabel("toastSubtitlesLabel", uiCopy.Subtitles)}: ${next.label || next.title || next.language || uiCopy["Track 1"]}`);
     } else if (currentIndex >= tracks.length - 1) {
       send("selectBuiltInSubtitleTrack", -1);
-      showPlayerToast(`${toastLabel("toastSubtitlesLabel", "Subtitles")}: ${toastLabel("toastOffLabel", "Off")}`);
+      showPlayerToast(`${toastLabel("toastSubtitlesLabel", uiCopy.Subtitles)}: ${toastLabel("toastOffLabel", uiCopy.Off)}`);
     } else {
       const next = tracks[currentIndex + 1];
       send("selectBuiltInSubtitleTrack", next.index);
-      showPlayerToast(`${toastLabel("toastSubtitlesLabel", "Subtitles")}: ${next.label || next.title || next.language || `Track ${currentIndex + 2}`}`);
+      showPlayerToast(`${toastLabel("toastSubtitlesLabel", uiCopy.Subtitles)}: ${next.label || next.title || next.language || `${uiCopy.Track} ${currentIndex + 2}`}`);
     }
     return;
   }
 
-  showPlayerToast(toastLabel("toastNoSubtitlesLabel", "No subtitles available"));
+  showPlayerToast(toastLabel("toastNoSubtitlesLabel", uiCopy["No subtitles available"]));
 };
 
 document.querySelectorAll("[data-command]").forEach(button => {
@@ -6645,7 +6654,7 @@ const changeSubtitleDelay = (delta, showToast = true) => {
     subtitleDelayValue.textContent = formatDelay(nextDelay);
   }
   if (showToast) {
-    const label = state.subtitleDelayLabel || "Subtitle Delay";
+    const label = state.subtitleDelayLabel || uiCopy["Subtitle Delay"];
     showPlayerToast(`${label} ${formatDelay(nextDelay)}`);
   }
   send("subtitleDelayDelta", delta);
@@ -7011,7 +7020,7 @@ submitIntroSubmitButton.addEventListener("click", event => {
   const start = parseIntroTime(submitIntroDraft.startTime);
   const end = parseIntroTime(submitIntroDraft.endTime);
   if (start == null || end == null || end <= start) {
-    submitIntroDraft.status = "Check the start and end times.";
+    submitIntroDraft.status = uiCopy["Check the start and end times."];
     renderSubmitIntroModal();
     return;
   }
@@ -7610,7 +7619,7 @@ function hideSeekrPreview() {
 
 const syncClockTooltip = () => {
   if (!torrentStatsClock) return;
-  setAttr(torrentStatsClock, "data-tooltip", chromeAutoHidePinned ? "Allow controls to hide" : "Keep controls visible");
+  setAttr(torrentStatsClock, "data-tooltip", chromeAutoHidePinned ? uiCopy["Allow controls to hide"] : uiCopy["Keep controls visible"]);
 };
 
 if (torrentStatsClock) {
@@ -7904,8 +7913,8 @@ codeineQuickDrawer.addEventListener("keydown", event => {
   if (!items.length) return;
   const index = items.indexOf(document.activeElement);
   let next = -1;
-  if (event.key === "ArrowDown" || event.key === "ArrowRight") next = index < 0 ? 0 : (index + 1) % items.length;
-  else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length;
+  if (event.key === "ArrowDown" || event.key === (rtlMenus ? "ArrowLeft" : "ArrowRight")) next = index < 0 ? 0 : (index + 1) % items.length;
+  else if (event.key === "ArrowUp" || event.key === (rtlMenus ? "ArrowRight" : "ArrowLeft")) next = index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length;
   else if (event.key === "Home") next = 0;
   else if (event.key === "End") next = items.length - 1;
   if (next >= 0) items[next].focus({ preventScroll: true });
@@ -8057,11 +8066,11 @@ const toggleCodeineTimeRemaining = event => {
 
 if (codeineDuration) {
   codeineDuration.addEventListener("click", toggleCodeineTimeRemaining);
-  codeineDuration.setAttribute("data-tooltip", "Toggle remaining time");
+  codeineDuration.setAttribute("data-tooltip", uiCopy["Toggle remaining time"]);
 }
 if (codeinePosition) {
   codeinePosition.addEventListener("click", toggleCodeineTimeRemaining);
-  codeinePosition.setAttribute("data-tooltip", "Toggle remaining time");
+  codeinePosition.setAttribute("data-tooltip", uiCopy["Toggle remaining time"]);
 }
 
 let lastNativeAudioTracks = [];
@@ -9185,7 +9194,7 @@ const runShortcutAction = (action, event) => {
       syncEyeFilterOverlay();
       if (activeModal === "eyeFilter") renderEyeFilterModal();
       send("setEyeFilterEnabled", next ? 1 : 0);
-      showPlayerToast(`Eye filter: ${next ? toastLabel("toastOnLabel", "On") : toastLabel("toastOffLabel", "Off")}`);
+      showPlayerToast(`${uiCopy["Eye filter:"]} ${next ? toastLabel("toastOnLabel", uiCopy.On) : toastLabel("toastOffLabel", uiCopy.Off)}`);
       return true;
     }
     case "grainFilterToggle": {
@@ -9193,7 +9202,7 @@ const runShortcutAction = (action, event) => {
       setLocalState("grainFilterEnabled", next);
       if (activeModal === "eyeFilter") renderEyeFilterModal();
       send("setGrainFilterEnabled", next ? 1 : 0);
-      showPlayerToast(`Frosted matte filter: ${next ? toastLabel("toastOnLabel", "On") : toastLabel("toastOffLabel", "Off")}`);
+      showPlayerToast(`${uiCopy["Frosted matte filter:"]} ${next ? toastLabel("toastOnLabel", uiCopy.On) : toastLabel("toastOffLabel", uiCopy.Off)}`);
       return true;
     }
     case "screenshot":
@@ -9321,7 +9330,7 @@ document.addEventListener("keydown", event => {
         event.preventDefault();
         let selectedIndex = chips.findIndex(el => el.classList.contains("selected"));
         if (selectedIndex === -1) selectedIndex = 0;
-        const nextIndex = event.code === "ArrowRight"
+        const nextIndex = event.code === (rtlMenus ? "ArrowLeft" : "ArrowRight")
           ? (selectedIndex + 1) % chips.length
           : (selectedIndex - 1 + chips.length) % chips.length;
         if (nextIndex !== selectedIndex) {
