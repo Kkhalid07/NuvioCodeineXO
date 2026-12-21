@@ -7,6 +7,7 @@ import com.nuvio.app.core.ui.LocalDesktopSidebarContentInset
 import com.nuvio.app.core.ui.FrostedGlassTokens
 import com.nuvio.app.core.ui.frostedGlassShadow
 import com.nuvio.app.core.ui.frostedGlassBorder
+import com.nuvio.app.core.ui.rememberInitialContentStage
 import com.nuvio.app.core.ui.LocalSurfaceStyle
 import com.nuvio.app.core.ui.DarkGlassSurfaceColor
 import com.nuvio.app.core.ui.DarkGlassPanelContent
@@ -305,7 +306,8 @@ internal fun AppTabHost(
         Box(Modifier.fillMaxSize().padding(start = if (tab == AppScreenTab.Home) 0.dp else sidebarInset)) {
         when (tab) {
             AppScreenTab.Home -> {
-                key(state.homeContentGeneration) {
+                val mountStage = rememberInitialContentStage(lastStage = 1, key = state.homeContentGeneration)
+                if (mountStage == 1) key(state.homeContentGeneration) {
                     CompositionLocalProvider(LocalDimWatchedPosters provides rememberWatchedTitlesFilter().dims) {
                         HomeScreen(
                             modifier = Modifier.fillMaxSize(),

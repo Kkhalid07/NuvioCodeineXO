@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -27,6 +26,9 @@ import com.nuvio.app.features.watching.application.WatchingState
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.delay
+import com.nuvio.app.core.ui.ScreenActivityEffect
+import com.nuvio.app.isWindows
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
@@ -93,20 +95,22 @@ private fun HomeCatalogRowSectionContent(
         val isLandscapeMode = posterCardStyle.catalogLandscapeModeEnabled
         val alwaysShowLandscapeClearlogo = posterCardStyle.alwaysShowLandscapeClearlogo
         val animatedPrefetch = posterCardStyle.animatedArtworkMode != AnimatedArtworkMode.Off
-        LaunchedEffect(rowState, section.key, entries, isLandscapeMode, alwaysShowLandscapeClearlogo, animatedPrefetch) {
-            // Give fast vertical flings a brief settle window before enqueuing off-screen row decodes.
-            delay(DesktopRowPrefetchSettleDelayMs)
+        ScreenActivityEffect(rowState, section.key, entries, isLandscapeMode, alwaysShowLandscapeClearlogo, animatedPrefetch) { active ->
+            if (!active) return@ScreenActivityEffect
             snapshotFlow {
-                rowState.layoutInfo.visibleItemsInfo.lastOrNull()?.index
+                if (isWindows && rowState.isScrollInProgress) null
+                else rowState.layoutInfo.visibleItemsInfo.lastOrNull()?.index
             }
                 .distinctUntilChanged()
-                .collect { lastVisible ->
-                    if (lastVisible == null) return@collect
+                .collectLatest { lastVisible ->
+                    if (lastVisible == null) return@collectLatest
+                    delay(if (isWindows) 180L else DesktopRowPrefetchSettleDelayMs)
+                    val aheadCount = if (isWindows) 3 else DesktopRowPrefetchAheadCount
                     prefetchDesktopPosterItems(
                         platformContext = platformContext,
                         items = entries,
                         startIndex = lastVisible + 1,
-                        endIndexExclusive = lastVisible + DesktopRowPrefetchAheadCount + 1,
+                        endIndexExclusive = lastVisible + aheadCount + 1,
                         isLandscapeMode = isLandscapeMode,
                         alwaysShowLandscapeClearlogo = alwaysShowLandscapeClearlogo,
                         animated = animatedPrefetch,

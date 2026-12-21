@@ -129,7 +129,7 @@ internal fun ProfileAvatarFlightOverlay(handoff: ProfileAvatarHandoff, modifier:
     LaunchedEffect(flight.profileIndex, flight.homeReady) {
         if (!flight.homeReady) {
             response.animateTo(1f, tween(navigationMotionDuration(85)))
-            staging.animateTo(1f, tween(navigationMotionDuration(235), easing = FastOutSlowInEasing))
+            staging.animateTo(1f, tween(navigationMotionDuration(300), easing = FastOutSlowInEasing))
         }
     }
     LaunchedEffect(flight.homeReady, flight.profileIndex) {
@@ -143,7 +143,7 @@ internal fun ProfileAvatarFlightOverlay(handoff: ProfileAvatarHandoff, modifier:
         if (destination == null) {
             opacity.animateTo(0f, tween(navigationMotionDuration(115)))
         } else {
-            progress.animateTo(1f, tween(navigationMotionDuration(360), easing = FastOutSlowInEasing))
+            progress.animateTo(1f, tween(navigationMotionDuration(560), easing = FastOutSlowInEasing))
         }
         handoff.reset()
     }

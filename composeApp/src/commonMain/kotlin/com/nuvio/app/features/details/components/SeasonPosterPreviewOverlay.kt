@@ -6,15 +6,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -102,7 +104,7 @@ internal fun Modifier.seasonPosterPreviewAnchor(
         else controller.update(token, anchor)
     }
     return onGloballyPositioned {
-        bounds = Rect(it.positionInRoot(), androidx.compose.ui.geometry.Size(it.size.width.toFloat(), it.size.height.toFloat()))
+        bounds = Rect(it.positionInRoot(), Size(it.size.width.toFloat(), it.size.height.toFloat()))
         clippedBounds = it.boundsInRoot()
     }
 }
@@ -183,10 +185,12 @@ internal fun SeasonPosterPreviewOverlay(
             outgoingOwner = null
         }
     }
-    Box(modifier.fillMaxSize().onGloballyPositioned { hostBounds = it.boundsInRoot() }
+    Box(modifier.fillMaxSize().onGloballyPositioned {
+        hostBounds = Rect(it.positionInRoot(), Size(it.size.width.toFloat(), it.size.height.toFloat()))
+    }
         .excludeFromRemoteNavigation().clearAndSetSemantics { }) {
         if (!blocked && anchor != null && position != null) {
-            Box(Modifier.offset { position }.size(SeasonPreviewWidth, SeasonPreviewHeight).graphicsLayer {
+            Box(Modifier.align(AbsoluteAlignment.TopLeft).absoluteOffset { position }.size(SeasonPreviewWidth, SeasonPreviewHeight).graphicsLayer {
                 alpha = opacity.value
                 scaleX = 0.94f + 0.06f * alpha
                 scaleY = scaleX

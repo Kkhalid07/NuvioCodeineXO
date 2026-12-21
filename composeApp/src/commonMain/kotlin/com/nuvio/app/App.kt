@@ -110,26 +110,17 @@ internal fun AppEnvironment(content: @Composable () -> Unit) {
                 .build()
         }
     }
-    val selectedTheme by remember {
-        ThemeSettingsRepository.ensureLoaded()
-        ThemeSettingsRepository.selectedTheme
-    }.collectAsStateWithLifecycle()
+    val selectedTheme by ThemeSettingsRepository.selectedTheme.collectAsStateWithLifecycle()
     val surfaceStyle by ThemeSettingsRepository.surfaceStyle.collectAsStateWithLifecycle()
     val amoledEnabled by remember {
         ThemeSettingsRepository.amoledEnabled
     }.collectAsStateWithLifecycle()
 
-    val auraBackgroundEnabled by remember {
-        ThemeSettingsRepository.ensureLoaded()
-        ThemeSettingsRepository.auraBackgroundEnabled
-    }.collectAsStateWithLifecycle()
+    val auraBackgroundEnabled by ThemeSettingsRepository.auraBackgroundEnabled.collectAsStateWithLifecycle()
 
     val auraSettings by ThemeSettingsRepository.auraSettings.collectAsStateWithLifecycle()
     val customThemeColors by ThemeSettingsRepository.customThemeColors.collectAsStateWithLifecycle()
-    val appScale by remember {
-        ThemeSettingsRepository.ensureLoaded()
-        ThemeSettingsRepository.appScale
-    }.collectAsStateWithLifecycle()
+    val appScale by ThemeSettingsRepository.appScale.collectAsStateWithLifecycle()
 
     // Read once here so episode cards need no per-card settings collector.
     val unblurEpisodesOnHover by remember {

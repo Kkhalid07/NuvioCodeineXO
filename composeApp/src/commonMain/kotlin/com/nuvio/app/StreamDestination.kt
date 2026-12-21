@@ -1180,6 +1180,18 @@ internal fun StreamDestination(
                 episodeNumber = launch.episodeNumber,
                 episodeTitle = launch.episodeTitle,
                 episodeThumbnail = launch.episodeThumbnail,
+                onOpenDetails = {
+                    navController.navigate(
+                        DetailRoute(
+                            type = launch.parentMetaType ?: launch.type,
+                            id = launch.parentMetaId ?: effectiveVideoId,
+                            title = launch.title,
+                            posterUrl = launch.poster,
+                            initialSeasonNumber = launch.seasonNumber,
+                            initialEpisodeNumber = launch.episodeNumber,
+                        ),
+                    )
+                },
                 resumePositionMs = launch.resumePositionMs,
                 resumeProgressFraction = launch.resumeProgressFraction,
                 manualSelection = launch.manualSelection,

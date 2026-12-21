@@ -1,6 +1,7 @@
 package com.nuvio.app.features.home
 
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -45,16 +46,18 @@ class HomeHeroPagerTest {
         swipeRight()
         assertSettledHero(expectedIndex = 7)
 
-        compose.mainClock.advanceTimeBy(6_000L)
+        compose.mainClock.advanceTimeBy(8_000L)
         assertSettledHero(expectedIndex = 0)
     }
 
     private fun showHero() {
+        val scrolledHomeListState = LazyListState(firstVisibleItemIndex = 1)
         compose.setContent {
             MaterialTheme {
                 HomeHeroSection(
                     items = items,
                     modifier = Modifier.width(960.dp).testTag("hero"),
+                    listState = scrolledHomeListState,
                 )
             }
         }

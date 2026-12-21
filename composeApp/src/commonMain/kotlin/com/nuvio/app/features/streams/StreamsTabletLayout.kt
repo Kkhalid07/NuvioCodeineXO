@@ -16,6 +16,7 @@ import com.nuvio.app.core.ui.nuvio
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -119,6 +120,7 @@ internal fun TabletStreamsLayout(
     onStreamLongPress: (StreamItem) -> Unit,
     onStreamSecondaryClick: (StreamItem, Offset) -> Unit,
     onRefresh: () -> Unit,
+    onOpenDetails: () -> Unit = {},
     modifier: Modifier = Modifier,
     carriedBackdrop: Painter? = null,
 ) {
@@ -145,6 +147,7 @@ internal fun TabletStreamsLayout(
             onStreamLongPress = onStreamLongPress,
             onStreamSecondaryClick = onStreamSecondaryClick,
             onRefresh = onRefresh,
+            onOpenDetails = onOpenDetails,
             modifier = modifier,
         )
         return
@@ -198,6 +201,7 @@ internal fun TabletStreamsLayout(
                         episodeNumber = episodeNumber,
                         episodeTitle = episodeTitle,
                         showTitle = title,
+                        onOpenDetails = onOpenDetails,
                     )
                 }
             } else {
@@ -205,6 +209,7 @@ internal fun TabletStreamsLayout(
                     description = description,
                     title = title,
                     logo = logo,
+                    onOpenDetails = onOpenDetails,
                 )
             }
         }
@@ -370,6 +375,7 @@ private fun LegacyTabletStreamsLayout(
     onStreamLongPress: (StreamItem) -> Unit,
     onStreamSecondaryClick: (StreamItem, Offset) -> Unit,
     onRefresh: () -> Unit,
+    onOpenDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val hazeState = rememberHazeState()
@@ -458,12 +464,14 @@ private fun LegacyTabletStreamsLayout(
                         episodeNumber = episodeNumber,
                         episodeTitle = episodeTitle,
                         showTitle = title,
+                        onOpenDetails = onOpenDetails,
                     )
                 } else {
                     TabletMovieInfoPanel(
                         description = description,
                         title = title,
                         logo = logo,
+                        onOpenDetails = onOpenDetails,
                     )
                 }
             }
@@ -575,18 +583,21 @@ private fun InfoPanelColumn(
 private fun InfoPanelLogo(
     logoUrl: String,
     contentDescription: String,
+    onClick: () -> Unit,
     onError: () -> Unit,
 ) {
     var logoAspect by rememberLogoAspectRatio(logoUrl)
     AsyncImage(
         model = logoUrl,
         contentDescription = contentDescription,
-        modifier = Modifier.balancedLogoSize(
-            logoAspect,
-            maxWidth = 560.dp,
-            maxHeight = 120.dp,
-            verticalAlignment = Alignment.Bottom,
-        ),
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .balancedLogoSize(
+                logoAspect,
+                maxWidth = 560.dp,
+                maxHeight = 120.dp,
+                verticalAlignment = Alignment.Bottom,
+            ),
         alignment = if (centerStreamInfo) Alignment.Center else Alignment.CenterStart,
         contentScale = ContentScale.Fit,
         onSuccess = { logoAspect = it.painter.logoAspectRatioOrNull() },
@@ -595,7 +606,7 @@ private fun InfoPanelLogo(
 }
 
 @Composable
-private fun InfoPanelTitle(text: String) {
+private fun InfoPanelTitle(text: String, onClick: () -> Unit) {
     Text(
         text = text,
         style = MaterialTheme.typography.displayLarge.copy(
@@ -609,6 +620,7 @@ private fun InfoPanelTitle(text: String) {
         color = Color.White,
         maxLines = 3,
         overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.clickable(onClick = onClick),
     )
 }
 
@@ -617,6 +629,7 @@ private fun TabletMovieInfoPanel(
     description: String? = null,
     title: String,
     logo: String?,
+    onOpenDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var logoLoadError by remember(logo) { mutableStateOf(false) }
@@ -624,9 +637,9 @@ private fun TabletMovieInfoPanel(
 
     InfoPanelColumn(modifier) {
         if (logoUrl != null && !logoLoadError) {
-            InfoPanelLogo(logoUrl, title) { logoLoadError = true }
+            InfoPanelLogo(logoUrl, title, onOpenDetails) { logoLoadError = true }
         } else if (title.isNotBlank()) {
-            InfoPanelTitle(title)
+            InfoPanelTitle(title, onOpenDetails)
         } else {
             Text(
                 text = stringResource(Res.string.streams_no_metadata),
@@ -650,6 +663,7 @@ private fun TabletEpisodeInfoPanel(
     episodeNumber: Int,
     episodeTitle: String?,
     showTitle: String,
+    onOpenDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var logoLoadError by remember(logo) { mutableStateOf(false) }
@@ -657,9 +671,9 @@ private fun TabletEpisodeInfoPanel(
 
     InfoPanelColumn(modifier) {
         if (logoUrl != null && !logoLoadError) {
-            InfoPanelLogo(logoUrl, showTitle) { logoLoadError = true }
+            InfoPanelLogo(logoUrl, showTitle, onOpenDetails) { logoLoadError = true }
         } else {
-            InfoPanelTitle(showTitle)
+            InfoPanelTitle(showTitle, onOpenDetails)
         }
 
         Spacer(modifier = Modifier.height(NuvioTokens.Space.s20))

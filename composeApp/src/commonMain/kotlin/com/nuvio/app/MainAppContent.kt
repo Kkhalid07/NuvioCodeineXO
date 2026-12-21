@@ -54,6 +54,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -268,6 +269,7 @@ internal fun MainAppContent(
     useNativeTabBar: Boolean = false,
     useTabletFloatingTabBar: Boolean = false,
     ownsAppRuntime: Boolean = true,
+    warmRepositoriesOnMount: Boolean = true,
     onNavigate: ((AppRoute, launchSingleTop: Boolean) -> Unit)? = null,
     onGoBack: (() -> Unit)? = null,
     onReplace: ((AppRoute) -> Unit)? = null,
@@ -334,9 +336,8 @@ internal fun MainAppContent(
         val libraryScrollToTopRequests = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
         val settingsRootActionRequests = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
 
-        LaunchedEffect(ownsAppRuntime) {
-            if (!ownsAppRuntime) return@LaunchedEffect
-            warmProfileBoundRepositories()
+        LaunchedEffect(ownsAppRuntime, warmRepositoriesOnMount) {
+            if (ownsAppRuntime && warmRepositoriesOnMount) warmProfileBoundRepositories()
         }
         val currentRoute = navBackStack.lastOrNull() as? AppRoute
         LaunchedEffect(currentRoute, selectedTab, shuffleSelected) {
@@ -716,7 +717,18 @@ internal fun MainAppContent(
 
     var profileSwitchLoading by remember { mutableStateOf(false) }
 
-    val rootContentReady = !ownsAppRuntime || (initialHomeReady && !profileSwitchLoading)
+    var windowsShellReady by remember(appContentGeneration) { mutableStateOf(false) }
+    LaunchedEffect(appContentGeneration, ownsAppRuntime) {
+        if (isWindows && ownsAppRuntime) {
+            // Keep the profile overlay through Home's first content frame. The existing
+            // catalog timeout still releases it when add-ons are slow or unavailable.
+            snapshotFlow { initialHomeReady }.first { it }
+            repeat(2) { withFrameNanos { } }
+            windowsShellReady = true
+        }
+    }
+    val shellReady = if (isWindows) windowsShellReady else initialHomeReady
+    val rootContentReady = !ownsAppRuntime || (shellReady && !profileSwitchLoading)
 
     LaunchedEffect(
         rootContentReady,
@@ -2080,12 +2092,14 @@ internal fun MainAppContent(
                             activateTab(AppScreenTab.Home)
                             coroutineScope.launch {
                                 try {
+                                    withContext(Dispatchers.Default) {
+                                        ProfileRepository.preload(profile.profileIndex)
+                                    }
                                     ProfileRepository.switchToProfile(profile.profileIndex)
                                     warmProfileBoundRepositories()
                                     withContext(Dispatchers.Default) {
                                         SyncManager.pullAllForProfile(profile.profileIndex)
                                     }
-                                    delay(300)
                                 } finally {
                                     profileSwitchLoading = false
                                 }
@@ -2389,12 +2403,14 @@ internal fun MainAppContent(
                                 activateTab(AppScreenTab.Home)
                                 coroutineScope.launch {
                                     try {
+                                        withContext(Dispatchers.Default) {
+                                            ProfileRepository.preload(profile.profileIndex)
+                                        }
                                         ProfileRepository.switchToProfile(profile.profileIndex)
                                         warmProfileBoundRepositories()
                                         withContext(Dispatchers.Default) {
                                             SyncManager.pullAllForProfile(profile.profileIndex)
                                         }
-                                        delay(300)
                                     } finally {
                                         profileSwitchLoading = false
                                     }

@@ -8889,9 +8889,8 @@ root.addEventListener("dblclick", event => {
 });
 
 // Two-finger touchpad swipes arrive as a burst of small wheel events. Accumulate them into steps: horizontal swipes
-// fine seek, vertical swipes change volume. A gesture keeps its axis until it goes idle. Touchpad deltas follow the
-// scroll direction (fingers right gives negative deltaX), so they are inverted here: fingers right seeks forward and
-// fingers up raises volume. Mouse wheel notches (multiples of 120) keep the plain wheel behaviour.
+// fine seek, vertical swipes change volume. A gesture keeps its axis until it goes idle.
+// Wheel notches bypass the accumulator. Pixel-mode vertical volume uses the same up/down direction as line-mode wheel input.
 const swipeSeekStepPx = 60;
 const swipeVolumeStepPx = 90;
 const swipeIdleMs = 180;
@@ -8901,7 +8900,7 @@ let swipeActiveUntil = 0;
 
 const isMouseWheelNotch = (event, axis) => {
   if (event.deltaMode !== 0) return true;
-  const legacy = axis === "x" ? event.wheelDeltaX : event.wheelDeltaY;
+  const legacy = axis === "x" ? event.wheelDeltaX : (event.wheelDeltaY || event.wheelDelta);
   return typeof legacy === "number" && legacy !== 0 && legacy % 120 === 0;
 };
 
@@ -8912,9 +8911,13 @@ const handleTouchpadSwipe = (event, overProgress) => {
   const now = performance.now();
   const absX = Math.abs(event.deltaX);
   const absY = Math.abs(event.deltaY);
+  const axis = absX > absY ? "x" : absY > 0 ? "y" : null;
+  if (!axis) return false;
+  if (isMouseWheelNotch(event, axis)) {
+    swipeActiveUntil = 0;
+    return false;
+  }
   if (now >= swipeActiveUntil) {
-    const axis = absX > absY ? "x" : absY > 0 ? "y" : null;
-    if (!axis || isMouseWheelNotch(event, axis)) return false;
     swipeAxis = axis;
     swipeSeeks = axis === "x" || overProgress;
     swipeAccumPx = 0;
@@ -8922,7 +8925,7 @@ const handleTouchpadSwipe = (event, overProgress) => {
   swipeActiveUntil = now + swipeIdleMs;
   event.preventDefault();
   // Positive means forward / louder.
-  const deltaPx = swipeAxis === "x" ? -event.deltaX : event.deltaY;
+  const deltaPx = swipeAxis === "x" ? -event.deltaX : (swipeSeeks ? event.deltaY : -event.deltaY);
   if (deltaPx !== 0 && Math.sign(deltaPx) !== Math.sign(swipeAccumPx)) swipeAccumPx = 0;
   swipeAccumPx += deltaPx;
   const stepPx = swipeSeeks ? swipeSeekStepPx : swipeVolumeStepPx;

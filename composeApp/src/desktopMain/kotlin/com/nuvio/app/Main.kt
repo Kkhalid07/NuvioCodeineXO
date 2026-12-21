@@ -17,10 +17,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import kotlinx.coroutines.delay
-import com.nuvio.app.features.player.InAppPlayerManager
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -57,13 +53,14 @@ import com.nuvio.app.features.player.desktop.MacosAppMenuBar
 import com.nuvio.app.features.player.desktop.preloadNativePlayerBridgeAsync
 import com.nuvio.app.features.player.desktop.registerDesktopAppFullscreenToggle
 import com.nuvio.app.features.player.desktop.trackMaximizedBoundsForCurrentScreen
-import com.nuvio.app.features.profiles.ProfileRepository
 import com.nuvio.app.features.settings.AppIconRepository
 import com.nuvio.app.features.settings.LocalWindowsMpvConfigRow
 import com.nuvio.app.features.settings.WindowsMpvConfigSettings
 import com.nuvio.app.features.settings.applyDesktopRendererPreference
 import com.nuvio.app.features.settings.transparentPreviewResource
 import java.awt.Desktop
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.imageio.ImageIO
 import java.awt.Color as AwtColor
 import javax.swing.JComponent
@@ -123,11 +120,8 @@ fun main(args: Array<String>) {
     installDesktopOpenUriHandler()
     handleDesktopLaunchArgs(args)
     if (DesktopHostOs.current != DesktopHostOs.WINDOWS) preloadNativePlayerBridgeAsync()
-    // Load cached profile data synchronously so the profile color is available
-    // on the very first Compose frame (matching Android's SharedPreferences behavior).
     com.nuvio.app.features.downloads.DesktopDownloadLocation.install()
     com.nuvio.app.features.remote.DesktopRemoteServer.install()
-    ProfileRepository.loadCachedProfiles()
     AppIconRepository.ensureLoaded()
     AutoSyncPreferencesDesktop.initialize()
     DiscordPresenceManager.start()
@@ -139,19 +133,6 @@ fun main(args: Array<String>) {
                 ?: System.getenv("NUVIO_DESKTOP_SMOKE_PLAYER_URL")
             )
             ?.takeIf { it.isNotBlank() }
-        var homeReady by remember { mutableStateOf(false) }
-        var playerWarmupHandled by remember { mutableStateOf(false) }
-        val reportHomeReady: (Boolean) -> Unit = remember { { ready -> homeReady = ready } }
-        LaunchedEffect(homeReady, smokePlayerUrl) {
-            if (DesktopHostOs.current == DesktopHostOs.WINDOWS &&
-                smokePlayerUrl == null && homeReady && !playerWarmupHandled
-            ) {
-                // Let the first Home frames and the profile avatar finish before an optional WebView2 warm-up.
-                delay(2500)
-                playerWarmupHandled = true
-                if (InAppPlayerManager.activeLaunch.value == null) preloadNativePlayerBridgeAsync()
-            }
-        }
         val wasFullscreenOnLastExit = remember { DesktopWindowModeStorage.loadWasFullscreen() }
         val wasMaximizedOnLastExit = remember { DesktopWindowModeStorage.loadWasMaximized() }
         val savedGeometry = remember { DesktopWindowModeStorage.loadWindowedGeometry() }
@@ -220,13 +201,13 @@ fun main(args: Array<String>) {
             LaunchedEffect(window, appIconState.selected) {
                 val backgroundSuffix = "-transparent"
                 val iconPath = "icons/app-icon-${appIconState.selected.key}$backgroundSuffix.png"
-                runCatching {
-                    Thread.currentThread().contextClassLoader.getResourceAsStream(iconPath)?.use { stream ->
-                        ImageIO.read(stream)
+                val classLoader = Thread.currentThread().contextClassLoader
+                val image = withContext(Dispatchers.IO) {
+                    classLoader.getResourceAsStream(iconPath)?.use { stream ->
+                        runCatching { ImageIO.read(stream) }.getOrNull()
                     }
-                }.getOrNull()?.let { image ->
-                    window.iconImages = listOf(image)
                 }
+                if (image != null) window.iconImages = listOf(image)
             }
 
             LaunchedEffect(window) {
@@ -325,7 +306,7 @@ fun main(args: Array<String>) {
                             .macosTitleBarDoubleClick(window = window, windowState = windowState),
                     ) {
                         ProvideDesktopWindowInsets(isFullscreen = windowState.placement == WindowPlacement.Fullscreen) {
-                            MiddleClickAutoscroll { App(onAppReady = reportHomeReady) }
+                            MiddleClickAutoscroll { App() }
                         }
                     }
                 }

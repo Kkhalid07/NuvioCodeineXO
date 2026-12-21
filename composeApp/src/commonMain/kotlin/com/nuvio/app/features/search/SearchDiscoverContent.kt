@@ -48,6 +48,7 @@ internal val DiscoverUiState.firstEnabledFilterIndex: Int?
 
 internal fun LazyListScope.discoverContent(
     state: DiscoverUiState,
+    contentStage: Int,
     filterFocus: RemoteNavigationFocusDestination? = null,
     firstEnabledFilter: Int? = null,
     posterFocus: RemoteNavigationFocusDestination? = null,
@@ -100,6 +101,7 @@ internal fun LazyListScope.discoverContent(
         }
     }
 
+    if (contentStage == 0) return
     when {
         (state.isLoading || isSourceLoading) && state.items.isEmpty() -> {
             items(2) {
@@ -123,7 +125,8 @@ internal fun LazyListScope.discoverContent(
         }
 
         else -> {
-            items(count = (state.items.size + columns - 1) / columns, key = { "discover_posters_$it" }) { rowIndex ->
+            val rowCount = (state.items.size + columns - 1) / columns
+            items(count = if (contentStage == 1) minOf(1, rowCount) else rowCount, key = { "discover_posters_$it" }) { rowIndex ->
                 val firstIndex = rowIndex * columns
                 RemotePosterRow("search", "discover_posters_$rowIndex") {
                 PosterGridRow(

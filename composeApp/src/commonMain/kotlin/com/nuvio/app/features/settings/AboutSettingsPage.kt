@@ -1,5 +1,7 @@
 package com.nuvio.app.features.settings
 
+import com.nuvio.app.isWindows
+
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BugReport
@@ -120,6 +122,7 @@ internal fun LazyListScope.aboutSettingsContent(
 }
 
 internal fun LazyListScope.settingsFooterContent(isTablet: Boolean) {
+    if (isWindows) return
     item {
         SettingsAttribution(isTablet = isTablet)
     }

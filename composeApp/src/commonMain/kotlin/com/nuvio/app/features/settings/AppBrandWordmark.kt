@@ -42,6 +42,7 @@ internal fun AppBrandWordmark(
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
     icon: AppIconOption? = null,
+    showName: Boolean = true,
 ) {
     val painter = rememberAppBrandIconPainter(icon)
     Row(
@@ -55,18 +56,20 @@ internal fun AppBrandWordmark(
             modifier = Modifier.fillMaxHeight().aspectRatio(1f),
             contentScale = ContentScale.Fit,
         )
-        Spacer(modifier = Modifier.width(12.dp))
-        Text(
-            text = "NuvioCodeineXO",
-            style = MaterialTheme.typography.titleLarge.copy(
-                fontWeight = FontWeight.Bold,
-                fontSize = 24.sp,
-                letterSpacing = (-0.3).sp,
-            ),
-            color = MaterialTheme.colorScheme.onBackground,
-            maxLines = 1,
-            softWrap = false,
-        )
+        if (showName) {
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = "NuvioCodeineXO",
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 24.sp,
+                    letterSpacing = (-0.3).sp,
+                ),
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
     }
 }
 

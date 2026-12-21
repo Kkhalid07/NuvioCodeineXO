@@ -64,6 +64,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.foundation.gestures.stopScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import com.nuvio.app.core.ui.rememberInitialContentStage
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -203,6 +204,7 @@ fun LibraryScreen(
         ServerRepository.uiState
     }.collectAsStateWithLifecycle()
     val hasServers = serversUiState.connections.any { it.enabled }
+    val savedContentStage = rememberInitialContentStage(lastStage = 2)
     var sourceModeName by rememberSaveable { mutableStateOf(LibraryViewMode.Saved.name) }
     val sourceMode = remember(sourceModeName, hasServers) {
         runCatching { LibraryViewMode.valueOf(sourceModeName) }.getOrDefault(LibraryViewMode.Saved)
@@ -913,9 +915,10 @@ fun LibraryScreen(
                                     .padding(horizontal = 16.dp),
                             )
                         }
+                        if (savedContentStage == 0) return@NuvioScreen
                         when (displaySettings.layoutMode) {
                             LibraryLayoutMode.HORIZONTAL -> librarySections(
-                                displaySections = librarySectionsDisplay,
+                                displaySections = if (savedContentStage == 1) librarySectionsDisplay.take(1) else librarySectionsDisplay,
                                 sectionPadding = posterSectionPadding,
                                 sectionBottomPadding = posterSectionBottomPadding,
                                 useGutterLayout = useGutterLayout,

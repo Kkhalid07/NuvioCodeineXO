@@ -44,6 +44,8 @@ data class DetailRoute(
     val id: String,
     override val title: String? = null,
     val posterUrl: String? = null,
+    val initialSeasonNumber: Int? = null,
+    val initialEpisodeNumber: Int? = null,
 ) : AppRoute {
     @Transient
     internal var persistentHeroDetails: PersistentHeroDetails? = null

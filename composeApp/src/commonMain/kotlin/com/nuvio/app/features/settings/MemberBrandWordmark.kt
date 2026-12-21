@@ -78,6 +78,7 @@ internal fun MemberBrandWordmark(
     height: Dp,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
+    showAppName: Boolean = true,
 ) {
     val access by remember {
         MemberAccessRepository.ensureStarted()
@@ -91,6 +92,7 @@ internal fun MemberBrandWordmark(
         AppBrandWordmark(
             modifier = Modifier.height(height),
             contentDescription = contentDescription,
+            showName = showAppName,
         )
         val tier = access.tier
         AnimatedVisibility(

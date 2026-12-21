@@ -43,7 +43,7 @@ internal fun LaunchScreen(
     profiles: @Composable () -> Unit,
 ) {
     val contentTransition = updateTransition(showProfiles, label = "launch_screen")
-    val selectionDuration = com.nuvio.app.core.ui.navigationMotionDuration(150)
+    val selectionDuration = com.nuvio.app.core.ui.navigationMotionDuration(300)
     Box(modifier = modifier) {
         AnimatedVisibility(
             visible = backdropVisible,

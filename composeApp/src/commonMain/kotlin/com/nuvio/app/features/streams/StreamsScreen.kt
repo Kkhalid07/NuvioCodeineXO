@@ -171,6 +171,7 @@ fun StreamsScreen(
     startFromBeginning: Boolean = false,
     showLoadingScreen: Boolean = false,
     carriedBackdrop: androidx.compose.ui.graphics.painter.Painter? = null,
+    onOpenDetails: () -> Unit = {},
     onStreamSelected: (stream: StreamItem, resumePositionMs: Long?, resumeProgressFraction: Float?, startFromBeginning: Boolean) -> Unit = { _, _, _, _ -> },
     onStreamActionOpen: (
         stream: StreamItem,
@@ -532,6 +533,7 @@ fun StreamsScreen(
                 },
                 onRefresh = reloadStreams,
                 carriedBackdrop = carriedBackdrop,
+                onOpenDetails = onOpenDetails,
             )
         } else {
             MobileStreamsLayout(
@@ -562,6 +564,7 @@ fun StreamsScreen(
                     streamActionsTarget = StreamActionsTarget(stream = stream, anchorInRoot = position)
                 },
                 onRefresh = reloadStreams,
+                onOpenDetails = onOpenDetails,
             )
         }
 
@@ -642,6 +645,7 @@ private fun MobileStreamsLayout(
     onStreamLongPress: (StreamItem) -> Unit,
     onStreamSecondaryClick: (StreamItem, Offset) -> Unit,
     onRefresh: () -> Unit,
+    onOpenDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val cinematic = backgroundMode == StreamBackgroundMode.Cinematic && heroArtwork != null
@@ -674,12 +678,14 @@ private fun MobileStreamsLayout(
                             episodeNumber = episodeNumber,
                             episodeTitle = episodeTitle ?: title,
                             showTitle = title,
+                            onOpenDetails = onOpenDetails,
                         )
                     }
                 } else {
                     MovieHeroBlock(
                         title = title,
                         logo = logo,
+                        onOpenDetails = onOpenDetails,
                     )
                 }
 
@@ -901,6 +907,7 @@ private fun ResumeSegment(
 private fun MovieHeroBlock(
     title: String,
     logo: String?,
+    onOpenDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var logoLoadError by remember(logo) { mutableStateOf(false) }
@@ -909,6 +916,7 @@ private fun MovieHeroBlock(
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .clickable(onClick = onOpenDetails)
             .padding(centeredVerticalBarPadding())
             .height(140.dp)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
@@ -993,6 +1001,7 @@ private fun EpisodeHeroBlock(
     episodeNumber: Int,
     episodeTitle: String,
     showTitle: String,
+    onOpenDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -1027,6 +1036,7 @@ private fun EpisodeHeroBlock(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.clickable(onClick = onOpenDetails),
         )
     }
 }

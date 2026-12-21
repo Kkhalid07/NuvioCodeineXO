@@ -6,7 +6,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -21,6 +20,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -83,8 +83,8 @@ internal fun StartupBrandIntro(
     }
 
     Box(
-        modifier.fillMaxSize().graphicsLayer { alpha = opacity.value }
-            .background(Color(0xFF101010))
+        modifier.fillMaxSize()
+            .drawBehind { drawRect(Color(0xFF101010).copy(alpha = opacity.value)) }
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
@@ -93,38 +93,43 @@ internal fun StartupBrandIntro(
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(154.dp)) {
-            val frame = startupBrandFrame(progress.value)
-            if (frame.arcAlpha > 0f) {
-                val diameter = size.minDimension * (.82f - progress.value * .54f)
-                val start = Offset((size.width - diameter) / 2, (size.height - diameter) / 2)
-                val rotation = -142f + 420f * progress.value
-                for ((index, color) in listOf(Color(0xFF26D9EE), Color(0xFF5355F4), Color(0xFFB83CEB)).withIndex()) {
-                    drawArc(color, rotation + index * 120f, 64f, false,
-                        topLeft = start, size = Size(diameter, diameter), alpha = frame.arcAlpha,
-                        style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round))
+        Box(
+            modifier = Modifier.graphicsLayer { alpha = opacity.value },
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.size(154.dp)) {
+                val frame = startupBrandFrame(progress.value)
+                if (frame.arcAlpha > 0f) {
+                    val diameter = size.minDimension * (.82f - progress.value * .54f)
+                    val start = Offset((size.width - diameter) / 2, (size.height - diameter) / 2)
+                    val rotation = -142f + 420f * progress.value
+                    for ((index, color) in listOf(Color(0xFF26D9EE), Color(0xFF5355F4), Color(0xFFB83CEB)).withIndex()) {
+                        drawArc(color, rotation + index * 120f, 64f, false,
+                            topLeft = start, size = Size(diameter, diameter), alpha = frame.arcAlpha,
+                            style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round))
+                    }
+                    val point = 5.dp.toPx()
+                    drawPath(Path().apply {
+                        moveTo(center.x - point * .55f, center.y - point)
+                        lineTo(center.x + point, center.y)
+                        lineTo(center.x - point * .55f, center.y + point)
+                        close()
+                    }, Color.White, alpha = frame.arcAlpha)
                 }
-                val point = 5.dp.toPx()
-                drawPath(Path().apply {
-                    moveTo(center.x - point * .55f, center.y - point)
-                    lineTo(center.x + point, center.y)
-                    lineTo(center.x - point * .55f, center.y + point)
-                    close()
-                }, Color.White, alpha = frame.arcAlpha)
             }
-        }
-        Image(painter, contentDescription = null, modifier = Modifier.size(134.dp).graphicsLayer {
-            val frame = startupBrandFrame(progress.value)
-            scaleX = frame.iconScale
-            scaleY = frame.iconScale
-            translationX = -(labelWidth + gapPx) / 2f * frame.wordmarkAlpha
-            alpha = 1f - .88f * frame.arcAlpha
-        })
-        Text("NuvioCodeineXO", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold,
-            maxLines = 1, softWrap = false, modifier = Modifier.onSizeChanged { labelWidth = it.width }.graphicsLayer {
-                val reveal = startupBrandFrame(progress.value).wordmarkAlpha
-                alpha = reveal
-                translationX = labelShift * (1f + (1f - reveal) * .4f)
+            Image(painter, contentDescription = null, modifier = Modifier.size(134.dp).graphicsLayer {
+                val frame = startupBrandFrame(progress.value)
+                scaleX = frame.iconScale
+                scaleY = frame.iconScale
+                translationX = -(labelWidth + gapPx) / 2f * frame.wordmarkAlpha
+                alpha = 1f - .88f * frame.arcAlpha
             })
+            Text("NuvioCodeineXO", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold,
+                maxLines = 1, softWrap = false, modifier = Modifier.onSizeChanged { labelWidth = it.width }.graphicsLayer {
+                    val reveal = startupBrandFrame(progress.value).wordmarkAlpha
+                    alpha = reveal
+                    translationX = labelShift * (1f + (1f - reveal) * .4f)
+                })
+        }
     }
 }

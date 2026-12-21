@@ -565,20 +565,29 @@ fun runtimeConfigBoolean(key: String, default: Boolean): Boolean =
 val isolatedWindowsBuild = System.getProperty("os.name").startsWith("Windows") &&
     providers.gradleProperty("nuvio.arabicSettings").orNull == "true"
 
+val publicWindowsBuild = providers.gradleProperty("nuvio.windows.publicRelease").orNull == "true"
+require(!publicWindowsBuild || isolatedWindowsBuild) {
+    "The public Windows release requires -Pnuvio.arabicSettings=true on Windows."
+}
+
 val generateRuntimeConfigs = tasks.register<GenerateRuntimeConfigsTask>("generateRuntimeConfigs") {
     outputDir.set(generatedRuntimeConfigDir)
-    localPropertiesFile.set(rootProject.layout.projectDirectory.file("local.properties"))
+    if (!publicWindowsBuild) {
+        rootProject.layout.projectDirectory.file("local.properties")
+            .takeIf { it.asFile.isFile }
+            ?.let(localPropertiesFile::set)
+    }
     isolatedWindows.set(isolatedWindowsBuild)
     appVersionName.set(releaseAppVersionName)
     appVersionCode.set(releaseAppVersionCode)
     desktopAppVersionName.set(desktopReleaseVersionName)
     desktopAppVersionCode.set(desktopReleaseVersionCode)
-    supabaseUrl.set(runtimeConfigValue("NUVIO_SUPABASE_URL"))
-    supabaseAnonKey.set(runtimeConfigValue("NUVIO_SUPABASE_ANON_KEY"))
-    supabaseFallbackUrl.set(runtimeConfigValue("NUVIO_SUPABASE_FALLBACK_URL"))
-    sentryDsn.set(runtimeConfigValue("SENTRY_DSN"))
-    sentryDesktopDsn.set(runtimeConfigValue("SENTRY_DESKTOP_DSN"))
-    tmdbApiKey.set(runtimeConfigValue("TMDB_API_KEY"))
+    supabaseUrl.set(if (publicWindowsBuild) "" else runtimeConfigValue("NUVIO_SUPABASE_URL"))
+    supabaseAnonKey.set(if (publicWindowsBuild) "" else runtimeConfigValue("NUVIO_SUPABASE_ANON_KEY"))
+    supabaseFallbackUrl.set(if (publicWindowsBuild) "" else runtimeConfigValue("NUVIO_SUPABASE_FALLBACK_URL"))
+    sentryDsn.set(if (publicWindowsBuild) "" else runtimeConfigValue("SENTRY_DSN"))
+    sentryDesktopDsn.set(if (publicWindowsBuild) "" else runtimeConfigValue("SENTRY_DESKTOP_DSN"))
+    tmdbApiKey.set(if (publicWindowsBuild) "" else runtimeConfigValue("TMDB_API_KEY"))
     sentryEnvironment.set(
         when {
             requestedGradleTasks.any { "benchmark" in it } -> "benchmark"
@@ -1488,7 +1497,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage)
             if (isolatedWindowsBuild) {
-                outputBaseDir.set(layout.buildDirectory.dir("compose/arabic"))
+                outputBaseDir.set(layout.buildDirectory.dir(if (publicWindowsBuild) "compose/arabic-public" else "compose/arabic"))
             }
             packageName = "NuvioCodeineXO"
             packageVersion = desktopReleasePackageVersion

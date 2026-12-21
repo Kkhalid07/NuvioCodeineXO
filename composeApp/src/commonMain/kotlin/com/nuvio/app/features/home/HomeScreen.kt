@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.nuvio.app.core.ui.rememberInitialContentStage
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableLongStateOf
@@ -48,6 +49,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.AppScreenTab
 import com.nuvio.app.isDesktop
+import com.nuvio.app.isWindows
 import com.nuvio.app.core.auth.AuthRepository
 import com.nuvio.app.core.auth.AuthState
 import com.nuvio.app.core.network.NetworkCondition
@@ -257,6 +259,7 @@ fun HomeScreen(
     val profileState by ProfileRepository.state.collectMappedAsState { it.activeProfile?.profileIndex }
     val homeHeroState = rememberHomeHeroState(if (persistentHero) emptyList() else homeUiState.heroItems)
     val activeProfileId = profileState ?: 1
+    val contentStage = rememberInitialContentStage(lastStage = 3, key = activeProfileId)
     val networkStatusUiState by NetworkStatusRepository.uiState.collectAsStateWithLifecycle()
     val navBarScrollState = LocalNuvioNavBarScrollState.current
     var observedOfflineState by remember { mutableStateOf(false) }
@@ -334,8 +337,8 @@ fun HomeScreen(
     val isResolvingHeroSources = addonManifestsLoading || homeUiState.isLoading
     var firstCatalogReported by remember { mutableStateOf(false) }
 
-    LaunchedEffect(homeUiState.sections.firstOrNull()?.key, onFirstCatalogRendered) {
-        if (firstCatalogReported || homeUiState.sections.isEmpty()) return@LaunchedEffect
+    LaunchedEffect(homeUiState.sections.firstOrNull()?.key, contentStage, onFirstCatalogRendered) {
+        if (contentStage < 3 || firstCatalogReported || homeUiState.sections.isEmpty()) return@LaunchedEffect
         firstCatalogReported = true
         onFirstCatalogRendered?.invoke()
     }
@@ -459,32 +462,35 @@ fun HomeScreen(
             val homeRowIndexByKey = remember(orderedHomeRows) {
                 orderedHomeRows.withIndex().associate { (index, pair) -> pair.first to index }
             }
-            LaunchedEffect(
+            ScreenActivityEffect(
                 homeListState,
                 orderedHomeRows,
                 isLandscapeMode,
                 alwaysShowLandscapeClearlogo,
                 animatedPrefetch,
-            ) {
+            ) { active ->
+                if (!active) return@ScreenActivityEffect
                 snapshotFlow {
-                    homeListState.layoutInfo.visibleItemsInfo
+                    val scrolling = isWindows && homeListState.isScrollInProgress
+                    scrolling to homeListState.layoutInfo.visibleItemsInfo
                         .lastOrNull { it.key in homeRowIndexByKey }
                         ?.key
                 }
                     .distinctUntilChanged()
-                    .collectLatest { lastVisibleRowKey ->
-                        if (orderedHomeRows.isEmpty()) return@collectLatest
-                        delay(80L)
+                    .collectLatest { (scrolling, lastVisibleRowKey) ->
+                        if (scrolling || orderedHomeRows.isEmpty()) return@collectLatest
+                        delay(if (isWindows) 220L else 80L)
                         val lastRowIndex = lastVisibleRowKey?.let { homeRowIndexByKey[it] } ?: -1
                         val startRow = (lastRowIndex + 1).coerceAtLeast(0)
-                        val endRow = (startRow + 2).coerceAtMost(orderedHomeRows.size)
+                        val aheadRows = if (isWindows) 1 else 2
+                        val endRow = (startRow + aheadRows).coerceAtMost(orderedHomeRows.size)
                         for (rowIndex in startRow until endRow) {
                             val section = orderedHomeRows[rowIndex].second ?: continue
                             prefetchDesktopPosterItems(
                                 platformContext = platformContext,
                                 items = section.items,
                                 startIndex = 0,
-                                endIndexExclusive = minOf(8, section.items.size),
+                                endIndexExclusive = minOf(if (isWindows) 4 else 8, section.items.size),
                                 isLandscapeMode = isLandscapeMode,
                                 alwaysShowLandscapeClearlogo = alwaysShowLandscapeClearlogo,
                                 animated = animatedPrefetch,
@@ -644,7 +650,7 @@ fun HomeScreen(
         } else null
         val heroTopInset = topChromePadding ?: NuvioTokens.Space.s16
         PersistentHeroPane(
-            enabled = persistentHero,
+            enabled = persistentHero && contentStage >= 1,
             onHeroClick = onPosterClick,
             page = "home",
             seed = heroSeed,
@@ -696,6 +702,15 @@ fun HomeScreen(
                         } else {
                             Modifier
                         }
+                        if (contentStage == 0) {
+                            HomeHeroReservedSpace(
+                                modifier = heroContainerModifier,
+                                viewportHeight = heroViewportHeight,
+                                mobileBelowSectionHeightHint = mobileHeroBelowSectionHeightHint,
+                                containerMode = useGutterLayout,
+                            )
+                            return@item
+                        }
                         Crossfade(
                             modifier = heroContainerModifier.nuvioHorizontalScrollBleed(LocalVerticalBarPadding.current),
                             targetState = showHeroSkeleton,
@@ -737,6 +752,7 @@ fun HomeScreen(
                 }
 
                 when {
+                    contentStage < 2 -> Unit
                     isInitialHomeContentLoading -> {
                         homeContinueWatchingSections(
                             preferences = continueWatchingPreferences,
@@ -892,6 +908,7 @@ fun HomeScreen(
                             disintegrationRequest = continueWatchingDisintegrationRequest,
                         )
 
+                        if (contentStage < 3) return@NuvioScreen
                         keyedEnabledHomeItems.forEach { keyedSettingsItem ->
                             val settingsItem = keyedSettingsItem.value
                             if (settingsItem.isCollection) {

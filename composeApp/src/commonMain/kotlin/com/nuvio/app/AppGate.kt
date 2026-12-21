@@ -133,6 +133,26 @@ internal fun AppGate(
     appGateController: AppGateController?,
 ) {
     PreloadAppBrandWordmark()
+    LaunchedEffect(Unit) {
+        if (isDesktop) {
+            withContext(Dispatchers.IO) {
+                ThemeSettingsRepository.ensureLoaded()
+                if (ownsAppRuntime && !ProfileRepository.state.value.isLoaded) {
+                    ProfileRepository.loadCachedProfiles()
+                }
+            }
+        } else {
+            ThemeSettingsRepository.ensureLoaded()
+            if (ownsAppRuntime && !ProfileRepository.state.value.isLoaded) {
+                ProfileRepository.loadCachedProfiles()
+            }
+        }
+        if (!ownsAppRuntime || bypassAppGate) return@LaunchedEffect
+        NetworkStatusRepository.ensureStarted()
+        MemberAccessRepository.ensureStarted()
+        AvatarRepository.fetchAvatars()
+    }
+
     if (bypassAppGate) {
         MainAppContent(
             initialTab = initialTab,
@@ -160,18 +180,6 @@ internal fun AppGate(
     LaunchedEffect(Unit) {
         if (!ownsAppRuntime) return@LaunchedEffect
         AuthRepository.initialize()
-    }
-
-    // Load cached profiles before the first frame so the launch screen shows the profile's background right away.
-    remember {
-        if (ownsAppRuntime && !ProfileRepository.state.value.isLoaded) ProfileRepository.loadCachedProfiles()
-    }
-
-    LaunchedEffect(Unit) {
-        if (!ownsAppRuntime) return@LaunchedEffect
-        NetworkStatusRepository.ensureStarted()
-        MemberAccessRepository.ensureStarted()
-        AvatarRepository.fetchAvatars()
     }
 
     val authState by AuthRepository.state.collectAsStateWithLifecycle()
@@ -234,8 +242,10 @@ internal fun AppGate(
         profileSelectionLoading = true
         avatarHandoff?.start(profileIndex)
         pendingProfileIndex = profileIndex
-        ThemeSettingsRepository.applyProfileTheme(profileIndex)
-        profilePreload = scope.launch { ProfileRepository.preload(profileIndex) }
+        profilePreload = scope.launch(Dispatchers.Default) {
+            ThemeSettingsRepository.applyProfileTheme(profileIndex)
+            ProfileRepository.preload(profileIndex)
+        }
     }
 
     fun reportAppReady(ready: Boolean) {
@@ -626,6 +636,7 @@ internal fun AppGate(
                             useNativeTabBar = useNativeTabBar,
                             useTabletFloatingTabBar = useTabletFloatingTabBar,
                             ownsAppRuntime = ownsAppRuntime,
+                            warmRepositoriesOnMount = !isWindows,
                             onNavigate = onNavigate,
                             onGoBack = onGoBack,
                             onReplace = onReplace,
@@ -660,7 +671,7 @@ internal fun AppGate(
             } else {
                 fadeIn(tween(400))
             },
-            exit = fadeOut(tween(com.nuvio.app.core.ui.navigationMotionDuration(180))),
+            exit = fadeOut(tween(com.nuvio.app.core.ui.navigationMotionDuration(320))),
             modifier = Modifier
                 .fillMaxSize()
                 .zIndex(NuvioTokens.Z.dialog),

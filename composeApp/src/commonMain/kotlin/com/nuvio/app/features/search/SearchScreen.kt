@@ -51,6 +51,7 @@ import com.nuvio.app.core.ui.PosterNavigationRow
 import com.nuvio.app.core.ui.RemotePosterRow
 import com.nuvio.app.features.home.stableKey
 import androidx.compose.runtime.LaunchedEffect
+import com.nuvio.app.core.ui.rememberInitialContentStage
 import androidx.compose.foundation.gestures.stopScroll
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -157,6 +158,7 @@ fun SearchScreen(
     var isSearchFocused by remember { mutableStateOf(false) }
     var isRecentSearchesFocused by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
+    val discoverStage = rememberInitialContentStage(lastStage = 2)
     var searchBarBounds by remember { mutableStateOf<Rect?>(null) }
     var pageOrigin by remember { mutableStateOf(Offset.Zero) }
     // The shell supplies the aura beneath the scrolling sources, including at scroll position zero.
@@ -505,6 +507,7 @@ fun SearchScreen(
                 }
             }
                 discoverContent(
+                    contentStage = discoverStage,
                     state = discoverUiState,
                     filterFocus = discoverFiltersFocus,
                     firstEnabledFilter = firstEnabledFilter,
