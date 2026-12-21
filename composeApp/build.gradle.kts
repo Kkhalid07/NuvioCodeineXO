@@ -582,8 +582,9 @@ val generateRuntimeConfigs = tasks.register<GenerateRuntimeConfigsTask>("generat
     appVersionCode.set(releaseAppVersionCode)
     desktopAppVersionName.set(desktopReleaseVersionName)
     desktopAppVersionCode.set(desktopReleaseVersionCode)
-    supabaseUrl.set(if (publicWindowsBuild) "" else runtimeConfigValue("NUVIO_SUPABASE_URL"))
-    supabaseAnonKey.set(if (publicWindowsBuild) "" else runtimeConfigValue("NUVIO_SUPABASE_ANON_KEY"))
+    // Public client settings documented at https://nuvio.tv/docs/server-api.
+    supabaseUrl.set(if (publicWindowsBuild) "https://api.nuvio.tv" else runtimeConfigValue("NUVIO_SUPABASE_URL"))
+    supabaseAnonKey.set(if (publicWindowsBuild) "sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN" else runtimeConfigValue("NUVIO_SUPABASE_ANON_KEY"))
     supabaseFallbackUrl.set(if (publicWindowsBuild) "" else runtimeConfigValue("NUVIO_SUPABASE_FALLBACK_URL"))
     sentryDsn.set(if (publicWindowsBuild) "" else runtimeConfigValue("SENTRY_DSN"))
     sentryDesktopDsn.set(if (publicWindowsBuild) "" else runtimeConfigValue("SENTRY_DESKTOP_DSN"))
@@ -1740,14 +1741,16 @@ if (isWindowsHost) {
         description = "Packages the release Windows EXE installer using Inno Setup."
         dependsOn("createReleaseDistributable")
         notCompatibleWithConfigurationCache("Windows Inno Setup installer publication uses script file operations.")
-        val installerScript = layout.projectDirectory.file("src/desktopMain/installer/installer.iss").asFile
+        val installerScript = layout.projectDirectory.file("src/desktopMain/installer/${if (publicWindowsBuild) "arabic-installer.iss" else "installer.iss"}").asFile
         val iconFile = layout.projectDirectory.file("src/desktopMain/resources/icons/nuvio-app-icon-transparent.ico").asFile
-        val distDir = layout.buildDirectory.dir("compose/binaries/main-release/app/NuvioCodeineXO").get().asFile
-        val outputDir = layout.buildDirectory.dir("compose/binaries/main-release/exe").get().asFile
+        val releaseBase = if (publicWindowsBuild) "compose/arabic-public" else "compose/binaries"
+        val distDir = layout.buildDirectory.dir("$releaseBase/main-release/app/NuvioCodeineXO").get().asFile
+        val outputDir = layout.buildDirectory.dir("$releaseBase/main-release/exe").get().asFile
 
         inputs.file(installerScript)
         inputs.file(iconFile)
         inputs.dir(distDir)
+        inputs.file(rootProject.layout.projectDirectory.file("LICENSE"))
         outputs.dir(outputDir)
 
         doLast {
@@ -1759,14 +1762,15 @@ if (isWindowsHost) {
                 "/DAppVersion=$desktopReleaseVersionName",
                 "/DAppSourceDir=${distDir.absolutePath}",
                 "/DOutputDir=${outputDir.absolutePath}",
-                "/DOutputBaseFilename=NuvioCodeineXO-$desktopReleaseVersionName",
+                "/DOutputBaseFilename=${if (publicWindowsBuild) "NuvioCodeineXO-Arabic-$desktopReleaseVersionName-Windows-x64-Setup" else "NuvioCodeineXO-$desktopReleaseVersionName"}",
                 "/DAppIconPath=${iconFile.absolutePath}",
+                "/DLicensePath=${rootProject.file("LICENSE").absolutePath}",
                 installerScript.absolutePath,
             )
             val proc = ProcessBuilder(isccArgs).inheritIO().start()
             val exitCode = proc.waitFor()
             check(exitCode == 0) { "ISCC compilation failed with exit code $exitCode" }
-            publishWindowsExeOutput(release = true)
+            if (!publicWindowsBuild) publishWindowsExeOutput(release = true)
         }
     }
 
